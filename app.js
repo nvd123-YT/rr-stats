@@ -1288,7 +1288,9 @@ function resetTrackProfileRange(profile) {
   const to = new Date();
   const from = days ? new Date(to.getTime() - days * 86400000) : null;
   profile.from = from ? from.toISOString() : "";
-  profile.to = days ? to.toISOString() : "";
+  // Freeze the upper boundary for every range, including All Time, so new
+  // race inserts cannot shift offset-based pages midway through the scan.
+  profile.to = to.toISOString();
 }
 function createTrackAnalytics(totalPages, totalCount) {
   return {
