@@ -6,13 +6,21 @@
   const WIIMMFI_PAGE = "https://wiimmfi.de/stats/mkw";
   const WIILINK_URL = "https://wfc.wiilink.ca/online/";
   const WIILINK_API = "https://api.wfc.wiilink24.com/api";
+  const IKWFC_API = "https://ikwfc.xyz/api";
+  const NINJAWFC_API = "https://nas.ninjawfc.com/api";
   const REFRESH_MS = 45000;
+  const INSTANCE_SNAPSHOT_MAX_AGE_MS = 15 * 60 * 1000;
   const networkState = {
     wiimmfi: { name: "Wiimmfi", onlinePlayers: null, rooms: null, players: [], roomGroups: [], status: "waiting", detail: "Waiting for the public Mario Kart Wii status feed", updatedAt: null },
     wiilink: { name: "WiiLink WFC", onlinePlayers: null, activePlayers: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the public Mario Kart Wii API", updatedAt: null },
+    ikwfc: { name: "IKWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking public IKWFC groups and stats", updatedAt: null, url: "https://ikwfc.xyz/" },
+    ninjawfc: { name: "NinjaWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking public NinjaWFC groups and stats", updatedAt: null, url: "https://www.ninjawfc.com/" },
     lastAttempt: null,
     busy: false
   };
+  let instanceSnapshotPromise = null;
+  let instanceSnapshotValue = null;
+  let instanceSnapshotAt = 0;
 
   const appState = () => typeof state !== "undefined" ? state : {};
   const visibleRecords = (items, compactLimit) => {
@@ -521,6 +529,301 @@
     });
   }
 
+  async function fetchInstanceSnapshot() {
+    if (instanceSnapshotValue && Date.now() - instanceSnapshotAt < 30000) return instanceSnapshotValue;
+    if (instanceSnapshotPromise) return instanceSnapshotPromise;
+    instanceSnapshotPromise = (async () => {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 10000);
+      try {
+        const response = await fetch("./wfc-instances-snapshot.json?ts=" + Date.now(), {
+          method: "GET", mode: "same-origin", cache: "no-store",
+          headers: { "Accept": "application/json" }, signal: controller.signal
+        });
+        if (!response.ok) throw new Error("WFC snapshot HTTP " + response.status);
+        const payload = await response.json();
+        instanceSnapshotValue = payload;
+        instanceSnapshotAt = Date.now();
+        return payload;
+      } finally {
+        clearTimeout(timeout);
+      }
+    })();
+    try {
+      return await instanceSnapshotPromise;
+    } finally {
+      instanceSnapshotPromise = null;
+    }
+  }
+
+  async function fetchInstanceJson(url) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 9000);
+    try {
+      const response = await fetch(url, {
+        method: "GET", mode: "cors", credentials: "omit", cache: "no-store",
+        headers: { "Accept": "application/json" }, signal: controller.signal
+      });
+      const body = await response.text();
+      if (!response.ok) throw new Error("HTTP " + response.status + (body ? ": " + body.slice(0, 140) : ""));
+      try { return JSON.parse(body); }
+      catch (error) { throw new Error("Invalid JSON: " + String(error && error.message || error)); }
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function addWfcBreakdowns(parsed, name, groupError) {
+    const rooms = parsed.roomGroups || [];
+    const players = rooms.flatMap(room => room.players || []);
+    parsed.name = name;
+    parsed.roomBreakdown = {
+      public: rooms.filter(room => room.type === "anybody").length,
+      private: rooms.filter(room => room.type === "private").length,
+      joinable: rooms.filter(room => room.joinable).length,
+      suspended: rooms.filter(room => room.suspended).length,
+      withRace: rooms.filter(room => room.race && Number(room.race.num || 0) > 0).length,
+      withHost: rooms.filter(room => !!room.host).length,
+      versus: rooms.filter(room => String(room.region).toLowerCase() === "vs").length,
+      battle: rooms.filter(room => String(room.region).toLowerCase() === "bt").length
+    };
+    parsed.playerBreakdown = {
+      rosterEntries: players.length,
+      localSlots: players.reduce((sum, player) => sum + (number(player.consolePlayers) || 0), 0),
+      withFriendCode: players.filter(player => !!player.friendCode).length,
+      withVersusElo: players.filter(player => number(player.versusElo) !== null).length,
+      withBattleElo: players.filter(player => number(player.battleElo) !== null).length,
+      suspended: players.filter(player => player.suspended).length,
+      connectionFailures: players.reduce((sum, player) => sum + (number(player.connectionFailures) || 0), 0),
+      miiSlots: players.reduce((sum, player) => sum + (player.miis || []).length, 0)
+    };
+    parsed.status = groupError ? "partial" : "live";
+    parsed.error = groupError || null;
+    return parsed;
+  }
+
+  function parseInstanceSnapshot(snapshot, key, name) {
+    const item = snapshot && snapshot.instances && snapshot.instances[key];
+    if (!item) return null;
+    const stats = item.stats || {};
+    const groups = item.groups || {};
+    const fetchedAt = snapshot.fetchedAt || item.fetchedAt || null;
+    const statsPayload = stats.ok && stats.body ? JSON.parse(stats.body) : null;
+    const groupPayload = groups.ok && groups.body ? JSON.parse(groups.body) : [];
+    if (!statsPayload) {
+      return {
+        name, status: "unavailable", onlinePlayers: null, activePlayers: null,
+        onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [],
+        error: stats.error || "The public stats feed is unavailable.",
+        detail: name + " public stats could not be read.",
+        updatedAt: fetchedAt
+      };
+    }
+    const groupOk = !!groups.ok && Array.isArray(groupPayload);
+    const parsed = parseWiiLinkSnapshot(statsPayload, groupOk ? groupPayload : [], groupOk);
+    if (!parsed) {
+      return {
+        name, status: "unavailable", onlinePlayers: null, activePlayers: null,
+        onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [],
+        error: "Unrecognized /api/stats or /api/groups JSON shape.",
+        detail: name + " responded, but its public JSON format was not recognized.",
+        updatedAt: fetchedAt
+      };
+    }
+    addWfcBreakdowns(parsed, name, groupOk ? null : (groups.error || "The public group roster feed is unavailable."));
+    const age = fetchedAt ? Date.now() - new Date(fetchedAt).getTime() : Infinity;
+    if (age > INSTANCE_SNAPSHOT_MAX_AGE_MS) {
+      parsed.status = "partial";
+      parsed.error = (parsed.error ? parsed.error + " · " : "") + "Last collector snapshot is stale (" + Math.round(age / 60000) + " minutes old).";
+    }
+    parsed.detail = "Public live Mario Kart Wii stats, active room rosters and visible player ELO from " + name + ".";
+    parsed.updatedAt = fetchedAt;
+    parsed.sourceUpdatedAt = fetchedAt;
+    return parsed;
+  }
+
+  async function refreshWfcInstance(key, name, baseUrl) {
+    let snapshotError = null;
+    try {
+      const snapshot = await fetchInstanceSnapshot();
+      const parsed = parseInstanceSnapshot(snapshot, key, name);
+      if (parsed) {
+        networkState[key] = Object.assign({}, parsed, { url: key === "ikwfc" ? "https://ikwfc.xyz/" : "https://www.ninjawfc.com/" });
+        return;
+      }
+      snapshotError = "No " + name + " record in the latest collector snapshot.";
+    } catch (error) {
+      snapshotError = String(error && error.message || error);
+    }
+
+    // The snapshot workflow is the primary path. A direct HTTPS attempt is a
+    // fallback for hosts that permit browser CORS; NinjaWFC's public page has
+    // historically used HTTP, so its HTTP endpoint is collected server-side.
+    try {
+      const suffix = "?game=mariokartwii";
+      const [statsResult, groupsResult] = await Promise.allSettled([
+        fetchInstanceJson(baseUrl + "/stats" + suffix),
+        fetchInstanceJson(baseUrl + "/groups" + suffix)
+      ]);
+      if (statsResult.status === "rejected") throw statsResult.reason;
+      const groupOk = groupsResult.status === "fulfilled";
+      const parsed = parseWiiLinkSnapshot(statsResult.value, groupOk ? groupsResult.value : [], groupOk);
+      if (!parsed) throw new Error("Unrecognized public stats/groups JSON shape.");
+      addWfcBreakdowns(parsed, name, groupOk ? null : String(groupsResult.reason || "Group feed unavailable"));
+      parsed.detail = "Direct live stats and active player rosters from " + name + ".";
+      parsed.updatedAt = new Date().toISOString();
+      parsed.url = key === "ikwfc" ? "https://ikwfc.xyz/" : "https://www.ninjawfc.com/";
+      networkState[key] = parsed;
+    } catch (error) {
+      const prior = networkState[key];
+      networkState[key] = Object.assign({}, prior, {
+        status: "unavailable",
+        error: [snapshotError, String(error && error.message || error)].filter(Boolean).join(" · "),
+        detail: "The " + name + " live endpoint could not be read in this session.",
+        updatedAt: new Date().toISOString()
+      });
+    }
+  }
+
+  function allInstancePlayers(key) {
+    const provider = networkState[key] || {};
+    return (provider.roomGroups || []).flatMap(room =>
+      (room.players || []).map(player => Object.assign({
+        roomId: room.id, roomType: room.type, region: room.region, roomHost: room.host
+      }, player)));
+  }
+
+  function renderInstanceRoomsPage(key) {
+    const provider = networkState[key];
+    const rooms = provider.roomGroups || [];
+    const rows = rooms.map(room => {
+      const race = room.race || {};
+      const roster = (room.players || []).map(player =>
+        '<div class="network-player-line"><b>' + esc(player.name) + '</b><span>' +
+        (player.friendCode ? esc(player.friendCode) + ' · ' : '') +
+        'VS ' + fmt(player.versusElo) + ' / BT ' + fmt(player.battleElo) +
+        ' · ' + fmt(player.consolePlayers) + 'P · LINK ' + esc(player.connectionMap || "—") +
+        (player.connectionFailures ? ' · ' + fmt(player.connectionFailures) + ' failed links' : '') +
+        (player.suspended ? ' · SUSPENDED' : '') + '</span></div>'
+      ).join("");
+      return '<tr><td class="mono"><b>' + esc(room.id) + '</b><div class="subnote">' + fmt(room.playerSlots) + ' PLAYER SLOTS</div></td>' +
+        '<td>' + esc(room.type) + '<div class="subnote">' + (room.joinable ? "JOINABLE" : "NOT JOINABLE") + (room.suspended ? " · SUSPENDED" : "") + '</div></td>' +
+        '<td>' + esc(room.region || "—") + '</td><td>' + esc(room.created ? localTime(room.created) : "—") +
+        '<div class="subnote">HOST ' + esc(room.host || "—") + '</div></td><td>' +
+        (race.num == null ? "—" : "Race " + fmt(race.num)) +
+        (race.course == null ? "" : ' · ' + esc(courseDisplayName(race.trackName || race.courseName, race.course))) +
+        (race.cc == null ? "" : ' · ' + fmt(race.cc) + " CC") + '</td>' +
+        '<td><div class="network-room-players">' + (roster || '<span class="subnote">No player details</span>') + '</div></td></tr>';
+    }).join("");
+    const roomSummary = provider.roomBreakdown || {};
+    return '<div class="network-section-grid">' +
+      networkStat("PLAYERS ONLINE", provider.onlinePlayers) +
+      networkStat("ACTIVE PLAYER SLOTS", provider.activePlayers) +
+      networkStat("ONLINE CONSOLES", provider.onlineSessions) +
+      networkStat("ACTIVE GROUPS", provider.rooms) +
+      networkStat("PUBLIC GROUPS", roomSummary.public) +
+      networkStat("PRIVATE GROUPS", roomSummary.private) +
+      networkStat("GROUPS WITH RACE DATA", roomSummary.withRace) +
+      '</div>' + networkPanel(provider.name + " active rooms", "Public room/player records from the server's live group feed",
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>ROOM</th><th>TYPE</th><th>MATCH TYPE</th><th>CREATED / HOST</th><th>ACTIVE RACE</th><th>LIVE PLAYER ROSTER · VS / BT ELO</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="6">No active Mario Kart Wii room groups are currently returned.</td></tr>') +
+        '</tbody></table></div>' +
+        (provider.error ? '<p class="network-error" style="margin-top:12px">' + esc(provider.error) + '</p>' : ''));
+  }
+
+  function renderInstancePlayersPage(key) {
+    const provider = networkState[key];
+    const players = allInstancePlayers(key);
+    const rows = players.map(player =>
+      '<tr><td><b>' + esc(player.name) + '</b></td><td class="mono">' + esc(player.pid || "—") +
+      '</td><td class="mono">' + esc(player.friendCode || "—") + '</td><td>' + fmt(player.versusElo) +
+      '</td><td>' + fmt(player.battleElo) + '</td><td>' + fmt(player.consolePlayers) +
+      '</td><td>' + (player.suspended ? "Suspended" : "Normal") + '</td><td class="mono">' +
+      esc(player.roomId || "—") + '<div class="subnote">' + esc(player.region || "—") + '</div></td><td>' +
+      esc(player.connectionMap || "—") + '</td><td>' + fmt(player.connectionFailures) + '</td></tr>'
+    ).join("");
+    const summary = provider.playerBreakdown || {};
+    return '<div class="network-section-grid">' +
+      networkStat("VISIBLE CONSOLES", provider.onlineSessions) +
+      networkStat("PLAYER SLOTS", provider.onlinePlayers) +
+      networkStat("ACTIVE SLOTS", provider.activePlayers) +
+      networkStat("ROOM ROSTERS", players.length) +
+      networkStat("FRIEND CODES", summary.withFriendCode) +
+      networkStat("PLAYERS WITH VS ELO", summary.withVersusElo) +
+      networkStat("PLAYERS WITH BATTLE ELO", summary.withBattleElo) +
+      networkStat("CONNECTION FAILURES", summary.connectionFailures) +
+      '</div>' + networkPanel(provider.name + " live player directory", "Current public MKWii player records from active rooms",
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>PLAYER</th><th>PROFILE ID</th><th>FRIEND CODE</th><th>VS ELO</th><th>BATTLE ELO</th><th>LOCAL SLOTS</th><th>STATUS</th><th>ROOM / REGION</th><th>CONNECTION MAP</th><th>FAILURES</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="10">No player roster returned in the current group feed.</td></tr>') +
+        '</tbody></table></div>' +
+        (provider.error ? '<p class="network-error" style="margin-top:12px">' + esc(provider.error) + '</p>' : ''));
+  }
+
+  function renderInstanceRacesPage(key) {
+    const provider = networkState[key];
+    const races = (provider.roomGroups || []).filter(room => room.race && Number(room.race.num || 0) > 0);
+    const rows = races.map(room => {
+      const race = room.race || {};
+      return '<tr><td class="mono">' + esc(room.id) + '</td><td>' + esc(room.type) +
+        '</td><td>' + fmt(race.num) + '</td><td>' + esc(courseDisplayName(race.trackName || race.courseName, race.course)) +
+        '</td><td>' + (race.cc == null ? "—" : fmt(race.cc) + " CC") +
+        '</td><td>' + fmt(room.playerSlots) + '</td></tr>';
+    }).join("");
+    return '<div class="network-section-grid">' +
+      networkStat("ACTIVE ROOMS", provider.rooms) +
+      networkStat("ROOMS WITH RACE DATA", races.length) +
+      networkStat("ONLINE PLAYER SLOTS", provider.onlinePlayers) +
+      networkStat("ACTIVE PLAYER SLOTS", provider.activePlayers) +
+      '</div>' + networkPanel(provider.name + " active race telemetry", "Current race numbers and course data from active groups",
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>ROOM</th><th>TYPE</th><th>RACE #</th><th>COURSE</th><th>ENGINE CLASS</th><th>PLAYER SLOTS</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="6">No active room currently exposes race metadata. This is live room telemetry, not a historical race archive.</td></tr>') +
+        '</tbody></table></div>');
+  }
+
+  function renderInstanceMetaPage(key) {
+    const provider = networkState[key];
+    const players = allInstancePlayers(key);
+    const vs = players.filter(player => number(player.versusElo) !== null).slice().sort((a, b) => b.versusElo - a.versusElo).slice(0, 10);
+    const battle = players.filter(player => number(player.battleElo) !== null).slice().sort((a, b) => b.battleElo - a.battleElo).slice(0, 10);
+    const ranks = (items, field, label) => '<div class="rank-list">' + (items.length ? items.map((player, index) =>
+      '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") +
+      '</span><span class="rank-name">' + esc(player.name) + '<div class="subnote">' + esc(player.roomId || "—") +
+      '</div></span><span class="rank-value">' + fmt(player[field]) + ' ' + label + '</span></div>').join("") :
+      '<div class="empty-state">NO LIVE PLAYER RATING RECORDS</div>') + '</div>';
+    const roomSummary = provider.roomBreakdown || {}, playerSummary = provider.playerBreakdown || {};
+    return '<div class="network-section-grid">' +
+      networkStat("ONLINE PLAYERS", provider.onlinePlayers) +
+      networkStat("ACTIVE PLAYER SLOTS", provider.activePlayers) +
+      networkStat("ONLINE CONSOLES", provider.onlineSessions) +
+      networkStat("ACTIVE CONSOLES", provider.activeSessions) +
+      networkStat("ACTIVE GROUPS", provider.rooms) +
+      networkStat("PUBLIC GROUPS", roomSummary.public) +
+      networkStat("PRIVATE GROUPS", roomSummary.private) +
+      networkStat("JOINABLE GROUPS", roomSummary.joinable) +
+      networkStat("SUSPENDED GROUPS", roomSummary.suspended) +
+      networkStat("GROUPS WITH ACTIVE RACE", roomSummary.withRace) +
+      networkStat("PLAYERS WITH FRIEND CODES", playerSummary.withFriendCode) +
+      networkStat("PLAYERS WITH VS ELO", playerSummary.withVersusElo) +
+      networkStat("PLAYERS WITH BATTLE ELO", playerSummary.withBattleElo) +
+      networkStat("CONNECTION FAILURES", playerSummary.connectionFailures) +
+      '</div><div class="lower-grid">' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Live VS ELO leaders</strong><small>Visible active players only</small></div></div><div class="panel-body">' + ranks(vs, "versusElo", "VS ELO") + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Live Battle ELO leaders</strong><small>Visible active players only</small></div></div><div class="panel-body">' + ranks(battle, "battleElo", "BATTLE ELO") + '</div></section></div>' +
+      networkPanel(provider.name + " data limits", "Public feed coverage",
+        '<p class="network-section-note">The public API exposes current counters, room rosters, player profile IDs, friend codes, VS / Battle ELO, local-player counts, connection diagnostics and active race metadata. These are live snapshots, not a persistent historical race-results database or permanent player archive.</p>' +
+        '<p class="network-section-note">Collector snapshot: ' + esc(localTime(provider.updatedAt)) + '.</p>' +
+        (provider.error ? '<p class="network-error">' + esc(provider.error) + '</p>' : ''));
+  }
+
+  function renderWfcInstanceSection(section, key) {
+    if (section === "rooms") return renderInstanceRoomsPage(key);
+    if (section === "players") return renderInstancePlayersPage(key);
+    if (section === "races") return renderInstanceRacesPage(key);
+    if (section === "meta") return renderInstanceMetaPage(key);
+    return networkUnavailable(networkState[key].name + " time trials",
+      "No public time-trial or ghost leaderboard endpoint has been verified for this network. Active race metadata is available under Races.");
+  }
+
     function retroSnapshot() {
     const s = appState();
     const status = s.roomStatus || {};
@@ -561,7 +864,9 @@
     return [
       Object.assign(retroSnapshot(), { key: "retro" }),
       Object.assign({}, networkState.wiimmfi, { key: "wiimmfi", url: WIIMMFI_PAGE }),
-      Object.assign({}, networkState.wiilink, { key: "wiilink", url: WIILINK_URL })
+      Object.assign({}, networkState.wiilink, { key: "wiilink", url: WIILINK_URL }),
+      Object.assign({}, networkState.ikwfc, { key: "ikwfc", url: "https://ikwfc.xyz/" }),
+      Object.assign({}, networkState.ninjawfc, { key: "ninjawfc", url: "https://www.ninjawfc.com/" })
     ];
   }
 
@@ -605,13 +910,13 @@
       }
     } else {
       features = capability("Live rooms / players", provider.onlinePlayers === null ? "unavailable" : "yes", provider.onlinePlayers !== null) +
-        capability("Friend codes", "yes", true) +
-        capability("VS / Battle ELO", "yes", true) +
-        capability("Connection quality", provider.roomGroups && provider.roomGroups.length ? "yes" : "not in active rooms", !!(provider.roomGroups && provider.roomGroups.length));
+        capability("Friend codes", provider.playerBreakdown && provider.playerBreakdown.withFriendCode ? "yes" : "not in current rosters", !!(provider.playerBreakdown && provider.playerBreakdown.withFriendCode)) +
+        capability("VS / Battle ELO", provider.playerBreakdown && provider.playerBreakdown.withVersusElo ? "yes" : "not in current rosters", !!(provider.playerBreakdown && (provider.playerBreakdown.withVersusElo || provider.playerBreakdown.withBattleElo))) +
+        capability("Active race metadata", provider.roomBreakdown && provider.roomBreakdown.withRace ? "yes" : "none currently", !!(provider.roomBreakdown && provider.roomBreakdown.withRace));
       substats = '<div class="network-substats"><div><b>' + fmt(provider.activePlayers) + '</b><span>ACTIVE PLAYER SLOTS</span></div><div><b>' + fmt(provider.onlineSessions) + '</b><span>ONLINE CONSOLES</span></div></div>';
     }
     return '<article class="network-card">' +
-      '<div class="network-card-head"><div><div class="network-name">' + esc(provider.name) + '</div><div class="network-source">' + esc(provider.key === "retro" ? "RETRO REWIND / RETRO WFC" : provider.key === "wiimmfi" ? "WIIMMFI PROJECT" : "WIILINK TEAM") + '</div></div>' + statusLabel(provider) + '</div>' +
+      '<div class="network-card-head"><div><div class="network-name">' + esc(provider.name) + '</div><div class="network-source">' + esc(provider.key === "retro" ? "RETRO REWIND / RETRO WFC" : provider.key === "wiimmfi" ? "WIIMMFI PROJECT" : provider.key === "wiilink" ? "WIILINK TEAM" : provider.key === "ikwfc" ? "INSANE KART WFC" : "NINJA WFC") + '</div></div>' + statusLabel(provider) + '</div>' +
       '<div class="network-numbers"><div><span>MKWII PLAYERS ONLINE</span><b>' + fmt(provider.onlinePlayers) + '</b></div><div><span>ACTIVE ROOMS</span><b>' + fmt(provider.rooms) + '</b></div></div>' +
       substats +
       '<p class="network-detail">' + esc(provider.detail || "") + '</p>' +
@@ -691,7 +996,23 @@
         '</tbody></table></div></section>'
       : '<section><div class="panel-title"><strong>WiiLink WFC</strong><small>Live activity detail</small></div><div class="empty-state">WiiLink live room details are currently unavailable. ' + esc(wiilink.error || "") + '</div></section>';
 
-    return '<div class="network-live-grid">' + wiimmfiSection + wiilinkSection + '</div>';
+    const instanceSections = ["ikwfc", "ninjawfc"].map(key => {
+      const provider = networkState[key];
+      const rows = (provider.roomGroups || []).map(room => {
+        const race = room.race || {};
+        const roster = (room.players || []).map(player => '<div class="network-player-line"><b>' + esc(player.name) + '</b><span>' +
+          (player.friendCode ? esc(player.friendCode) + " · " : "") + "VS " + fmt(player.versusElo) + " / BT " + fmt(player.battleElo) + '</span></div>').join("");
+        return '<tr><td class="mono">' + esc(room.id) + '</td><td>' + esc(room.type) + '</td><td>' + esc(room.region || "—") +
+          '</td><td>' + esc(room.created ? localTime(room.created) : "—") + '</td><td>' +
+          (race.num == null ? "—" : fmt(race.num)) + (race.course == null ? "" : " · " + esc(courseDisplayName(race.trackName || race.courseName, race.course))) +
+          '</td><td>' + fmt(room.playerSlots) + '<div class="network-room-players">' + roster + '</div></td></tr>';
+      }).join("");
+      return '<section><div class="panel-title"><strong>' + esc(provider.name) + '</strong><small>Public rooms, live player roster and VS / Battle ELO</small></div>' +
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>ROOM</th><th>TYPE</th><th>REGION</th><th>CREATED</th><th>ACTIVE RACE</th><th>PLAYER ROSTER</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="6">' + esc(provider.status === "unavailable" ? provider.error || "Live source unavailable." : "No active rooms currently returned.") + '</td></tr>') +
+        '</tbody></table></div></section>';
+    }).join("");
+    return '<div class="network-live-grid">' + wiimmfiSection + wiilinkSection + instanceSections + '</div>';
   }
 
   const networkSectionTitles = {
@@ -704,7 +1025,7 @@
   let activeSectionPage = null;
 
   function networkPageShell(section, network, body) {
-    const names = { retro: "RETRO WFC", wiimmfi: "WIIMMFI", wiilink: "WIILINK WFC" };
+    const names = { retro: "RETRO WFC", wiimmfi: "WIIMMFI", wiilink: "WIILINK WFC", ikwfc: "IKWFC", ninjawfc: "NINJAWFC" };
     const heading = networkSectionTitles[section] || ["NETWORK DATA", "Live network telemetry."];
     return '<div class="network-section-heading"><div><div class="network-eyebrow">' +
       esc(names[network] || network.toUpperCase()) + ' // ' + esc(heading[0]) +
@@ -1059,6 +1380,9 @@
       if (section === "races") return renderWiiLinkRacesPage();
       if (section === "meta") return renderWiiLinkMetaPage();
     }
+    if (network === "ikwfc" || network === "ninjawfc") {
+      return renderWfcInstanceSection(section, network);
+    }
     return networkUnavailable("No public " + (network === "wiimmfi" ? "Wiimmfi" : "WiiLink") + " time-trial feed",
       "This network does not publish a public MKWii ghost or time-trial leaderboard through the endpoints currently available to the dashboard. The submenu is retained for consistency, but no results are fabricated.");
   }
@@ -1223,7 +1547,12 @@
     if (networkState.busy) return;
     networkState.busy = true;
     networkState.lastAttempt = new Date();
-    await Promise.allSettled([refreshWiimmfi(), refreshWiiLink()]);
+    await Promise.allSettled([
+      refreshWiimmfi(),
+      refreshWiiLink(),
+      refreshWfcInstance("ikwfc", "IKWFC", IKWFC_API),
+      refreshWfcInstance("ninjawfc", "NinjaWFC", NINJAWFC_API)
+    ]);
     networkState.busy = false;
     if (typeof window.updateMetrics === "function") window.updateMetrics();
     if (activeSectionPage && activeSectionPage.network !== "retro") window.renderView();
