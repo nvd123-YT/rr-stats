@@ -625,6 +625,11 @@ async function openPlayer(pid, friendCode) {
     }
   };
   if (!profile.friendCode) profile.friendCode = full.fc || (profile.player && profile.player.friendCode) || "";
+  if (!profile.vrHistory && profile.friendCode) {
+    try {
+      profile.vrHistory = await api("/leaderboard/player/" + encodeURIComponent(profile.friendCode) + "/history");
+    } catch (_) { profile.vrHistory = null; }
+  }
   if (!profile.badges.length && Array.isArray(full.badges)) profile.badges = full.badges;
   if (!profile.raceStats && full.raceStats) profile.raceStats = full.raceStats;
 
@@ -657,6 +662,18 @@ async function loadPlayerProfileRacePage(page) {
     profile.racesLoading = false;
     renderView();
   }
+}
+
+function exportPlayerVRHistory() {
+  const profile = state.playerProfile;
+  if (!profile) return;
+  const history = historyArray(profile.vrHistory);
+  exportCsv(history.map(point => ({
+    date: point.date, vrChange: point.vrChange, totalVR: point.totalVR
+  })), [
+    { key: "date", label: "date" }, { key: "vrChange", label: "vrChange" },
+    { key: "totalVR", label: "totalVR" }
+  ], "retro-wfc-player-" + (profile.friendCode || profile.pid) + "-all-vr-history.csv");
 }
 
 function exportPlayerRaceHistory() {
@@ -814,7 +831,8 @@ function renderPlayerProfile() {
 
   return '<div class="player-profile-toolbar"><button class="secondary-button" type="button" data-action="player-profile-back">← BACK TO ' + backLabel + '</button>' +
     '<button class="quiet-button" type="button" data-action="player-profile-refresh">REFRESH PROFILE ↻</button>' +
-    '<button class="quiet-button" type="button" data-action="player-profile-export">EXPORT ALL RACES ↓</button></div>' +
+    '<button class="quiet-button" type="button" data-action="player-profile-export">EXPORT ALL RACES ↓</button>' +
+    '<button class="quiet-button" type="button" data-action="player-profile-export-vr">EXPORT VR HISTORY ↓</button></div>' +
     '<section class="panel player-profile-hero"><div class="player-profile-identity">' + mii +
       '<div><div class="detail-kicker">RETRO WFC PLAYER DOSSIER</div><h2>' + esc(name) + '</h2>' +
       '<div class="player-profile-subline">FC ' + esc(fc) + ' · PID ' + esc(pid) +
@@ -969,6 +987,7 @@ document.addEventListener("click", event => {
     const profile = state.playerProfile;
     if (profile) openPlayer(profile.pid, profile.friendCode);
   } else if (action === "player-profile-export") exportPlayerRaceHistory();
+  else if (action === "player-profile-export-vr") exportPlayerVRHistory();
   else if (action === "player-race-page") loadPlayerProfileRacePage(Number(button.dataset.page));
   else if (action === "player-vr-page") {
     if (state.playerProfile) {
