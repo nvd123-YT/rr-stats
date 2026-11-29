@@ -442,6 +442,7 @@ async function refreshOverviewCollections() {
     const page = normalizePage(results[0].value);
     state.races = page.items;
     state.raceTotal = page.totalCount;
+    state.racePage = page.currentPage;
     state.racePages = page.totalPages;
   }
   if (results[1].status === "fulfilled") {
@@ -469,7 +470,12 @@ async function refreshSlow() {
   const results = await Promise.allSettled([
     api("/racestats/global"),
     api("/roomstatus/analytics"),
-    api("/racestats/races?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 12)),
+    api("/racestats/races?" + (() => {
+      const query = new URLSearchParams(state.raceFilters);
+      query.set("page", String(state.racePage || 1));
+      query.set("pageSize", state.detailedAnalytics ? "50" : "25");
+      return query.toString();
+    })()),
     api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false"),
     apiText("/multiplier"),
     apiText("/multiplier?channel=beta"),
@@ -477,7 +483,13 @@ async function refreshSlow() {
   ]);
   if (results[0].status === "fulfilled") state.globalStats = results[0].value;
   if (results[1].status === "fulfilled") state.roomAnalytics = safeList(results[1].value);
-  if (results[2].status === "fulfilled") { const page = normalizePage(results[2].value); state.races = page.items; state.raceTotal = page.totalCount; }
+  if (results[2].status === "fulfilled") {
+    const page = normalizePage(results[2].value);
+    state.races = page.items;
+    state.raceTotal = page.totalCount;
+    state.racePage = page.currentPage;
+    state.racePages = page.totalPages;
+  }
   if (results[3].status === "fulfilled") { state.leaderboard = safeList(results[3].value && results[3].value.players); state.leaderboardTotal = Number(results[3].value && results[3].value.totalCount) || state.leaderboard.length; state.leaderboardPages = Number(results[3].value && results[3].value.totalPages) || 1; }
   if (results[4].status === "fulfilled") { const value = Number.parseFloat(results[4].value); state.vrMultipliers.stable = Number.isFinite(value) ? value : null; }
   if (results[5].status === "fulfilled") { const value = Number.parseFloat(results[5].value); state.vrMultipliers.beta = Number.isFinite(value) ? value : null; }
@@ -891,7 +903,14 @@ function openRace(index) {
   $("#detailOverlay").hidden = false;
   document.body.style.overflow = "hidden";
   const participants = safeList(race.participants).slice().sort((a, b) => Number(a.finishPos) - Number(b.finishPos));
-  const rows = participants.map(player => '<tr><td class="mono lime">#' + fmt(player.finishPos) + '</td><td>' + esc(player.name || player.friendCode || "Unknown player") + '</td><td class="mono">' + esc(player.friendCode || "—") + '</td><td>' + esc(player.characterName || "—") + '</td><td>' + esc(player.vehicleName || "—") + '</td><td class="mono">' + esc(player.finishTimeDisplay || "—") + '</td><td class="mono">' + fmt(player.framesIn1st) + '</td></tr>').join("");
+  const rows = participants.map(player => {
+    const pid = player.profileId || player.pid || "";
+    const playerName = player.name || player.friendCode || "Unknown player";
+    const name = pid || player.friendCode
+      ? playerButton({ pid, friendCode: player.friendCode, name: playerName })
+      : esc(playerName);
+    return '<tr><td class="mono lime">#' + fmt(player.finishPos) + '</td><td>' + name + '</td><td class="mono">' + esc(player.friendCode || "—") + '</td><td>' + esc(player.characterName || "—") + '</td><td>' + esc(player.vehicleName || "—") + '</td><td class="mono">' + esc(player.finishTimeDisplay || "—") + '</td><td class="mono">' + fmt(player.framesIn1st) + '</td></tr>';
+  }).join("");
   $("#detailContent").innerHTML = '<div class="detail-head"><div class="detail-kicker">RACE RECORD // ' + esc(race.roomId || "") + '</div><div class="detail-name" id="detailTitle">' + esc(courseDisplayName(race.trackName, race.courseId)) + '</div><div class="detail-sub">' + dateTime(race.timestamp) + ' · ROOM ' + esc(race.roomId || "—") + ' · RACE #' + fmt(race.raceNumber) + '</div></div><div class="stat-pills"><div class="stat-pill"><b>' + participants.length + '</b><span>PARTICIPANTS</span></div><div class="stat-pill"><b>' + fmt(race.engineClassId) + '</b><span>ENGINE CLASS</span></div><div class="stat-pill"><b>' + fmt(race.courseId) + '</b><span>COURSE ID</span></div><div class="stat-pill"><b>' + esc(race.gameMode || "—") + '</b><span>MODE</span></div></div><section class="detail-section"><h3>Finishing order + character combos</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>PLACE</th><th>PLAYER</th><th>FRIEND CODE</th><th>CHARACTER</th><th>VEHICLE</th><th>TIME</th><th>FRAMES IN 1ST</th></tr></thead><tbody>' + (rows || '<tr><td colspan="7">No participant detail returned.</td></tr>') + '</tbody></table></div></section><section class="detail-section"><h3>Race metadata</h3><div class="subnote">Public room: ' + (race.isPublic == null ? "not reported" : race.isPublic ? "yes" : "no") + ' · Exact finish positions and setup names are provided by the RWFC race-result archive.</div></section>';
 }
 function closeOverlay() {
