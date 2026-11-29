@@ -162,6 +162,24 @@ jobs:
             const results = await Promise.all(entries.map(async ([key, url]) => [key, await getPublicStatsPage(url)]));
             return Object.fromEntries(results);
           }
+          async function probePortalAsset(url) {
+            const result = await getPublicStatsPage(url);
+            const body = result.body || '';
+            const strings = [...body.matchAll(/["'`]([^"'`]{1,220})["'`]/g)]
+              .map(match => match[1])
+              .filter(value => /api|stats|status|room|player|online|health|metric|port|9001/i.test(value))
+              .slice(0, 160);
+            const contexts = [];
+            for (const token of ['/api', 'fetch(', 'axios', 'baseURL', '9001']) {
+              let at = body.indexOf(token);
+              if (at >= 0) contexts.push({ token, excerpt: body.slice(Math.max(0, at - 180), Math.min(body.length, at + 320)) });
+            }
+            return {
+              ok: result.ok, status: result.status, contentType: result.contentType,
+              finalUrl: result.finalUrl, bytes: body.length, error: result.error,
+              strings, contexts
+            };
+          }
 
           (async () => {
             const legacyPageUrls = [
@@ -177,7 +195,17 @@ jobs:
               ['dawnofthedDomainStats', 'http://dawnofthedwfc.de:9001/'],
               ['dawnofthedDomainStatsTls', 'https://dawnofthedwfc.de:9001/']
             ];
-            const [ikwfc, ninjawfc, dawnofthedApi, legacyPages] = await Promise.all([
+            const portalPaths = [
+              ['apiStats', 'http://172.8.199.18/api/stats?game=mariokartwii'],
+              ['apiGroups', 'http://172.8.199.18/api/groups?game=mariokartwii'],
+              ['apiStatus', 'http://172.8.199.18/api/status'],
+              ['apiOnline', 'http://172.8.199.18/api/online'],
+              ['apiRooms', 'http://172.8.199.18/api/rooms'],
+              ['status', 'http://172.8.199.18/status'],
+              ['stats', 'http://172.8.199.18/stats'],
+              ['health', 'http://172.8.199.18/health']
+            ];
+            const [ikwfc, ninjawfc, dawnofthedApi, legacyPages, portalAsset, portalPathsResult] = await Promise.all([
               collect(['https://ikwfc.xyz/api']),
               // The public NinjaWFC project currently references nas.ninjawfc.com,
               // but the host resolves to a Netgear router certificate rather than
@@ -188,14 +216,16 @@ jobs:
               // Test WiiLink-compatible public feeds without assuming the page port
               // or exposing any console credentials.
               collect(['https://dawnofthedwfc.de/api', 'http://dawnofthedwfc.de/api']),
-              probePages(legacyPageUrls)
+              probePages(legacyPageUrls),
+              probePortalAsset('http://172.8.199.18/assets/index-CbQIbWK6.js'),
+              probePages(portalPaths)
             ]);
             const snapshot = {
               schemaVersion: 1,
               fetchedAt: new Date().toISOString(),
               collector: 'GitHub Actions',
               instances: { ikwfc, ninjawfc },
-              dawnofthed: { api: dawnofthedApi, probes: legacyPages }
+              dawnofthed: { api: dawnofthedApi, probes: legacyPages, portalAsset, portalPaths: portalPathsResult }
             };
             fs.writeFileSync('wfc-instances-snapshot.json', JSON.stringify(snapshot, null, 2) + '\n');
             const pageSummary = Object.fromEntries(Object.entries(legacyPages).map(([key, value]) => [key, {
@@ -217,7 +247,13 @@ jobs:
                 stats: { ok: dawnofthedApi.stats.ok, status: dawnofthedApi.stats.status, bytes: dawnofthedApi.stats.body.length, url: dawnofthedApi.stats.url, error: dawnofthedApi.stats.error },
                 groups: { ok: dawnofthedApi.groups.ok, status: dawnofthedApi.groups.status, bytes: dawnofthedApi.groups.body.length, url: dawnofthedApi.groups.url, error: dawnofthedApi.groups.error }
               },
-              publicStatsPageProbes: pageSummary
+              publicStatsPageProbes: pageSummary,
+              dawnofthedPortalAsset: portalAsset,
+              dawnofthedPortalPaths: Object.fromEntries(Object.entries(portalPathsResult).map(([key, value]) => [key, {
+                ok: value.ok, status: value.status, contentType: value.contentType,
+                finalUrl: value.finalUrl, bytes: value.body.length, error: value.error,
+                preview: value.body.slice(0, 300)
+              }]))
             }, null, 2));
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
