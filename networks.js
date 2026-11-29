@@ -849,7 +849,7 @@
     ];
     const regions = (w.regions || []).map(r => '<tr><td class="mono">' + esc(r.id) +
       '</td><td>' + fmt(r.players) + '</td></tr>').join("");
-    const rooms = w.breakdown || {};
+    const rooms = w.coverage || w.breakdown || {};
     const roomMetrics = [
       ["ROOM RECORDS", rooms.rooms == null ? w.rooms : rooms.rooms],
       ["REGION CODES", rooms.regions == null ? (w.regions || []).length : rooms.regions],
