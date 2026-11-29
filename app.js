@@ -257,6 +257,11 @@ const apiInFlight = new Map();
 const API_TIMEOUT_MS = 10000;
 function apiCacheTtl(path) {
   if (path === "/roomstatus" || path === "/roomstatus/stats") return 8000;
+  // RWFC caches global race aggregates for five minutes; mirror that locally
+  // so returning to a previously selected range does not re-run heavy queries.
+  if (path.startsWith("/racestats/global")) return 5 * 60 * 1000;
+  if (path.startsWith("/racestats/races")) return 60 * 1000;
+  if (path === "/roomstatus/analytics" || path.startsWith("/roomstatus/analytics?")) return 30 * 1000;
   if (path === "/timetrial/tracks") return 10 * 60 * 1000;
   if (path.startsWith("/multiplier")) return 60 * 1000;
   return 15000;
