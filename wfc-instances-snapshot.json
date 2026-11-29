@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T07:28:38.836Z",
+  "fetchedAt": "2026-11-29T07:29:57.919Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -46,7 +46,7 @@
       "groups": {
         "ok": true,
         "status": 200,
-        "body": "[{\"id\":\"QYVXHN\",\"game\":\"mariokartwii\",\"created\":\"2026-11-29T06:37:37.575305398Z\",\"type\":\"anybody\",\"suspend\":true,\"host\":\"0\",\"rk\":\"vs_760\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"122090\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"2705-8306-1738\",\"ev\":\"502\",\"eb\":\"991\",\"mii\":[{\"data\":\"AAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEDUJAMYYoogiMCFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"78732\",\"name\":\"△ΔΧΞL_ΔΧΖ△\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3865-4713-5372\",\"ev\":\"28326\",\"eb\":\"1010\",\"mii\":[{\"data\":\"gBYlswOUA6cDngBMAF8DlAOnA5Yls38vgAAAAAAAAAACHD3AShUNE5DODngUVbhPAIkAioVDAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"△ΔΧΞL_ΔΧΖ△\"}]}}}]",
+        "body": "[{\"id\":\"QYVXHN\",\"game\":\"mariokartwii\",\"created\":\"2026-11-29T06:37:37.575305398Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs_760\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"122090\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"2705-8306-1738\",\"ev\":\"501\",\"eb\":\"991\",\"mii\":[{\"data\":\"AAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEDUJAMYYoogiMCFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"78732\",\"name\":\"△ΔΧΞL_ΔΧΖ△\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3865-4713-5372\",\"ev\":\"28330\",\"eb\":\"1010\",\"mii\":[{\"data\":\"gBYlswOUA6cDngBMAF8DlAOnA5Yls38vgAAAAAAAAAACHD3AShUNE5DODngUVbhPAIkAioVDAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"△ΔΧΞL_ΔΧΖ△\"}]}}}]",
         "error": null,
         "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
@@ -445,6 +445,54 @@
         "finalUrl": "https://zwei.moe/api/groups?game=mariokartwii",
         "body": "",
         "error": "fetch failed · code=UNSPECIFIED · cause=CA certificate key too weak"
+      },
+      "wfzweiPort9001Root": {
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html",
+        "finalUrl": "http://zwei.moe:9001/",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:28:53.330033</i><br>\n    </html>",
+        "error": null
+      },
+      "wfzweiPort9001Stats": {
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html",
+        "finalUrl": "http://zwei.moe:9001/stats",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:28:53.330033</i><br>\n    </html>",
+        "error": null
+      },
+      "wfzweiIp9001Root": {
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html",
+        "finalUrl": "http://172.104.88.237:9001/",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:28:53.330033</i><br>\n    </html>",
+        "error": null
+      },
+      "wfzweiIp9001Stats": {
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html",
+        "finalUrl": "http://172.104.88.237:9001/stats",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:28:53.330033</i><br>\n    </html>",
+        "error": null
+      },
+      "wfzweiAltIp9001Root": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://104.131.93.87:9001/",
+        "body": "",
+        "error": "This operation was aborted"
+      },
+      "wfzweiAltIp9001Stats": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://104.131.93.87:9001/stats",
+        "body": "",
+        "error": "This operation was aborted"
       }
     },
     "portalAsset": {
