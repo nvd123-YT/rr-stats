@@ -645,3 +645,28 @@ body{
 }
 .track-profile-scan-failures{margin:-5px 0 14px;color:#efbd82;font:10px var(--mono)}
 .track-scan-retry{align-self:flex-start;margin-top:3px}
+
+/* Separate the normal VR board from RWFC moderation-flagged profiles. */
+.player-list-tabs{
+  display:flex;align-items:center;gap:7px;padding:11px 18px;
+  border-bottom:1px solid rgba(135,157,174,.13);
+  background:rgba(11,18,27,.42);
+}
+.player-list-tab{
+  display:inline-flex;align-items:center;gap:8px;padding:8px 11px;
+  border:1px solid transparent;border-radius:7px;background:transparent;
+  color:#94a5b5;font:10px var(--mono);letter-spacing:.6px;cursor:pointer;
+}
+.player-list-tab span{
+  color:#6f8293;font-size:9px;
+}
+.player-list-tab:hover{background:rgba(134,173,255,.07);color:#dce8ff}
+.player-list-tab.active{
+  border-color:rgba(134,173,255,.32);background:rgba(134,173,255,.1);color:#b8ceff;
+}
+.player-list-tab.active span{color:#d0ddff}
+.player-list-panel .empty-state{padding:26px 18px}
+@media(max-width:520px){
+  .player-list-tabs{padding:9px 12px}
+  .player-list-tab{flex:1;justify-content:center;padding:8px 5px}
+}

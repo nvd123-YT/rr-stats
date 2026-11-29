@@ -31,6 +31,14 @@ const state = {
   leaderboardTotal: 0,
   leaderboardPages: 1,
   leaderboardFilters: { search: "", sortBy: "rank", ascending: true, activeDays: "", vehicleFilter: "" },
+  playerListMode: "leaderboard",
+  suspiciousPlayers: [],
+  suspiciousNextPage: 1,
+  suspiciousTotalPages: 1,
+  suspiciousLoaded: false,
+  suspiciousLoading: false,
+  suspiciousComplete: false,
+  suspiciousError: "",
   selectedPlayer: null,
   selectedRace: null,
   raceProfile: null,
@@ -575,7 +583,34 @@ function renderRaces() {
 }
 function renderPlayers() {
   const f = state.leaderboardFilters;
-  return '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>VR leaderboard</strong><small>Rank order puts RWFC-flagged profiles last. Their ratings are marked ⚠ and can still be inspected.</small></div><span class="panel-kicker">' + fmt(state.leaderboardTotal) + ' PLAYERS</span></div><div class="panel-body"><form id="playerFilterForm" class="toolbar"><input id="playerSearch" class="searchbar" placeholder="Search player name or friend code…" value="' + esc(f.search) + '"><select id="playerSort" class="filter-control"><option value="rank"' + (f.sortBy === "rank" ? " selected" : "") + '>Sort: rank (trusted first)</option><option value="vr"' + (f.sortBy === "vr" ? " selected" : "") + '>Sort: VR (includes flagged)</option><option value="name"' + (f.sortBy === "name" ? " selected" : "") + '>Sort: name</option><option value="vrgain24"' + (f.sortBy === "vrgain24" ? " selected" : "") + '>Sort: 24h VR gain</option><option value="vrgain7"' + (f.sortBy === "vrgain7" ? " selected" : "") + '>Sort: 7d VR gain</option><option value="lastSeen"' + (f.sortBy === "lastSeen" ? " selected" : "") + '>Sort: last seen</option></select><select id="playerVehicle" class="filter-control"><option value="">All vehicles</option><option value="kart"' + (f.vehicleFilter === "kart" ? " selected" : "") + '>Kart</option><option value="bike"' + (f.vehicleFilter === "bike" ? " selected" : "") + '>Bike</option></select><select id="playerActive" class="filter-control"><option value="">Any activity</option><option value="1">Active in 1 day</option><option value="7">Active in 7 days</option><option value="30">Active in 30 days</option></select><button class="primary-button" type="submit">FILTER ↗</button></form></div><div class="table-wrap"><table class="data-table"><thead><tr><th>RANK</th><th>PLAYER</th><th>FRIEND CODE</th><th>VR</th><th>24H CHANGE</th><th>LAST SEEN</th><th>WATCHLIST</th></tr></thead><tbody>' + leaderboardRows(state.leaderboard) + '</tbody></table></div><div class="table-actions"><span class="subnote">Your saved racers stay in this browser only.</span><div class="pagination"><button data-action="player-page" data-page="' + Math.max(1, state.leaderboardPage - 1) + '"' + (state.leaderboardPage <= 1 ? " disabled" : "") + '>‹</button><span>PAGE ' + state.leaderboardPage + ' / ' + Math.max(1, state.leaderboardPages) + '</span><button data-action="player-page" data-page="' + Math.min(state.leaderboardPages, state.leaderboardPage + 1) + '"' + (state.leaderboardPage >= state.leaderboardPages ? " disabled" : "") + '>›</button></div></div></section>';
+  const suspiciousMode = state.playerListMode === "suspicious";
+  const activeCount = suspiciousMode ? state.suspiciousPlayers.length : state.leaderboardTotal;
+  const tabs = '<div class="player-list-tabs" role="group" aria-label="Player list">' +
+    '<button type="button" class="player-list-tab' + (!suspiciousMode ? ' active' : '') + '" data-action="player-list-view" data-list="leaderboard" aria-pressed="' + (!suspiciousMode ? 'true' : 'false') + '">ALL PLAYERS <span>' + fmt(state.leaderboardTotal) + '</span></button>' +
+    '<button type="button" class="player-list-tab' + (suspiciousMode ? ' active' : '') + '" data-action="player-list-view" data-list="suspicious" aria-pressed="' + (suspiciousMode ? 'true' : 'false') + '">SUSPICIOUS <span>' + (state.suspiciousLoaded ? fmt(state.suspiciousPlayers.length) : 'VIEW') + '</span></button>' +
+    '</div>';
+  const heading = suspiciousMode ? "Suspicious profiles" : "VR leaderboard";
+  const description = suspiciousMode
+    ? "Profiles flagged by Retro WFC moderation for review. A flag is a moderation status, not proof of wrongdoing."
+    : "Rank order puts RWFC-flagged profiles last. Their ratings are marked ⚠ and can still be inspected.";
+  const head = '<div class="panel-head"><div class="panel-title"><strong>' + heading + '</strong><small>' + description + '</small></div><span class="panel-kicker">' + (suspiciousMode ? fmt(activeCount) + ' FLAGGED' : fmt(activeCount) + ' PLAYERS') + '</span></div>';
+  if (suspiciousMode) {
+    if (state.suspiciousLoading && !state.suspiciousPlayers.length) {
+      return '<section class="panel">' + head + tabs + '<div class="empty-state"><span class="loader"></span> Loading flagged profiles…</div></section>';
+    }
+    if (state.suspiciousError && !state.suspiciousPlayers.length) {
+      return '<section class="panel">' + head + tabs + '<div class="empty-state">SUSPICIOUS PROFILE LIST UNAVAILABLE · ' + esc(state.suspiciousError) + '<br><button class="quiet-button" type="button" data-action="suspicious-retry">RETRY</button></div></section>';
+    }
+    const body = state.suspiciousPlayers.length
+      ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>RANK</th><th>PLAYER</th><th>FRIEND CODE</th><th>VR</th><th>24H CHANGE</th><th>LAST SEEN</th><th>WATCHLIST</th></tr></thead><tbody>' + leaderboardRows(state.suspiciousPlayers) + '</tbody></table></div>'
+      : '<div class="empty-state">NO FLAGGED PROFILES WERE RETURNED BY RETRO WFC.</div>';
+    const more = !state.suspiciousComplete && state.suspiciousNextPage <= state.suspiciousTotalPages
+      ? '<div class="table-actions"><span class="subnote">' + (state.suspiciousLoading ? 'Loading more flagged profiles…' : 'More flagged profiles may be available.') + '</span><button class="quiet-button" type="button" data-action="suspicious-load-more"' + (state.suspiciousLoading ? ' disabled' : '') + '>LOAD MORE ↗</button></div>'
+      : '<div class="table-actions"><span class="subnote">All flagged profiles returned by the public leaderboard have been loaded.</span></div>';
+    const warning = state.suspiciousError ? '<div class="notice">Some flagged-profile pages could not be loaded: ' + esc(state.suspiciousError) + '</div>' : '';
+    return '<section class="panel">' + head + tabs + warning + body + (!state.suspiciousComplete && state.suspiciousPlayers.length ? more : '') + '</section>';
+  }
+  return '<section class="panel">' + head + tabs + '<div class="panel-body"><form id="playerFilterForm" class="toolbar"><input id="playerSearch" class="searchbar" placeholder="Search player name or friend code…" value="' + esc(f.search) + '"><select id="playerSort" class="filter-control"><option value="rank"' + (f.sortBy === "rank" ? " selected" : "") + '>Sort: rank (trusted first)</option><option value="vr"' + (f.sortBy === "vr" ? " selected" : "") + '>Sort: VR (includes flagged)</option><option value="name"' + (f.sortBy === "name" ? " selected" : "") + '>Sort: name</option><option value="vrgain24"' + (f.sortBy === "vrgain24" ? " selected" : "") + '>Sort: 24h VR gain</option><option value="vrgain7"' + (f.sortBy === "vrgain7" ? " selected" : "") + '>Sort: 7d VR gain</option><option value="lastSeen"' + (f.sortBy === "lastSeen" ? " selected" : "") + '>Sort: last seen</option></select><select id="playerVehicle" class="filter-control"><option value="">All vehicles</option><option value="kart"' + (f.vehicleFilter === "kart" ? " selected" : "") + '>Kart</option><option value="bike"' + (f.vehicleFilter === "bike" ? " selected" : "") + '>Bike</option></select><select id="playerActive" class="filter-control"><option value="">Any activity</option><option value="1">Active in 1 day</option><option value="7">Active in 7 days</option><option value="30">Active in 30 days</option></select><button class="primary-button" type="submit">FILTER ↗</button></form></div><div class="table-wrap"><table class="data-table"><thead><tr><th>RANK</th><th>PLAYER</th><th>FRIEND CODE</th><th>VR</th><th>24H CHANGE</th><th>LAST SEEN</th><th>WATCHLIST</th></tr></thead><tbody>' + leaderboardRows(state.leaderboard) + '</tbody></table></div><div class="table-actions"><span class="subnote">Your saved racers stay in this browser only.</span><div class="pagination"><button data-action="player-page" data-page="' + Math.max(1, state.leaderboardPage - 1) + '"' + (state.leaderboardPage <= 1 ? " disabled" : "") + '>‹</button><span>PAGE ' + state.leaderboardPage + ' / ' + Math.max(1, state.leaderboardPages) + '</span><button data-action="player-page" data-page="' + Math.min(state.leaderboardPages, state.leaderboardPage + 1) + '"' + (state.leaderboardPage >= state.leaderboardPages ? " disabled" : "") + '>›</button></div></div></section>';
 }
 function trackCategoryForCourse(courseId) {
   const found = safeList(state.trackCatalog).find(track => Number(track.courseId) === Number(courseId));
@@ -877,6 +912,71 @@ async function loadLeaderboard(page) {
       const root = $("#viewContent");
       if (root) root.innerHTML = '<div class="panel"><div class="empty-state">LEADERBOARD QUERY FAILED · ' + esc(error.message) + '</div></div>';
     }
+  }
+}
+async function loadSuspiciousPlayers(startPage, reset) {
+  if (state.suspiciousLoading) return;
+  if (reset) {
+    state.suspiciousPlayers = [];
+    state.suspiciousNextPage = 1;
+    state.suspiciousTotalPages = 1;
+    state.suspiciousLoaded = false;
+    state.suspiciousComplete = false;
+    state.suspiciousError = "";
+  }
+  if (state.suspiciousLoaded && !reset && (!startPage || startPage === 1)) {
+    renderView();
+    return;
+  }
+  state.suspiciousLoading = true;
+  state.suspiciousError = "";
+  if (state.view === "players" && state.playerListMode === "suspicious") renderView();
+  const pageSize = 50;
+  const maxPagesPerBatch = 20;
+  let page = Math.max(1, Number(startPage) || state.suspiciousNextPage || 1);
+  let boundaryFound = false;
+  let lastPayload = null;
+  try {
+    let fetched = 0;
+    while (page <= state.suspiciousTotalPages && fetched < maxPagesPerBatch) {
+      const query = new URLSearchParams({
+        page: String(page),
+        pageSize: String(pageSize),
+        sortBy: "rank",
+        ascending: "false"
+      });
+      const payload = await api("/leaderboard?" + query.toString());
+      lastPayload = payload || {};
+      state.suspiciousTotalPages = Math.max(1, Number(payload && payload.totalPages) || 1);
+      const records = safeList(payload && payload.players);
+      if (!records.length) {
+        boundaryFound = true;
+        break;
+      }
+      const flagged = records.filter(player => player && player.isSuspicious === true);
+      state.suspiciousPlayers.push(...flagged);
+      if (records.some(player => !player || player.isSuspicious !== true)) {
+        // The backend assigns all flagged profiles the final rank range, so descending
+        // rank order reaches every flagged profile before the first normal player.
+        boundaryFound = true;
+        page++;
+        break;
+      }
+      page++;
+      fetched++;
+    }
+    state.suspiciousNextPage = page;
+    state.suspiciousComplete = boundaryFound || page > state.suspiciousTotalPages;
+    state.suspiciousLoaded = true;
+    if (!state.suspiciousComplete && fetched >= maxPagesPerBatch) {
+      state.suspiciousError = "Showing the first " + fmt(state.suspiciousPlayers.length) + " flagged profiles. Use LOAD MORE to continue.";
+    }
+    if (lastPayload && lastPayload.stats) state.suspiciousStats = lastPayload.stats;
+  } catch (error) {
+    state.suspiciousError = String(error && error.message || error);
+  } finally {
+    state.suspiciousLoading = false;
+    if (state.view === "players" && state.playerListMode === "suspicious") renderView();
   }
 }
 async function openPlayer(pid, friendCode, playerName) {
@@ -1887,6 +1987,15 @@ document.addEventListener("click", event => {
   } else if (action === "open-race") openRace(Number(button.dataset.index));
   else if (action === "race-page") loadRaces(Number(button.dataset.page));
   else if (action === "player-page") loadLeaderboard(Number(button.dataset.page));
+  else if (action === "player-list-view") {
+    state.playerListMode = button.dataset.list === "suspicious" ? "suspicious" : "leaderboard";
+    if (state.playerListMode === "suspicious") {
+      if (!state.suspiciousLoaded) loadSuspiciousPlayers(1, true);
+      else renderView();
+    } else renderView();
+  }
+  else if (action === "suspicious-load-more") loadSuspiciousPlayers(state.suspiciousNextPage, false);
+  else if (action === "suspicious-retry") loadSuspiciousPlayers(1, true);
   else if (action === "favorite") {
     const fc = String(button.dataset.fc || "");
     if (state.favorites.has(fc)) state.favorites.delete(fc); else state.favorites.add(fc);

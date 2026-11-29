@@ -89,6 +89,10 @@ jobs:
           grep -q 'function loadTrackProfilePage' app.js
           grep -q 'data-action="open-track-record"' app.js
           grep -q 'function roomPlayerDisplayName' app.js
+          grep -q 'async function loadSuspiciousPlayers' app.js
+          grep -q 'data-action="player-list-view"' app.js
+          grep -q 'data-action="suspicious-load-more"' app.js
+          grep -q 'isSuspicious === true' app.js
           grep -q 'player.mii.name' app.js
           grep -q 'async function hydrateRoomPlayerNames' app.js
           grep -q 'hydrateRoomPlayerNames(state.rooms)' app.js
