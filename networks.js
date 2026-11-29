@@ -8,13 +8,13 @@
   const WIILINK_API = "https://api.wfc.wiilink24.com/api";
   const IKWFC_API = "https://ikwfc.xyz/api";
   const NINJAWFC_API = "https://nas.ninjawfc.com/api";
-  const REFRESH_MS = 45000;
+  const REFRESH_MS = 60000;
   const INSTANCE_SNAPSHOT_MAX_AGE_MS = 15 * 60 * 1000;
   const networkState = {
     wiimmfi: { name: "Wiimmfi", onlinePlayers: null, rooms: null, players: [], roomGroups: [], status: "waiting", detail: "Waiting for the public Mario Kart Wii status feed", updatedAt: null },
     wiilink: { name: "WiiLink WFC", onlinePlayers: null, activePlayers: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the public Mario Kart Wii API", updatedAt: null },
     ikwfc: { name: "IKWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking public IKWFC groups and stats", updatedAt: null, url: "https://ikwfc.xyz/" },
-    ninjawfc: { name: "NinjaWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking public NinjaWFC groups and stats", updatedAt: null, url: "https://www.ninjawfc.com/" },
+    ninjawfc: { name: "NinjaWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking public NinjaWFC groups and stats", updatedAt: null, url: "https://github.com/ImZeraora/NinjaWFC" },
     lastAttempt: null,
     busy: false
   };
