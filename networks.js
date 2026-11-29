@@ -210,9 +210,20 @@
     });
     const totalPlayers = roomRows.reduce((sum, room) => sum + (room.players == null ? 0 : room.players), 0);
     const regions = Array.from(byRegion.entries()).map(([id, players]) => ({ id, players })).sort((a, b) => b.players - a.players);
+    const breakdown = {
+      rooms: roomRows.length, playerSlots: totalPlayers, regions: regions.length,
+      roomsWithKnownAccess: roomRows.filter(room => room.privateRoom !== null).length,
+      privateRooms: roomRows.filter(room => room.privateRoom === true).length,
+      publicRooms: roomRows.filter(room => room.privateRoom === false).length,
+      roomsWithTrack: roomRows.filter(room => !!room.track).length,
+      roomsWithHost: roomRows.filter(room => !!room.host).length,
+      roomsWithRaceNumber: roomRows.filter(room => room.raceNumber !== null).length,
+      roomsWithRoster: roomRows.filter(room => Array.isArray(room.roster) && room.roster.length > 0).length,
+      roomsWithExtraFields: roomRows.filter(room => Array.isArray(room.details) && room.details.length > 0).length
+    };
     return {
       onlinePlayers: totalPlayers, rooms: roomRows.length,
-      players: roomRows.flatMap(room => room.roster || []), roomGroups: roomRows, regions,
+      players: roomRows.flatMap(room => room.roster || []), roomGroups: roomRows, regions, breakdown,
       method: "Wiimmfi legacy mkwx JSON room records", source: "legacy-json"
     };
   }
@@ -267,7 +278,7 @@
           players: hasText ? textParsed.players : [],
           roomGroups: hasText && textParsed.roomGroups.length ? textParsed.roomGroups : (jsonParsed ? jsonParsed.roomGroups : []),
           regions: hasText && textParsed.regions.length ? textParsed.regions : (jsonParsed ? jsonParsed.regions : []),
-          breakdown: hasText ? textParsed.breakdown : null,
+          breakdown: hasText ? textParsed.breakdown : (jsonParsed ? jsonParsed.breakdown : null),
           status: "live", detail: details.join(" · "),
           source: [hasJson ? "legacy-json" : null, hasText ? "status-text" : null].filter(Boolean).join("+"),
           error: details.filter(part => part.includes("feed:")).join(" · "),
@@ -836,11 +847,28 @@
     ];
     const regions = (w.regions || []).map(r => '<tr><td class="mono">' + esc(r.id) +
       '</td><td>' + fmt(r.players) + '</td></tr>').join("");
+    const rooms = w.breakdown || {};
+    const roomMetrics = [
+      ["ROOM RECORDS", rooms.rooms == null ? w.rooms : rooms.rooms],
+      ["REGION CODES", rooms.regions == null ? (w.regions || []).length : rooms.regions],
+      ["ROOMS WITH KNOWN ACCESS", rooms.roomsWithKnownAccess],
+      ["PUBLIC ROOMS", rooms.publicRooms], ["PRIVATE ROOMS", rooms.privateRooms],
+      ["ROOMS WITH TRACK", rooms.roomsWithTrack], ["ROOMS WITH HOST", rooms.roomsWithHost],
+      ["ROOMS WITH RACE NUMBER", rooms.roomsWithRaceNumber],
+      ["ROOMS WITH ROSTER", rooms.roomsWithRoster],
+      ["ROOMS WITH EXTRA FEED FIELDS", rooms.roomsWithExtraFields]
+    ];
     return '<div class="network-section-grid">' + metrics.map(item => networkStat(item[0], item[1])).join("") +
-      '</div>' + networkPanel("Wiimmfi regional population", "Current region counts, when published by the feed",
+      roomMetrics.map(item => networkStat(item[0], item[1])).join("") +
+      '</div>' + networkPanel("Wiimmfi regional population", "Current Mario Kart Wii player slots by Wiimmfi region",
         '<div class="table-wrap"><table class="data-table"><thead><tr><th>REGION</th><th>PLAYER SLOTS</th></tr></thead><tbody>' +
         (regions || '<tr><td colspan="2">Regional detail is not available in the current readable feed.</td></tr>') +
         '</tbody></table></div>') +
+      networkPanel("Wiimmfi official statistics", "Official regional and global statistics pages",
+        '<p class="network-section-note">These official pages may expose additional regional or historical views that are not part of the machine-readable feeds currently integrated here.</p>' +
+        '<p><a class="network-external" href="https://wiimmfi.de/stats/mkw" target="_blank" rel="noopener noreferrer">MARIO KART WII STATUS ↗</a> · ' +
+        '<a class="network-external" href="https://wiimmfi.de/reg-stat" target="_blank" rel="noopener noreferrer">REGIONAL STATISTICS ↗</a> · ' +
+        '<a class="network-external" href="https://wiimmfi.de/reg-list" target="_blank" rel="noopener noreferrer">REGIONAL LIST ↗</a></p>') +
       (w.error ? networkPanel("Feed availability", "Current source diagnostics", '<p class="network-error">' + esc(w.error) + '</p>') : '');
   }
 
@@ -953,7 +981,7 @@
     const players = allWiiLinkPlayers();
     const byVs = visibleRecords(players.filter(p => number(p.versusElo) !== null).slice().sort((a, b) => b.versusElo - a.versusElo), 8);
     const byBattle = visibleRecords(players.filter(p => number(p.battleElo) !== null).slice().sort((a, b) => b.battleElo - a.battleElo), 8);
-    const games = visibleRecords(w.gameBreakdown || [], 100);
+    const games = w.gameBreakdown || [];
     const gameRows = games.map(item => '<tr><td><b>' + esc(item.game) + '</b></td><td>' + fmt(item.online) +
       '</td><td>' + fmt(item.active) + '</td><td>' + fmt(item.groups) +
       '</td><td>' + (Object.keys(item.extra || {}).length ? esc(JSON.stringify(item.extra)) : "—") + '</td></tr>').join("");
