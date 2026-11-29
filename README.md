@@ -23,12 +23,20 @@ A static GitHub Pages dashboard for Mario Kart Wii online activity across public
 | Network | Live MKWii population | Rooms / players | VR + race history |
 |---|---|---|---|
 | Retro WFC / Retro Rewind | Yes, current room snapshot | Yes | Yes, full public dataset available from RWFC |
-| Wiimmfi | Yes, from the public room-count JSON feed | JSON snapshot: room ID, region and player count where supplied. Names, roles and richer room detail require the separate status feed, which may be blocked by Cloudflare | No compatible public historical VR / race-results archive; richer room/race protocol records need an authorized export or client capture |
+| Wiimmfi | Yes, from the public room-count JSON feed when available | JSON snapshot: room ID, region and player count where supplied. Names, roles and richer room detail require the separate status feed, which may be blocked by Cloudflare | No compatible public historical VR / race-results archive; richer room/race protocol records need an authorized export or client capture |
 | WiiLink WFC | Yes, from its public game-specific API | Yes: live room IDs, type, course, engine class, player names, friend codes, VS ELO and Battle ELO | No persistent historical race-result archive in the public API; ELO is not relabelled as VR |
+| IKWFC | Endpoint identified; current collector cannot resolve `ikwfc.xyz` (DNS lookup failure) | Public group API documented by IKWFC-related room viewer; live data is shown only when fetch succeeds | No historical archive verified |
+| NinjaWFC | Endpoint identified in its public room viewer; currently unreachable from collector (self-signed HTTPS certificate, HTTP refused) | Public `/api/groups?game=mariokartwii` URL identified; data is shown only when fetch succeeds | No historical archive verified |
+| Cosmos WFC | Not counted as a separate population yet | Aurora documentation describes Cosmos as WiiLink WFC-powered; an independent API instance has not been verified | No separate historical archive verified |
+| ForgeNet WFC | Not verified | No official public Mario Kart Wii room/stats endpoint located yet | Not verified |
 
 WiiLink WFC is queried through the official public API host `api.wfc.wiilink24.com` and its game-filtered GET endpoints: `https://api.wfc.wiilink24.com/api/stats?game=mariokartwii` and `https://api.wfc.wiilink24.com/api/groups?game=mariokartwii`. These endpoints expose game-specific counts, active groups, live rosters and the fields listed above. The backend explicitly enables cross-origin reads for GET requests. Its ELO fields remain labelled VS / Battle ELO and are not merged with Retro WFC VR / BR.
 
-Other WFC revival and private servers can be added once a public, machine-readable Mario Kart Wii status endpoint is available and its scope is verified. Generic network-wide counts are not silently presented as MKWii numbers.
+IKWFC and NinjaWFC are listed as separate providers because public room API paths are documented in their related projects. Their latest collector status must be checked before treating any figures as live: the IKWFC hostname currently fails DNS resolution from the collector, while the NinjaWFC API host presents a self-signed TLS certificate and refuses HTTP connections. The dashboard keeps unavailable values as dashes; it does not substitute zeros or room/player counts from another network.
+
+Cosmos WFC is documented as a WiiLink-powered replacement used by Aurora. Until a dedicated Cosmos API host or independent instance is verified, it is deliberately not added as an additional provider, because doing so could double-count WiiLink players. ForgeNet WFC is not yet linked to a verifiable public Mario Kart Wii status endpoint; a name-only provider would not produce trustworthy statistics.
+
+The dashboard refreshes its same-origin network snapshot every 60 seconds while open. The GitHub Actions collector runs every 5 minutes because GitHub's scheduled workflow service does not support a shorter interval.
 
 ## Data sources
 
@@ -38,6 +46,10 @@ Other WFC revival and private servers can be added once a public, machine-readab
 - [Wiimmfi online-status text](https://wiimmfi.de/stats/game/mariokartwii/text): fallback machine-readable status records. The parser uses documented `ol_status` flags and `np` console-player count to classify race/battle/search/connect state, active state, private/public rooms, worldwide/continental scope and host/guest/viewer roles. Automated access may be blocked by Cloudflare.
 - [WiiLink WFC online browser](https://wfc.wiilink.ca/online): official online browser.
 - [WiiLink WFC public API](https://api.wfc.wiilink24.com/api/stats?game=mariokartwii) and [live rooms](https://api.wfc.wiilink24.com/api/groups?game=mariokartwii): public game-specific JSON feeds.
+- IKWFC [public API host](https://ikwfc.xyz/api/groups?game=mariokartwii): endpoint referenced by the [Weebo64 room viewer source](https://github.com/Weebo64/webpage/blob/main/rooms/rooms.js).
+- NinjaWFC [room API](http://nas.ninjawfc.com/api/groups?game=mariokartwii): endpoint referenced by the [NinjaWFC room viewer source](https://github.com/ImZeraora/NinjaWFC/blob/main/script.js). The source uses plain HTTP; the collector currently also finds a self-signed TLS certificate on the HTTPS host.
+- [Aurora / Cosmos WFC background](https://mkwiiki.org/wiki/Aurora): documents Cosmos WFC as WiiLink-powered; no separate public API base has been verified.
+
 
 The existing Retro WFC feeds include:
 - `/api/roomstatus`, `/api/roomstatus/stats`, `/api/roomstatus/analytics`
