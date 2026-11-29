@@ -279,6 +279,7 @@
           roomGroups: hasText && textParsed.roomGroups.length ? textParsed.roomGroups : (jsonParsed ? jsonParsed.roomGroups : []),
           regions: hasText && textParsed.regions.length ? textParsed.regions : (jsonParsed ? jsonParsed.regions : []),
           breakdown: hasText ? textParsed.breakdown : (jsonParsed ? jsonParsed.breakdown : null),
+          coverage: jsonParsed ? jsonParsed.breakdown : null,
           status: "live", detail: details.join(" · "),
           source: [hasJson ? "legacy-json" : null, hasText ? "status-text" : null].filter(Boolean).join("+"),
           error: details.filter(part => part.includes("feed:")).join(" · "),
@@ -320,7 +321,8 @@
         players: hasText ? textParsed.players : [],
         roomGroups: hasText && textParsed.roomGroups.length ? textParsed.roomGroups : (jsonParsed ? jsonParsed.roomGroups : []),
         regions: hasText && textParsed.regions.length ? textParsed.regions : (jsonParsed ? jsonParsed.regions : []),
-        breakdown: hasText ? textParsed.breakdown : null,
+        breakdown: hasText ? textParsed.breakdown : (jsonParsed ? jsonParsed.breakdown : null),
+        coverage: jsonParsed ? jsonParsed.breakdown : null,
         status: "live", detail: "Direct browser feed fallback",
         source: [hasJson ? "legacy-json" : null, hasText ? "status-text" : null].filter(Boolean).join("+"),
         error: null, updatedAt: new Date().toISOString()
