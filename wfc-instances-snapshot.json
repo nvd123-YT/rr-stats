@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": null,
+  "collector": "GitHub Actions",
+  "instances": {
+    "ikwfc": {
+      "stats": {
+        "ok": false,
+        "status": null,
+        "body": "",
+        "error": "Awaiting initial collector run"
+      },
+      "groups": {
+        "ok": false,
+        "status": null,
+        "body": "",
+        "error": "Awaiting initial collector run"
+      }
+    },
+    "ninjawfc": {
+      "stats": {
+        "ok": false,
+        "status": null,
+        "body": "",
+        "error": "Awaiting initial collector run"
+      },
+      "groups": {
+        "ok": false,
+        "status": null,
+        "body": "",
+        "error": "Awaiting initial collector run"
+      }
+    }
+  }
+}
