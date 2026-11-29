@@ -342,8 +342,7 @@
           '<div class="table-actions"><span class="subnote">Character and vehicle IDs are the exact identifiers from RWFC submission records.</span><div class="pagination"><button data-action="tt-page" data-page="' + Math.max(1, state.ttPage - 1) + '"' + (state.ttPage <= 1 ? " disabled" : "") + '>‹</button><span>PAGE ' + state.ttPage + ' / ' + Math.max(1, state.ttPages) + '</span><button data-action="tt-page" data-page="' + Math.min(state.ttPages, state.ttPage + 1) + '"' + (state.ttPage >= state.ttPages ? " disabled" : "") + '>›</button></div></div>' +
         '</section>' +
         '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Time-trial record holders</strong><small>Players with the most active world records</small></div><span class="panel-kicker">TT PLAYERS</span></div><div class="panel-body">' + ttRankingRows() + '</div></section>' +
-      '</div>' +
-      ;
+      '</div>';
   }
 
   async function loadTTLeaderboard(page) {

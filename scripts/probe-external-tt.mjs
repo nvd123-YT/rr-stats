@@ -3,6 +3,40 @@ import fs from "node:fs";
 const TIMEOUT_MS = 45000;
 const BASE = "https://mkwleaderboards.com";
 const TRACK_IDS = Array.from({ length: 32 }, (_, index) => index + 1);
+const ORIGINAL_TRACK_NAMES = {
+  1: "Luigi Circuit",
+  2: "Moo Moo Meadows",
+  3: "Mushroom Gorge",
+  4: "Toad's Factory",
+  5: "Mario Circuit",
+  6: "Coconut Mall",
+  7: "DK Summit",
+  8: "Wario's Gold Mine",
+  9: "Daisy Circuit",
+  10: "Koopa Cape",
+  11: "Maple Treeway",
+  12: "Grumble Volcano",
+  13: "Dry Dry Ruins",
+  14: "Moonview Highway",
+  15: "Bowser's Castle",
+  16: "Rainbow Road",
+  17: "GCN Peach Beach",
+  18: "DS Yoshi Falls",
+  19: "SNES Ghost Valley 2",
+  20: "N64 Mario Raceway",
+  21: "N64 Sherbet Land",
+  22: "GBA Shy Guy Beach",
+  23: "DS Delfino Square",
+  24: "GCN Waluigi Stadium",
+  25: "DS Desert Hills",
+  26: "GBA Bowser Castle 3",
+  27: "N64 DK's Jungle Parkway",
+  28: "GCN Mario Circuit",
+  29: "SNES Mario Circuit 3",
+  30: "DS Peach Gardens",
+  31: "GCN DK Mountain",
+  32: "N64 Bowser's Castle"
+};
 const USER_AGENT = "rr-stats-external-tt-collector/1.0 (+https://github.com/nvd123-YT/rr-stats)";
 
 async function fetchText(url, accept) {
@@ -118,7 +152,7 @@ function parseMkwTrack(html, trackId, result) {
   const totalTextMatch = html.match(/(?:Showing|Displaying)\s+\d+\s*(?:-|to)\s*\d+\s+of\s+(\d[\d,]*)/i);
   return {
     id: trackId,
-    name: heading || "Track " + trackId,
+    name: ORIGINAL_TRACK_NAMES[trackId] || (heading && heading !== "MKWLeaderboards" ? heading : "Track " + trackId),
     category: "No Shortcut",
     url: BASE + "/tracks/" + trackId + "/nonsc",
     records,
