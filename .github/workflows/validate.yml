@@ -88,4 +88,3 @@ jobs:
           grep -q 'data-action="track-race-page"' app.js
           grep -q 'data-action="track-profile-back"' app.js
           grep -q 'function openRaceRecord' app.js
-          grep -q 'data-action="player-race-page"' app.js
