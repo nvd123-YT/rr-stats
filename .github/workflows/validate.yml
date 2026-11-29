@@ -106,6 +106,8 @@ jobs:
           grep -q 'async function hydrateRoomPlayerNames' app.js
           grep -q 'hydrateRoomPlayerNames(state.rooms)' app.js
           node --check app.js
+          grep -q 'const totalProfiles = state.leaderboardStats' app.js
+          grep -q 'TOTAL RWFC PROFILES' index.html
           node --check app-fixes.js
           grep -q 'mkwlbs.com/leaderboards' app-fixes.js
           grep -q 'mkwrs.com/mkwii/' app-fixes.js
