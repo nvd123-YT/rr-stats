@@ -23,7 +23,7 @@ const state = {
   leaderboardPage: 1,
   leaderboardTotal: 0,
   leaderboardPages: 1,
-  leaderboardFilters: { search: "", sortBy: "vr", ascending: false, activeDays: "", vehicleFilter: "" },
+  leaderboardFilters: { search: "", sortBy: "rank", ascending: true, activeDays: "", vehicleFilter: "" },
   selectedPlayer: null,
   selectedRace: null,
   playerProfile: null,
@@ -336,7 +336,7 @@ function leaderboardRows(players) {
   return players.map(player => {
     const change = player.vrStats && player.vrStats.last24Hours != null ? Number(player.vrStats.last24Hours) : null;
     const favorite = state.favorites.has(String(player.friendCode));
-    return '<tr><td class="mono muted">#' + fmt(player.rank) + '</td><td>' + playerButton(player) + (player.countryAlpha2 ? ' <span class="muted">' + esc(player.countryAlpha2) + '</span>' : '') + '</td><td class="mono">' + esc(player.friendCode || "—") + '</td><td class="mono lime">' + fmt(player.vr) + '</td><td class="mono ' + (change > 0 ? "positive" : change < 0 ? "negative" : "muted") + '">' + signed(change) + '</td><td class="muted">' + ago(player.lastSeen) + '</td><td><button class="quiet-button" data-action="favorite" data-fc="' + esc(player.friendCode) + '">' + (favorite ? "★ SAVED" : "☆ SAVE") + '</button></td></tr>';
+    return '<tr' + (player.isSuspicious ? ' class="suspicious-player-row"' : '') + '><td class="mono muted">#' + fmt(player.rank) + '</td><td>' + playerButton(player) + (player.isSuspicious ? ' <span class="suspicious-player-tag" title="RWFC flagged abnormal VR activity">⚠ FLAGGED</span>' : '') + (player.countryAlpha2 ? ' <span class="muted">' + esc(player.countryAlpha2) + '</span>' : '') + '</td><td class="mono">' + esc(player.friendCode || "—") + '</td><td class="mono ' + (player.isSuspicious ? "negative" : "lime") + '">' + fmt(player.vr) + '</td><td class="mono ' + (change > 0 ? "positive" : change < 0 ? "negative" : "muted") + '">' + signed(change) + '</td><td class="muted">' + ago(player.lastSeen) + '</td><td><button class="quiet-button" data-action="favorite" data-fc="' + esc(player.friendCode) + '">' + (favorite ? "★ SAVED" : "☆ SAVE") + '</button></td></tr>';
   }).join("");
 }
 function renderOverview() {
@@ -360,7 +360,7 @@ function renderRaces() {
 }
 function renderPlayers() {
   const f = state.leaderboardFilters;
-  return '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>VR leaderboard</strong><small>Individual player ratings and 24-hour movement · select a racer for their full record</small></div><span class="panel-kicker">' + fmt(state.leaderboardTotal) + ' PLAYERS</span></div><div class="panel-body"><form id="playerFilterForm" class="toolbar"><input id="playerSearch" class="searchbar" placeholder="Search player name or friend code…" value="' + esc(f.search) + '"><select id="playerSort" class="filter-control"><option value="vr">Sort: VR</option><option value="rank">Sort: rank</option><option value="name">Sort: name</option><option value="vrgain24">Sort: 24h VR gain</option><option value="vrgain7">Sort: 7d VR gain</option><option value="lastSeen">Sort: last seen</option></select><select id="playerVehicle" class="filter-control"><option value="">All vehicles</option><option value="kart"' + (f.vehicleFilter === "kart" ? " selected" : "") + '>Kart</option><option value="bike"' + (f.vehicleFilter === "bike" ? " selected" : "") + '>Bike</option></select><select id="playerActive" class="filter-control"><option value="">Any activity</option><option value="1">Active in 1 day</option><option value="7">Active in 7 days</option><option value="30">Active in 30 days</option></select><button class="primary-button" type="submit">FILTER ↗</button></form></div><div class="table-wrap"><table class="data-table"><thead><tr><th>RANK</th><th>PLAYER</th><th>FRIEND CODE</th><th>VR</th><th>24H CHANGE</th><th>LAST SEEN</th><th>WATCHLIST</th></tr></thead><tbody>' + leaderboardRows(state.leaderboard) + '</tbody></table></div><div class="table-actions"><span class="subnote">Your saved racers stay in this browser only.</span><div class="pagination"><button data-action="player-page" data-page="' + Math.max(1, state.leaderboardPage - 1) + '"' + (state.leaderboardPage <= 1 ? " disabled" : "") + '>‹</button><span>PAGE ' + state.leaderboardPage + ' / ' + Math.max(1, state.leaderboardPages) + '</span><button data-action="player-page" data-page="' + Math.min(state.leaderboardPages, state.leaderboardPage + 1) + '"' + (state.leaderboardPage >= state.leaderboardPages ? " disabled" : "") + '>›</button></div></div></section>';
+  return '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>VR leaderboard</strong><small>Individual player ratings and 24-hour movement · select a racer for their full record</small></div><span class="panel-kicker">' + fmt(state.leaderboardTotal) + ' PLAYERS</span></div><div class="panel-body"><form id="playerFilterForm" class="toolbar"><input id="playerSearch" class="searchbar" placeholder="Search player name or friend code…" value="' + esc(f.search) + '"><select id="playerSort" class="filter-control"><option value="rank"' + (f.sortBy === "rank" ? " selected" : "") + '>Sort: rank (trusted first)</option><option value="vr"' + (f.sortBy === "vr" ? " selected" : "") + '>Sort: VR (includes flagged)</option><option value="name"' + (f.sortBy === "name" ? " selected" : "") + '>Sort: name</option><option value="vrgain24"' + (f.sortBy === "vrgain24" ? " selected" : "") + '>Sort: 24h VR gain</option><option value="vrgain7"' + (f.sortBy === "vrgain7" ? " selected" : "") + '>Sort: 7d VR gain</option><option value="lastSeen"' + (f.sortBy === "lastSeen" ? " selected" : "") + '>Sort: last seen</option></select><select id="playerVehicle" class="filter-control"><option value="">All vehicles</option><option value="kart"' + (f.vehicleFilter === "kart" ? " selected" : "") + '>Kart</option><option value="bike"' + (f.vehicleFilter === "bike" ? " selected" : "") + '>Bike</option></select><select id="playerActive" class="filter-control"><option value="">Any activity</option><option value="1">Active in 1 day</option><option value="7">Active in 7 days</option><option value="30">Active in 30 days</option></select><button class="primary-button" type="submit">FILTER ↗</button></form></div><div class="table-wrap"><table class="data-table"><thead><tr><th>RANK</th><th>PLAYER</th><th>FRIEND CODE</th><th>VR</th><th>24H CHANGE</th><th>LAST SEEN</th><th>WATCHLIST</th></tr></thead><tbody>' + leaderboardRows(state.leaderboard) + '</tbody></table></div><div class="table-actions"><span class="subnote">Your saved racers stay in this browser only.</span><div class="pagination"><button data-action="player-page" data-page="' + Math.max(1, state.leaderboardPage - 1) + '"' + (state.leaderboardPage <= 1 ? " disabled" : "") + '>‹</button><span>PAGE ' + state.leaderboardPage + ' / ' + Math.max(1, state.leaderboardPages) + '</span><button data-action="player-page" data-page="' + Math.min(state.leaderboardPages, state.leaderboardPage + 1) + '"' + (state.leaderboardPage >= state.leaderboardPages ? " disabled" : "") + '>›</button></div></div></section>';
 }
 function trackCategoryForCourse(courseId) {
   const found = safeList(state.trackCatalog).find(track => Number(track.courseId) === Number(courseId));
@@ -457,7 +457,7 @@ async function initialLoad() {
     api("/roomstatus/analytics" + selectedDaysSuffix()),
     api("/racestats/global" + selectedDaysSuffix()),
     api("/racestats/races?" + buildRaceArchiveQuery(1, 25)),
-    api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false"),
+    api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=rank&ascending=true"),
     api("/timetrial/tracks"),
     api("/leaderboard/stats"),
     apiText("/multiplier"),
@@ -536,7 +536,7 @@ async function refreshSlow() {
     api("/racestats/global" + selectedDaysSuffix()),
     api("/roomstatus/analytics" + selectedDaysSuffix()),
     api("/racestats/races?" + buildRaceArchiveQuery(state.racePage || 1, state.detailedAnalytics ? 50 : 25)),
-    api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false"),
+    api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=rank&ascending=true"),
     apiText("/multiplier"),
     apiText("/multiplier?channel=beta"),
     api("/leaderboard/stats")
