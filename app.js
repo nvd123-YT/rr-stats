@@ -24,6 +24,7 @@ const state = {
   leaderboardFilters: { search: "", sortBy: "vr", ascending: false, activeDays: "", vehicleFilter: "" },
   selectedPlayer: null,
   selectedRace: null,
+  playerProfile: null,
   favorites: loadFavorites(),
   detailedAnalytics: (() => { try { return localStorage.getItem("rrstats-detailed-analytics") === "true"; } catch (_) { return false; } })(),
   lastUpdated: null,
@@ -214,9 +215,12 @@ function barChart(items, labelKey, valueKey) {
 function rankList(items, nameKey, valueKey, suffix) {
   items = analyticsItems(items, 7);
   if (!items.length) return '<div class="empty-state">NO AGGREGATES AVAILABLE</div>';
-  return '<div class="rank-list">' + items.map((item, index) =>
-    '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") + '</span><span class="rank-name">' + esc(item[nameKey]) + '</span><span class="rank-value">' + fmt(item[valueKey]) + (suffix || "") + '</span></div>'
-  ).join("") + '</div>';
+  return '<div class="rank-list">' + items.map((item, index) => {
+    const name = item.pid && (item.fc || item.friendCode)
+      ? playerButton({ pid: item.pid, friendCode: item.fc || item.friendCode, name: item[nameKey] })
+      : esc(item[nameKey]);
+    return '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") + '</span><span class="rank-name">' + name + '</span><span class="rank-value">' + fmt(item[valueKey]) + (suffix || "") + '</span></div>';
+  }).join("") + '</div>';
 }
 function roomCard(room, index) {
   const players = roomPlayers(room);
@@ -243,7 +247,8 @@ function roomCard(room, index) {
       player.mii && player.mii.name ? "MII " + player.mii.name : "",
       player.isSuspended ? "SUSPENDED" : ""
     ].filter(Boolean).join(" · ");
-    return '<div class="room-player"><span class="room-player-name">' + mii + esc(player.name || "Unknown") +
+    const name = playerButton({ pid: player.pid, friendCode: player.friendCode, name: player.name || "Unknown" });
+    return '<div class="room-player"><span class="room-player-name">' + mii + name +
       (isHost || player.isOpenHost ? '<span class="room-host">' + (player.isOpenHost ? "OPEN HOST" : "HOST") + '</span>' : "") +
       (details ? '<div class="subnote room-player-details">' + esc(details) + '</div>' : '') +
       '</span><span class="room-player-vr">' + (player.vr == null ? "—" : fmt(player.vr) + " VR") +
@@ -348,12 +353,13 @@ function rateList(items) {
 }
 function setView(view) {
   state.view = view;
-  $$(".nav-tab").forEach(button => button.classList.toggle("active", button.dataset.view === view));
+  $$(".nav-tab").forEach(button => button.classList.toggle("active", button.dataset.view === (view === "player-profile" ? "players" : view)));
   const headings = {
     overview: ["GLOBAL NETWORK // LIVE INTELLIGENCE", "The grid, <em>right now.</em>", "Combined live Mario Kart Wii population, plus deep Retro WFC race and player analytics."],
     rooms: ["RETRO WFC // ROOM SCANNER", "Find your <em>next room.</em>", "Live Retro WFC rooms, player VR / BR, room status and current course."],
     races: ["RETRO WFC // RACE LOGS", "Every race, <em>on record.</em>", "Search Retro WFC results by room, player, track, engine class or date."],
     players: ["RETRO WFC // VR RANKINGS", "Know the <em>competition.</em>", "Browse Retro WFC player VR, recent movement and full player histories."],
+    "player-profile": ["RETRO WFC // PLAYER DOSSIER", "One racer, <em>every result.</em>", "Full recorded race history, VR progression, setups, win rates and online bests."],
     meta: ["RETRO WFC // COMBO LAB", "Read the <em>meta.</em>", "Retro WFC character, vehicle, combo, track and win-rate analytics from recorded races."],
     networks: ["MARIO KART WII // CROSS-SERVER TELEMETRY", "One grid, <em>every server.</em>", "Compare live Mario Kart Wii populations, active rooms and network-specific player details."]
   };
@@ -369,6 +375,7 @@ function renderView() {
   else if (state.view === "rooms") root.innerHTML = renderRooms();
   else if (state.view === "races") root.innerHTML = renderRaces();
   else if (state.view === "players") root.innerHTML = renderPlayers();
+  else if (state.view === "player-profile") root.innerHTML = renderPlayerProfile();
   else if (state.view === "meta") root.innerHTML = renderMeta();
   else if (state.view === "networks") {
     root.innerHTML = window.rrNetworkStats && typeof window.rrNetworkStats.render === "function"
