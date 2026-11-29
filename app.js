@@ -17,6 +17,7 @@ const state = {
   roomAnalytics: [],
   globalStats: null,
   leaderboardStats: null,
+  playerCount: null,
   vrMultipliers: { stable: null, beta: null },
   trackCatalog: [],
   trackCategoryFilter: "all",
@@ -459,18 +460,16 @@ function updateMetrics() {
   $("#metricPlayers").textContent = totalPlayers == null ? "—" : fmt(totalPlayers);
   $("#metricRooms").textContent = totalRooms == null ? "—" : fmt(totalRooms);
   $("#metricRaces").textContent = recordedRaceCount == null ? "—" : fmt(recordedRaceCount);
-  // Total player profiles come from the RWFC leaderboard database, not the
-  // smaller set of unique players who appear in race-result history.
-  const totalProfiles = state.leaderboardStats && state.leaderboardStats.totalPlayers != null
-    ? state.leaderboardStats.totalPlayers
+  // Match rwfc.net's homepage: use its WFC player-count proxy, not
+  // /leaderboard/stats or a paginated leaderboard count.
+  const totalPlayersRegistered = state.playerCount && state.playerCount.count != null
+    ? state.playerCount.count
     : null;
-  $("#metricPlayersTracked").textContent = totalProfiles == null ? "—" : fmt(totalProfiles);
+  $("#metricPlayersTracked").textContent = totalPlayersRegistered == null ? "—" : fmt(totalPlayersRegistered);
   $("#metricPlayersFoot").textContent = state.roomStats && state.roomStats.lastUpdated ? "Snapshot " + ago(state.roomStats.lastUpdated) : "Live room snapshot";
   $("#metricRoomsFoot").textContent = state.roomStats ? fmt(state.roomStats.publicRooms || 0) + " public · " + fmt(state.roomStats.privateRooms || 0) + " private" : "Public + private rooms";
   $("#metricRacesFoot").textContent = global.trackedSince ? "Tracked since " + shortDate(global.trackedSince) : state.raceArchiveLoaded ? "Race archive · selected range" : "RWFC race-result archive";
-  $("#metricPlayersTrackedFoot").textContent = state.leaderboardStats && state.leaderboardStats.lastUpdated
-    ? "RWFC leaderboard · updated " + ago(state.leaderboardStats.lastUpdated)
-    : "Loading total non-banned RWFC profiles";
+  $("#metricPlayersTrackedFoot").textContent = "RWFC homepage player-count feed · refreshes periodically";
 }
 function barChart(items, labelKey, valueKey) {
   if (!items.length) return '<div class="empty-state">NO ACTIVITY DATA AVAILABLE</div>';
@@ -746,6 +745,7 @@ async function initialLoad() {
       cacheRoomPlayerNamesFromLeaderboard(state.leaderboard);
     } },
     { label: "track catalogue", load: () => api("/timetrial/tracks"), apply: value => { state.trackCatalog = safeList(value); } },
+    { label: "RWFC homepage player count", load: () => api("/roomstatus/pcount"), apply: value => { state.playerCount = value; } },
     { label: "leaderboard statistics", load: () => api("/leaderboard/stats"), apply: value => { state.leaderboardStats = value; } },
     { label: "stable VR multiplier", load: () => apiText("/multiplier"), apply: value => { const parsed = Number.parseFloat(value); state.vrMultipliers.stable = Number.isFinite(parsed) ? parsed : null; } },
     { label: "beta VR multiplier", load: () => apiText("/multiplier?channel=beta"), apply: value => { const parsed = Number.parseFloat(value); state.vrMultipliers.beta = Number.isFinite(parsed) ? parsed : null; } }
@@ -843,7 +843,8 @@ async function refreshSlow() {
     api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=rank&ascending=true"),
     apiText("/multiplier"),
     apiText("/multiplier?channel=beta"),
-    api("/leaderboard/stats")
+    api("/leaderboard/stats"),
+    api("/roomstatus/pcount")
   ]);
   if (requestedRange !== state.timeRange) return;
   if (results[0].status === "fulfilled") state.globalStats = results[0].value;
@@ -860,6 +861,7 @@ async function refreshSlow() {
   if (results[4].status === "fulfilled") { const value = Number.parseFloat(results[4].value); state.vrMultipliers.stable = Number.isFinite(value) ? value : null; }
   if (results[5].status === "fulfilled") { const value = Number.parseFloat(results[5].value); state.vrMultipliers.beta = Number.isFinite(value) ? value : null; }
   if (results[6].status === "fulfilled") state.leaderboardStats = results[6].value;
+  if (results[7].status === "fulfilled") state.playerCount = results[7].value;
   updateMetrics();
   if (state.view === "overview" || state.view === "meta" || state.view === "rooms" || state.view === "races") renderView();
   updateTimestamp();
