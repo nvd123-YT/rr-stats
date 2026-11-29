@@ -384,3 +384,18 @@ body{
 .meta-archive-stat span{display:block;font:9px var(--mono);letter-spacing:.55px;color:#91a6c5}
 .meta-archive-stat b{display:block;margin-top:7px;font:750 20px var(--sans);color:#dce8ff;overflow-wrap:anywhere}
 @media(max-width:620px){.meta-archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.room-player-name{min-width:0}
+.room-player-mii{
+  width:28px;height:28px;object-fit:cover;border-radius:8px;
+  vertical-align:middle;margin-right:8px;background:#182943;
+  border:1px solid rgba(143,169,214,.28);
+}
+.room-player-details{font-size:9px;line-height:1.45;margin-top:3px;color:#91a6c5;overflow-wrap:anywhere}
+.badge-id-list{display:flex;flex-wrap:wrap;gap:7px}
+.badge-id{
+  display:inline-flex;align-items:center;padding:6px 9px;border-radius:8px;
+  color:#bbd0ff;background:rgba(111,156,233,.12);
+  border:1px solid rgba(134,173,255,.28);font:10px var(--mono)
+}
