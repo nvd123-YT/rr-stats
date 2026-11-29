@@ -1094,7 +1094,7 @@ document.addEventListener("submit", event => {
     state.leaderboardFilters.sortBy = $("#playerSort").value;
     state.leaderboardFilters.vehicleFilter = $("#playerVehicle").value;
     state.leaderboardFilters.activeDays = $("#playerActive").value;
-    state.leaderboardFilters.ascending = state.leaderboardFilters.sortBy === "name";
+    state.leaderboardFilters.ascending = ["rank", "name"].includes(state.leaderboardFilters.sortBy);
     loadLeaderboard(1);
   }
 });
