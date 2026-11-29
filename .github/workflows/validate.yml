@@ -48,6 +48,9 @@ jobs:
           grep -q 'async function refreshDawnofthed' networks.js
           grep -q 'http://172.8.199.18/api' networks.js
           grep -q 'data-network="dawnofthed"' index.html
+          grep -q 'data-network="newwfc"' index.html
+          grep -q 'refreshWfcInstance("newwfc", "NewWFC"' networks.js
+          grep -q "instances: { ikwfc, ninjawfc, newwfc }" .github/workflows/wiimmfi-stats.yml
           grep -q 'Query the IKWFC endpoint directly on each one-minute page refresh' networks.js
           grep -q 'data-page="rooms" data-network="retro"' index.html
           grep -q 'data-page="rooms" data-network="wiimmfi"' index.html
