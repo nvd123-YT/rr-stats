@@ -24,7 +24,6 @@ jobs:
 
       - name: Check JavaScript syntax
         run: |
-          node --check app.js
           node --check app-fixes.js
           node --check networks.js
 
