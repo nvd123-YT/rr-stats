@@ -38,9 +38,9 @@
     const rooms = state.roomStats || {};
     const players = state.leaderboardStats || {};
     const summary = [
-      ["RACES TRACKED", g.totalRacesTracked],
-      ["UNIQUE RACERS", g.uniquePlayersCount],
-      ["TRACKED SINCE", g.trackedSince ? shortDate(g.trackedSince) : "—"],
+      [selectedRangeLabel() + " RACES", g.totalRacesTracked],
+      [selectedRangeLabel() + " RACERS", g.uniquePlayersCount],
+      ["ARCHIVE TRACKED SINCE", g.trackedSince ? shortDate(g.trackedSince) : "—"],
       ["CURRENT PLAYERS", rooms.totalPlayers],
       ["CURRENT ROOMS", rooms.totalRooms],
       ["LEADERBOARD PROFILES", players.totalPlayers],
