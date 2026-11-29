@@ -304,6 +304,13 @@
     return externalTTLoadPromise;
   }
 
+  window.renderCommunityTTBoards = function renderCommunityTTBoards() {
+    return renderExternalTTPanel();
+  };
+  window.loadCommunityTTBoards = function loadCommunityTTBoards() {
+    return loadExternalTTData();
+  };
+
   function renderTimeTrials() {
     const tracks = ttVisibleTracks();
     const selected = tracks.find(track => Number(track.id) === Number(state.ttSelectedTrack)) || tracks[0] || null;
@@ -321,7 +328,6 @@
         '<div class="metric-card"><div class="metric-label">TRACK SUBMISSIONS <span class="metric-symbol">⌁</span></div><div class="metric-value">' + (leaderboard ? fmt(leaderboard.totalSubmissions) : "—") + '</div><div class="metric-foot">' + esc(trackTitle) + '</div></div>' +
         '<div class="metric-card"><div class="metric-label">CURRENT BEST <span class="metric-symbol">◷</span></div><div class="metric-value">' + (leaderboard && leaderboard.fastestLapDisplay ? ttTime(leaderboard.fastestLapDisplay) : "—") + '</div><div class="metric-foot">' + ttModeLabel + '</div></div>' +
       '</div>' +
-      renderExternalTTPanel() +
       '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Time trial filters</strong><small>Filter world records and per-track submissions. TT supports 150cc and 200cc categories.</small></div><span class="panel-kicker">RECORD LAB</span></div><div class="panel-body">' +
         '<form id="ttFilterForm" class="toolbar">' +
           '<select id="ttCc" class="filter-control" aria-label="Engine class"><option value="150"' + (filters.cc === "150" ? " selected" : "") + '>150 CC</option><option value="200"' + (filters.cc === "200" ? " selected" : "") + '>200 CC</option></select>' +
@@ -493,7 +499,6 @@
     $("#viewTitle").innerHTML = "Chase the <em>world record.</em>";
     $("#viewSubtitle").textContent = "Track-by-track 150cc / 200cc leaderboards, ghost submissions, record history and TT player rankings.";
     window.renderView();
-    loadExternalTTData();
     if (!state.ttLoaded) loadTTData();
   };
 

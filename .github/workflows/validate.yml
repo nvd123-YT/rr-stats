@@ -44,7 +44,11 @@ jobs:
           grep -q 'networks.js?v=remove-alt-ninja-networks-20261129' index.html
           grep -q 'app.js?v=rwfc-homepage-pcount-20261129' index.html
           grep -q 'styles.css?v=suspicious-player-views-20261129' index.html
-          grep -q 'app-fixes.js?v=embedded-community-tt-boards-20261129' index.html
+          grep -q 'app-fixes.js?v=community-tt-boards-separated-20261129' index.html
+          grep -q 'networks.js?v=community-tt-boards-separated-20261129' index.html
+          grep -q 'data-network="community">COMMUNITY BOARDS</button>' index.html
+          grep -q 'window.renderCommunityTTBoards' app-fixes.js
+          grep -q 'section === "time-trials" && network === "community"' networks.js
           grep -q "font-family: 'CTMKF'" assets/ctmkf.css
           grep -q 'font-family: "CTMKF", var(--sans)' networks.css
           test -f wiimmfi-snapshot.json

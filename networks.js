@@ -1663,6 +1663,11 @@
   }
 
   function renderNetworkSection(section, network) {
+    if (section === "time-trials" && network === "community") {
+      return typeof window.renderCommunityTTBoards === "function"
+        ? window.renderCommunityTTBoards()
+        : networkUnavailable("Community TT boards unavailable", "The community leaderboard renderer has not loaded.");
+    }
     if (network === "retro") {
       if (section === "time-trials") return networkUnavailable("Retro WFC time trials loading", "The existing Retro WFC time-trial view is opened through its original loader.");
       const renderers = { rooms: "renderRooms", races: "renderRaces", players: "renderPlayers", meta: "renderMeta" };
@@ -1716,7 +1721,9 @@
       players: ["MARIO KART WII // " + network.toUpperCase() + " PLAYERS", "Who's on the <em>grid?</em>", "Live player records, ratings and connection information published by " + network.toUpperCase() + "."],
       races: ["MARIO KART WII // " + network.toUpperCase() + " RACES", "Race by <em>race.</em>", "Live race telemetry and historical result coverage for " + network.toUpperCase() + "."],
       meta: ["MARIO KART WII // " + network.toUpperCase() + " META", "Read the <em>meta.</em>", "Current activity and network-specific performance data for " + network.toUpperCase() + "."],
-      "time-trials": ["MARIO KART WII // " + network.toUpperCase() + " TIME TRIALS", "Chase the <em>record.</em>", "Ghost and time-trial coverage published by " + network.toUpperCase() + "."]
+      "time-trials": network === "community"
+        ? ["MARIO KART WII // COMMUNITY TIME TRIALS", "Every board, <em>one place.</em>", "Imported community leaderboards from MKWLeaderboards, MKWRS and CTGP-R, kept separate from Retro WFC rankings."]
+        : ["MARIO KART WII // " + network.toUpperCase() + " TIME TRIALS", "Chase the <em>record.</em>", "Ghost and time-trial coverage published by " + network.toUpperCase() + "."]
     };
     const h = titles[section] || titles.rooms;
     const eyebrow = document.querySelector("#viewEyebrow");
@@ -1737,6 +1744,9 @@
         console.error("Network section render failed:", error);
         root.innerHTML = '<section class="panel"><div class="panel-body"><div class="empty-state">PAGE RENDER ERROR · ' + esc(error && error.message || error) + '</div></div></section>';
       }
+    }
+    if (section === "time-trials" && network === "community" && typeof window.loadCommunityTTBoards === "function") {
+      window.loadCommunityTTBoards();
     }
     if (network === "retro" && section === "players" && typeof window.loadLeaderboard === "function" && appState().leaderboard.length <= 10) window.loadLeaderboard(1);
     if (network === "retro" && section === "races" && typeof window.loadRaces === "function" && appState().races.length <= 12) window.loadRaces(1);
