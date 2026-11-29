@@ -442,6 +442,7 @@
     if (event.target && event.target.id === "raceFilterForm") {
       setTimeout(() => {
         state.raceFilters = {};
+        state.raceDateOverride = false;
         loadRaces(1);
       }, 0);
     }
