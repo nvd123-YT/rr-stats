@@ -943,7 +943,20 @@ document.addEventListener("click", event => {
   } else if (action === "refresh") initialLoad();
   else if (action === "close-overlay") closeOverlay();
   else if (action === "open-player") openPlayer(button.dataset.pid, button.dataset.fc);
-  else if (action === "open-race") openRace(Number(button.dataset.index));
+  else if (action === "player-profile-back") {
+    const target = state.playerProfile && state.playerProfile.returnView || "players";
+    setView(target);
+  } else if (action === "player-profile-refresh") {
+    const profile = state.playerProfile;
+    if (profile) openPlayer(profile.pid, profile.friendCode);
+  } else if (action === "player-profile-export") exportPlayerRaceHistory();
+  else if (action === "player-race-page") loadPlayerProfileRacePage(Number(button.dataset.page));
+  else if (action === "player-vr-page") {
+    if (state.playerProfile) {
+      state.playerProfile.vrHistoryPage = Number(button.dataset.page) || 1;
+      renderView();
+    }
+  } else if (action === "open-race") openRace(Number(button.dataset.index));
   else if (action === "race-page") loadRaces(Number(button.dataset.page));
   else if (action === "player-page") loadLeaderboard(Number(button.dataset.page));
   else if (action === "favorite") {
