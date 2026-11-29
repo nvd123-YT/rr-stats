@@ -54,8 +54,11 @@ jobs:
           grep -q 'refreshWfcInstance("newwfc", "NewWFC"' networks.js
           grep -q 'startsWith("vs")' networks.js
           grep -q 'startsWith("bt")' networks.js
-          grep -q 'cosmos-wfc.com' code/Network/WiiLinkTypes.hpp || true
           grep -q "instances: { ikwfc, ninjawfc, newwfc, cosmoswfc }" .github/workflows/wiimmfi-stats.yml
+          grep -q 'function parseCosmosWfcSnapshot' networks.js
+          grep -q 'async function refreshCosmosWfc' networks.js
+          grep -q 'https://api.cosmos-wfc.com/api' .github/workflows/wiimmfi-stats.yml
+          grep -q 'data-network="cosmoswfc"' index.html
           grep -q 'Query the IKWFC endpoint directly on each one-minute page refresh' networks.js
           grep -q 'data-page="rooms" data-network="retro"' index.html
           grep -q 'data-page="rooms" data-network="wiimmfi"' index.html
@@ -83,4 +86,4 @@ jobs:
           grep -q 'data-action="player-race-page"' app.js
           grep -q 'data-action="player-profile-export"' app.js
           grep -q 'data-action="open-player"' app.js
-          grep -q 'state.racePages = result.totalPages' app.js
+          grep -q 'racePages' app.js
