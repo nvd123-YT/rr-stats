@@ -152,6 +152,44 @@ const monitoredMeasurements = [
   ["OBLITERATE WFC","obliteratewfc_players"],
   ["MushroomWFC / IKWFC","ikwfc_players"]
 ];
+const wfcApiCandidates = [
+  ["wolfLinkStats", "http://jensen-whose.tun.ply.gg:2161/api/stats?game=mariokartwii"],
+  ["wolfLinkGroups", "http://jensen-whose.tun.ply.gg:2161/api/groups?game=mariokartwii"],
+  ["limitLinkStats", "http://wfc.blazico.nl/api/stats?game=mariokartwii"],
+  ["limitLinkGroups", "http://wfc.blazico.nl/api/groups?game=mariokartwii"],
+  ["vanzaWfcStats", "https://api.vanzakart.net/api/stats?game=mariokartwii"],
+  ["vanzaWfcGroups", "https://api.vanzakart.net/api/groups?game=mariokartwii"],
+  ["obliterateWfcStats", "http://a45c44cd.nip.io/api/stats?game=mariokartwii"],
+  ["obliterateWfcGroups", "http://a45c44cd.nip.io/api/groups?game=mariokartwii"],
+  ["ikwfcGrafanaStats", "http://mk.thf-mods.com/api/stats?game=mariokartwii"],
+  ["ikwfcGrafanaGroups", "http://mk.thf-mods.com/api/groups?game=mariokartwii"]
+];
+const wfcApiProbeResults = await Promise.all(wfcApiCandidates.map(async ([key,url]) => [key, await get(url)]));
+const wfcApiProbes = Object.fromEntries(wfcApiProbeResults.map(([key,result]) => {
+  let parsed = null;
+  let parseError = null;
+  if (result.ok) {
+    try { parsed = JSON.parse(result.body); }
+    catch (error) { parseError = String(error && error.message || error); }
+  }
+  const isArray = Array.isArray(parsed);
+  const data = parsed && typeof parsed === "object"
+    ? (parsed.mariokartwii || parsed.stats || parsed.data || parsed)
+    : parsed;
+  return [key, {
+    ok: result.ok,
+    status: result.status,
+    finalUrl: result.finalUrl,
+    contentType: result.contentType,
+    bytes: result.body.length,
+    error: result.error,
+    parseError,
+    topLevelKeys: parsed && !isArray && typeof parsed === "object" ? Object.keys(parsed).slice(0,60) : [],
+    arrayCount: isArray ? parsed.length : null,
+    dataPreview: isArray ? parsed.slice(0,3) : data,
+    rawPreview: result.ok && parseError ? result.body.slice(0,900) : undefined
+  }];
+}));
 let liveMeasurementData = {ok:false,error:"InfluxDB datasource was not returned by the public Grafana API.",series:{}};
 if (influx) {
   const queries = monitoredMeasurements.map(([label,measurement],index) => ({
@@ -197,6 +235,7 @@ if (influx) {
 
 summary.datasourceDescriptors=datasourceDescriptors;
 summary.liveMeasurementData=liveMeasurementData;
+summary.wfcApiProbes=wfcApiProbes;
 summary.responses.dashboardApiPreview=results.dashboardApi.body.slice(0,2000);
 fs.writeFileSync("wfc-tracker-dashboard.json",JSON.stringify(summary,null,2)+"\n");
 console.log(JSON.stringify({
