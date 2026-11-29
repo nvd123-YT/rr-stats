@@ -113,6 +113,38 @@ jobs:
             ]);
           }
 
+          async function probeHosts() {
+            const https = require('node:https');
+            const tls = require('node:tls');
+            const dns = await fetch('https://dns.google/resolve?name=ikwfc.xyz&type=A', {
+              headers: { 'Accept': 'application/dns-json' }
+            }).then(response => response.json()).catch(error => ({ error: String(error) }));
+            const cert = await new Promise(resolve => {
+              const socket = tls.connect({
+                host: 'nas.ninjawfc.com', port: 443, servername: 'nas.ninjawfc.com',
+                rejectUnauthorized: false, timeout: 8000
+              });
+              socket.once('secureConnect', () => {
+                const peer = socket.getPeerCertificate(true);
+                resolve({
+                  authorized: socket.authorized,
+                  authorizationError: socket.authorizationError || null,
+                  subject: peer.subject || null,
+                  issuer: peer.issuer || null,
+                  subjectaltname: peer.subjectaltname || null,
+                  fingerprint256: peer.fingerprint256 || null,
+                  valid_from: peer.valid_from || null,
+                  valid_to: peer.valid_to || null
+                });
+                socket.end();
+              });
+              socket.once('error', error => resolve({ error: String(error && error.message || error) }));
+              socket.setTimeout(8000, () => { socket.destroy(); resolve({ error: 'TLS probe timed out' }); });
+            });
+            console.log('IKWFC_DNS_PROBE=' + JSON.stringify(dns));
+            console.log('NINJAWFC_TLS_PROBE=' + JSON.stringify(cert));
+          }
+
           async function getFirstWorking(urls) {
             const errors = [];
             for (const url of withPublicProxyFallbacks(urls)) {
@@ -132,6 +164,7 @@ jobs:
           }
 
           (async () => {
+            await probeHosts();
             const [ikwfc, ninjawfc] = await Promise.all([
               collect(['https://ikwfc.xyz/api']),
               // NinjaWFC's published room viewer uses HTTP. Prefer HTTPS where
