@@ -1,11 +1,11 @@
 import fs from "node:fs";
 
-const TIMEOUT_MS = 20000;
+const TIMEOUT_MS = 45000;
 const SOURCES = {
   mkwrs: "https://mkwrs.com/data/mkw_wrs.csv",
   mkwlbs: "https://mkwlbs.com/leaderboards",
   mkwlbsHome: "https://mkwlbs.com/",
-  chadsoftJs: "https://chadsoft.co.uk/time-trials/script/time-trials.js",
+  chadsoftJs: "https://chadsoft.co.uk/script/time-trials.js",
   chadsoftSample: "https://chadsoft.co.uk/time-trials/leaderboard/08/1AE1A7D894960B38E09E7494373378D87305A163/00.html",
   chadsoftJson: "https://tt.chadsoft.co.uk/leaderboard/08/1AE1A7D894960B38E09E7494373378D87305A163/00.json",
   chadsoftOriginal: "https://chadsoft.co.uk/time-trials/original-track-leaderboards.html",
