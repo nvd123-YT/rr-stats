@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T07:15:46.022Z",
+  "fetchedAt": "2026-11-29T07:18:58.581Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -46,7 +46,7 @@
       "groups": {
         "ok": true,
         "status": 200,
-        "body": "[{\"id\":\"QYVXHN\",\"game\":\"mariokartwii\",\"created\":\"2026-11-29T06:37:37.575305398Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs_760\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"122090\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"2705-8306-1738\",\"ev\":\"506\",\"eb\":\"991\",\"mii\":[{\"data\":\"AAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEDUJAMYYoogiMCFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"78732\",\"name\":\"△ΔΧΞL_ΔΧΖ△\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3865-4713-5372\",\"ev\":\"28310\",\"eb\":\"1010\",\"mii\":[{\"data\":\"gBYlswOUA6cDngBMAF8DlAOnA5Yls38vgAAAAAAAAAACHD3AShUNE5DODngUVbhPAIkAioVDAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"△ΔΧΞL_ΔΧΖ△\"}]}}}]",
+        "body": "[{\"id\":\"QYVXHN\",\"game\":\"mariokartwii\",\"created\":\"2026-11-29T06:37:37.575305398Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs_760\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"122090\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"2705-8306-1738\",\"ev\":\"505\",\"eb\":\"991\",\"mii\":[{\"data\":\"AAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEDUJAMYYoogiMCFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"78732\",\"name\":\"△ΔΧΞL_ΔΧΖ△\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3865-4713-5372\",\"ev\":\"28314\",\"eb\":\"1010\",\"mii\":[{\"data\":\"gBYlswOUA6cDngBMAF8DlAOnA5Yls38vgAAAAAAAAAACHD3AShUNE5DODngUVbhPAIkAioVDAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"△ΔΧΞL_ΔΧΖ△\"}]}}}]",
         "error": null,
         "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
@@ -213,6 +213,134 @@
         "finalUrl": "https://dawnofthedwfc.de:9001/",
         "body": "",
         "error": "fetch failed · code=ENOTFOUND · cause=getaddrinfo ENOTFOUND dawnofthedwfc.de"
+      },
+      "ninjaSite": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "https://www.ninjawfc.com/",
+        "body": "",
+        "error": "fetch failed · code=ERR_TLS_CERT_ALTNAME_INVALID · cause=Hostname/IP does not match certificate's altnames: Host: www.ninjawfc.com. is not in the cert's altnames: DNS:*.github.com, DNS:*.github.io, DNS:*.githubusercontent.com, DNS:github.com, DNS:github.io, DNS:githubusercontent.com"
+      },
+      "ninjaSiteStats": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "https://www.ninjawfc.com/stats.html",
+        "body": "",
+        "error": "fetch failed · code=ERR_TLS_CERT_ALTNAME_INVALID · cause=Hostname/IP does not match certificate's altnames: Host: www.ninjawfc.com. is not in the cert's altnames: DNS:*.github.com, DNS:*.github.io, DNS:*.githubusercontent.com, DNS:github.com, DNS:github.io, DNS:githubusercontent.com"
+      },
+      "ninjaSiteApi": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "https://www.ninjawfc.com/api/groups?game=mariokartwii",
+        "body": "",
+        "error": "fetch failed · code=ERR_TLS_CERT_ALTNAME_INVALID · cause=Hostname/IP does not match certificate's altnames: Host: www.ninjawfc.com. is not in the cert's altnames: DNS:*.github.com, DNS:*.github.io, DNS:*.githubusercontent.com, DNS:github.com, DNS:github.io, DNS:githubusercontent.com"
+      },
+      "ninjaBareSite": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "https://ninjawfc.com/",
+        "body": "",
+        "error": "fetch failed · code=ERR_TLS_CERT_ALTNAME_INVALID · cause=Hostname/IP does not match certificate's altnames: Host: ninjawfc.com. is not in the cert's altnames: DNS:*.github.com, DNS:*.github.io, DNS:*.githubusercontent.com, DNS:github.com, DNS:github.io, DNS:githubusercontent.com"
+      },
+      "ninjaHttpSite": {
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "finalUrl": "http://www.ninjawfc.com/",
+        "body": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <meta name=\"description\" content=\"NinjaWFC, An online replacement for Nintendo Wi-Fi Connection.\">\r\n    <meta name=\"keywords\" content=\"Wi-Fi, Mario Kart Wii, NinjaWFC\">\r\n    <meta name=\"author\" content=\"ImZeraora\">\r\n    <title>NinjaWFC</title>\r\n    <link rel=\"icon\" href=\"favicon.png\">\r\n    <link rel=\"stylesheet\" href=\"NinjaWFC.css\">\r\n    <script>\r\n        var page = \"index.html\";\r\n    </script>\r\n    <script type=\"text/javascript\" src=\"time.js\"></script>\r\n</head>\r\n\r\n<body id=\"body\">\r\n    <header id=\"header\">\r\n        <center>\r\n            <h2 id=\"NinjaWFCTitle\"><a href=\"http://www.ninjawfc.com/\" id=\"nocolorlinks\">NinjaWFC</a></h2>\r\n        </center>\r\n        <img src=\"logo.png\" id=\"logo-home\">\r\n        <p id=\"timestamp\"></p>\r\n        <center>\r\n            <div>\r\n                <ul id=\"nav\">\r\n                    <li id=\"nav1\"><a href=\"http://www.ninjawfc.com/error.html\" id=\"nocolorlinks\">Error Codes</li></a>\r\n                    <li id=\"nav2\"><a href=\"http://www.ninjawfc.com/codes.html\" id=\"nocolorlinks\">Codes</li></a>\r\n                    <li id=\"nav3\"><a href=\"http://www.ninjawfc.com/stats.html\" id=\"nocolorlinks\">MKW Stats</li></a>\r\n                </ul>\r\n            </div>\r\n        </center>\r\n        <p id=\"NinjaWFCForm\"><a href=\"https://forms.gle/DSQSFC7Rs6H41Fyp9\" id=\"nocolorlinks\">Requests?</a></p>\r\n    </header>\r\n    <div id=\"discord\">\r\n        <h2> Discord Link</h2>\r\n        <a href=\"https://discord.gg/EanAERhdDv\" id=\"discordLink\">NinjaWFC's Discord</a>\r\n    </div>\r\n    <div id=\"news\">\r\n        <h2>News:</h2>\r\n        <h3>It's been a crazy month. 03/08/26</h3>\r\n        <p>Hey! It has been a hot minute hasnt it? Life has been very busy for me but, I wanted to update the website to fix some small bugs and issues.\r\n        </p>\r\n        <hr>\r\n        <h3>It's been a crazy month. 07/27/24</h3>\r\n        <p>Lots of major things happened this month. Firstly, the server has been updated to a new version of the <a href=\"https://github.com/WiiLink24/wfc-server\">WiiLink</a> backend (It adds in some small security patches and some backend code for TT leaderboards); However since the server has been updated, <b>you will need to update the codes you are using to connect.</b> Secondly, The server's main location has now been moved to Houston, TX. Outside of that, We had our longest session ever! The session came in at around 26-32 hours and was mainly played by Me (Discord: imzeraora) and Kai (Discord: kaitherikkor0830). Well, that is all from this update. See y'all on the flip side!\r\n        </p>\r\n        <hr>\r\n        <h3>It's alive... ALIVE! 06/19/24</h3>\r\n        <p>Well... Well... Well... What do we have here? Oh nothing, just a MASSIVE UPDATE! The server has gone from the old DWC emulator to the new <a href=\"https://github.com/WiiLink24/wfc-server\">WiiLink24</a> server backend! This improves stability, adds features like open host, among other things.\r\n        </p>\r\n        <hr>\r\n        <h3>Been a while huh! 3/23/23</h3>\r\n        <p>It's been a while since the last site update. This update is\r\n            adding in a discord link to the offical NinjaWFC discord! I also revised the code list\r\n            for accessing NinjaWFC. Please visit the \"Codes\" and update accordingly.\r\n        </p>\r\n        <hr>\r\n        <h3>Updates, Updates, Updates! 5/27/21</h3>\r\n        <p>The website has been updated a lot the past couple weeks and I'd like to describe some of the\r\n            new, cool features that and now on the site!</p>\r\n        <h4>Features:</h4>\r\n        <ul id=\"featurelist\">\r\n            <li>Changing Themes Across Site Based on Date</li>\r\n            <li>Custom Stats Page</li>\r\n            <li>More Pages to View</li>\r\n        </ul>\r\n        <hr>\r\n        <h3>Start of Development 5/12/21</h3>\r\n        <p id=\"newsp\">If you are reading this, it means that the website has worked and you can now connect to NinjaWFC!\r\n            The website will be \"completed\" by the end of June and will have features like,\r\n            Being able to detect how many players are on the server with more advanced methods,\r\n            interactive design,\r\n            and possibly mobile support (more to come).</p>\r\n    </div>\r\n    <hr>\r\n    <center>\r\n        <div id=\"videoshowcase\">\r\n            <h3>Video Showcase: The Thank You Course Incident | Mario Kart Wii Lap KO Tournament</h3>\r\n            <iframe width=\"560\" height=\"315\" src=\"https://www.youtube.com/embed/H-Vg5t2YqFE?si=qW4_BnGysV9z8GCZ\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen></iframe>\r\n            <p>For about an entire year, I have been consistantly streaming and hosting KOs every weekend! This is one of the videos from those sessions.</p>\r\n        </div>\r\n    </center>\r\n    <img src=\"\" id=\"monthimg\">\r\n    <footer></footer>\r\n</body>\r\n\r\n</html>\r\n",
+        "error": null
+      },
+      "ninjaHttpStats": {
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
+        "finalUrl": "http://www.ninjawfc.com/stats.html",
+        "body": "<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge\">\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\r\n    <meta name=\"description\" content=\"NinjaWFC, An online replacement for Nintendo Wi-Fi Connection.\">\r\n    <meta name=\"keywords\" content=\"Wi-Fi, Mario Kart Wii, NinjaWFC\">\r\n    <meta name=\"author\" content=\"ImZeraora\">\r\n    <link rel=\"icon\" href=\"favicon.png\">\r\n    <link rel=\"stylesheet\" href=\"NinjaWFC.css\">\r\n    <title>NinjaWFC</title>\r\n    <script>\r\n        var page = \"stats.html\";\r\n    </script>\r\n    <script type=\"text/javascript\" src=\"time.js\"></script>\r\n</head>\r\n<body>\r\n    <header id=\"header\">\r\n        <center>\r\n            <h2 id=\"NinjaWFCTitle\"><a href=\"http://www.ninjawfc.com/\" id=\"nocolorlinks\">NinjaWFC</a></h2>\r\n        </center>\r\n        <img src=\"logo.png\" id=\"logo-home\">\r\n        <p id=\"timestamp\"></p>\r\n        <center>\r\n            <div>\r\n                <ul id=\"nav\">\r\n                    <li id=\"nav1\"><a href=\"http://www.ninjawfc.com\" id=\"nocolorlinks\">Home Page</li></a>\r\n                    <li id=\"nav2\"><a href=\"http://www.ninjawfc.com/error.html\" id=\"nocolorlinks\">Error Codes</li></a>\r\n                    <li id=\"nav3\"><a href=\"http://www.ninjawfc.com/codes.html\" id=\"nocolorlinks\">Codes</li></a>\r\n                </ul>\r\n            </div>\r\n        </center>\r\n        <p id=\"NinjaWFCForm\"><a href=\"https://forms.gle/DSQSFC7Rs6H41Fyp9\" id=\"nocolorlinks\">Requests?</a></p>\r\n    </header>\r\n\r\n  <div class=\"container mt-5\">\r\n    <h2 class=\"mb-4\" id=\"tableStats\"></h2>\r\n    <div id=\"groupsContainer\">\r\n      <!-- Tables for each group will be dynamically added here -->\r\n    </div>\r\n  </div>\r\n  <script src=\"script.js\"></script>\r\n</body>\r\n</html>\r\n",
+        "error": null
+      },
+      "ninjaHostMkwApi": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "https://www.ninjawfc.com/api/stats?game=mariokartwii",
+        "body": "",
+        "error": "fetch failed · code=ERR_TLS_CERT_ALTNAME_INVALID · cause=Hostname/IP does not match certificate's altnames: Host: www.ninjawfc.com. is not in the cert's altnames: DNS:*.github.com, DNS:*.github.io, DNS:*.githubusercontent.com, DNS:github.com, DNS:github.io, DNS:githubusercontent.com"
+      },
+      "benfiIpRoot": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://24.218.177.103/",
+        "body": "",
+        "error": "This operation was aborted"
+      },
+      "benfiIpStats": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://24.218.177.103/?page=stats",
+        "body": "",
+        "error": "This operation was aborted"
+      },
+      "benfiIpApi": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://24.218.177.103/api/stats",
+        "body": "",
+        "error": "This operation was aborted"
+      },
+      "twilitIpRoot": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://34.66.49.81/",
+        "body": "",
+        "error": "This operation was aborted"
+      },
+      "twilitIpStats": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://34.66.49.81/?page=stats",
+        "body": "",
+        "error": "This operation was aborted"
+      },
+      "twilitIpApi": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://34.66.49.81/api/stats",
+        "body": "",
+        "error": "This operation was aborted"
+      },
+      "varonfiIpRoot": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://76.185.8.183/",
+        "body": "",
+        "error": "This operation was aborted"
+      },
+      "varonfiIpStats": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://76.185.8.183/?page=stats",
+        "body": "",
+        "error": "This operation was aborted"
+      },
+      "varonfiIpApi": {
+        "ok": false,
+        "status": null,
+        "contentType": "",
+        "finalUrl": "http://76.185.8.183/api/stats",
+        "body": "",
+        "error": "This operation was aborted"
       }
     },
     "portalAsset": {
