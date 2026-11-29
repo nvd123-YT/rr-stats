@@ -20,6 +20,17 @@
       (todayPeak == null ? "" : " · today " + fmt(todayPeak));
   };
 
+  function winCountList(items) {
+    const list = analyticsItems(items, 8);
+    if (!list.length) return '<div class="empty-state">NO WIN-COUNT DATA</div>';
+    return '<div class="rank-list">' + list.map((item, index) =>
+      '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") +
+      '</span><span class="rank-name">' + esc(item.name) +
+      '<div class="subnote">' + fmt(item.raceCount) + ' races · ' + (Number(item.winRate) || 0).toFixed(1) + '% win rate</div></span>' +
+      '<span class="rank-value">' + fmt(item.winCount) + ' WINS</span></div>'
+    ).join("") + '</div>';
+  }
+
   const baseRenderMeta = window.renderMeta;
   window.renderMeta = function renderMetaWithCompleteArchiveStats() {
     const html = typeof baseRenderMeta === "function" ? baseRenderMeta() : "";
@@ -43,9 +54,9 @@
       summary.map(([label, value]) => '<div class="meta-archive-stat"><span>' + esc(label) + '</span><b>' + (value == null ? "—" : label === "TRACKED SINCE" || label.includes("MULTIPLIER") ? esc(value) : fmt(value)) + '</b></div>').join("") +
       '</div></div></section>';
     const counts = '<div class="section-spacer"></div><div class="lower-grid">' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + rateList(g.topCharactersByWinCount) + '</div></section>' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + rateList(g.topVehiclesByWinCount) + '</div></section>' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Combo wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + rateList(g.topCombosByWinCount) + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + winCountList(g.topCharactersByWinCount) + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + winCountList(g.topVehiclesByWinCount) + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Combo wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + winCountList(g.topCombosByWinCount) + '</div></section>' +
       '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character win rates</strong><small>Win percentage by character</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topCharactersByWinRate) + '</div></section>' +
       '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle win rates</strong><small>Win percentage by vehicle</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topVehiclesByWinRate) + '</div></section>' +
       '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Combo win rates</strong><small>Win percentage by exact setup</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topCombosByWinRate) + '</div></section></div>';
