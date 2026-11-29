@@ -546,7 +546,12 @@
       status: players === null ? "waiting" : "live",
       detail: "Current Mario Kart Wii room snapshot from Retro WFC; historical peak is tracked separately",
       updatedAt: stats.lastUpdated || status.timestamp || null,
-      races: number(s.globalStats && s.globalStats.totalRacesTracked),
+      races: number(s.globalStats && s.globalStats.totalRacesTracked) !== null
+        ? number(s.globalStats && s.globalStats.totalRacesTracked)
+        : s.raceArchiveLoaded && number(s.raceTotal) !== null ? number(s.raceTotal) : null,
+      raceCountLabel: number(s.globalStats && s.globalStats.totalRacesTracked) !== null
+        ? "RECORDED RACES"
+        : s.raceArchiveLoaded ? "RACES IN SELECTED RANGE" : "RECORDED RACES",
       trackedPlayers: number(s.globalStats && s.globalStats.uniquePlayersCount),
       url: "https://rwfc.net"
     };
@@ -588,7 +593,7 @@
         capability("VR leaderboard", "yes", true) +
         capability("Race archive", "yes", true) +
         capability("Combo analytics", "yes", true);
-      substats = '<div class="network-substats"><div><b>' + fmt(provider.races) + '</b><span>RECORDED RACES</span></div><div><b>' + fmt(provider.trackedPlayers) + '</b><span>TRACKED PLAYERS</span></div><div><b>' + fmt(provider.peakAllTime) + '</b><span>ALL-TIME ROOM PEAK</span></div><div><b>' + fmt(provider.peakToday) + '</b><span>TODAY\'S ROOM PEAK</span></div></div>';
+      substats = '<div class="network-substats"><div><b>' + fmt(provider.races) + '</b><span>' + esc(provider.raceCountLabel || "RECORDED RACES") + '</span></div><div><b>' + fmt(provider.trackedPlayers) + '</b><span>TRACKED PLAYERS</span></div><div><b>' + fmt(provider.peakAllTime) + '</b><span>ALL-TIME ROOM PEAK</span></div><div><b>' + fmt(provider.peakToday) + '</b><span>TODAY\'S ROOM PEAK</span></div></div>';
     } else if (provider.key === "wiimmfi") {
       const telemetry = provider.breakdown || {};
       features = capability("Live MKWii status", provider.onlinePlayers === null ? "not readable" : "yes", provider.onlinePlayers !== null) +
