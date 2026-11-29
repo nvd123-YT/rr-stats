@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-11-29T08:23:10.018Z",
+  "fetchedAt": "2026-11-29T08:34:12.932Z",
   "collector": "GitHub Actions",
   "sources": {
     "mkwleaderboards": {
@@ -17,7 +17,7 @@
       "tracks": [
         {
           "id": 1,
-          "name": "MKWLeaderboards",
+          "name": "Luigi Circuit",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/1/nonsc",
           "records": [
@@ -927,7 +927,7 @@
         },
         {
           "id": 2,
-          "name": "MKWLeaderboards",
+          "name": "Moo Moo Meadows",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/2/nonsc",
           "records": [
@@ -1837,7 +1837,7 @@
         },
         {
           "id": 3,
-          "name": "MKWLeaderboards",
+          "name": "Mushroom Gorge",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/3/nonsc",
           "records": [
@@ -2747,7 +2747,7 @@
         },
         {
           "id": 4,
-          "name": "MKWLeaderboards",
+          "name": "Toad's Factory",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/4/nonsc",
           "records": [
@@ -3657,7 +3657,7 @@
         },
         {
           "id": 5,
-          "name": "MKWLeaderboards",
+          "name": "Mario Circuit",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/5/nonsc",
           "records": [
@@ -4567,7 +4567,7 @@
         },
         {
           "id": 6,
-          "name": "MKWLeaderboards",
+          "name": "Coconut Mall",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/6/nonsc",
           "records": [
@@ -5477,7 +5477,7 @@
         },
         {
           "id": 7,
-          "name": "MKWLeaderboards",
+          "name": "DK Summit",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/7/nonsc",
           "records": [
@@ -6387,7 +6387,7 @@
         },
         {
           "id": 8,
-          "name": "MKWLeaderboards",
+          "name": "Wario's Gold Mine",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/8/nonsc",
           "records": [
@@ -7297,7 +7297,7 @@
         },
         {
           "id": 9,
-          "name": "MKWLeaderboards",
+          "name": "Daisy Circuit",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/9/nonsc",
           "records": [
@@ -8207,7 +8207,7 @@
         },
         {
           "id": 10,
-          "name": "MKWLeaderboards",
+          "name": "Koopa Cape",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/10/nonsc",
           "records": [
@@ -9117,7 +9117,7 @@
         },
         {
           "id": 11,
-          "name": "MKWLeaderboards",
+          "name": "Maple Treeway",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/11/nonsc",
           "records": [
@@ -10027,7 +10027,7 @@
         },
         {
           "id": 12,
-          "name": "MKWLeaderboards",
+          "name": "Grumble Volcano",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/12/nonsc",
           "records": [
@@ -10937,7 +10937,7 @@
         },
         {
           "id": 13,
-          "name": "MKWLeaderboards",
+          "name": "Dry Dry Ruins",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/13/nonsc",
           "records": [
@@ -11847,7 +11847,7 @@
         },
         {
           "id": 14,
-          "name": "MKWLeaderboards",
+          "name": "Moonview Highway",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/14/nonsc",
           "records": [
@@ -12757,7 +12757,7 @@
         },
         {
           "id": 15,
-          "name": "MKWLeaderboards",
+          "name": "Bowser's Castle",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/15/nonsc",
           "records": [
@@ -13667,7 +13667,7 @@
         },
         {
           "id": 16,
-          "name": "MKWLeaderboards",
+          "name": "Rainbow Road",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/16/nonsc",
           "records": [
@@ -14577,7 +14577,7 @@
         },
         {
           "id": 17,
-          "name": "MKWLeaderboards",
+          "name": "GCN Peach Beach",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/17/nonsc",
           "records": [
@@ -15487,7 +15487,7 @@
         },
         {
           "id": 18,
-          "name": "MKWLeaderboards",
+          "name": "DS Yoshi Falls",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/18/nonsc",
           "records": [],
@@ -15496,7 +15496,7 @@
         },
         {
           "id": 19,
-          "name": "MKWLeaderboards",
+          "name": "SNES Ghost Valley 2",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/19/nonsc",
           "records": [],
@@ -15505,7 +15505,7 @@
         },
         {
           "id": 20,
-          "name": "MKWLeaderboards",
+          "name": "N64 Mario Raceway",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/20/nonsc",
           "records": [
@@ -16415,7 +16415,7 @@
         },
         {
           "id": 21,
-          "name": "MKWLeaderboards",
+          "name": "N64 Sherbet Land",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/21/nonsc",
           "records": [
@@ -17325,7 +17325,7 @@
         },
         {
           "id": 22,
-          "name": "MKWLeaderboards",
+          "name": "GBA Shy Guy Beach",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/22/nonsc",
           "records": [
@@ -18235,7 +18235,7 @@
         },
         {
           "id": 23,
-          "name": "MKWLeaderboards",
+          "name": "DS Delfino Square",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/23/nonsc",
           "records": [
@@ -19145,7 +19145,7 @@
         },
         {
           "id": 24,
-          "name": "MKWLeaderboards",
+          "name": "GCN Waluigi Stadium",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/24/nonsc",
           "records": [
@@ -20055,7 +20055,7 @@
         },
         {
           "id": 25,
-          "name": "MKWLeaderboards",
+          "name": "DS Desert Hills",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/25/nonsc",
           "records": [
@@ -20965,7 +20965,7 @@
         },
         {
           "id": 26,
-          "name": "MKWLeaderboards",
+          "name": "GBA Bowser Castle 3",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/26/nonsc",
           "records": [
@@ -21875,7 +21875,7 @@
         },
         {
           "id": 27,
-          "name": "MKWLeaderboards",
+          "name": "N64 DK's Jungle Parkway",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/27/nonsc",
           "records": [
@@ -22785,7 +22785,7 @@
         },
         {
           "id": 28,
-          "name": "MKWLeaderboards",
+          "name": "GCN Mario Circuit",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/28/nonsc",
           "records": [
@@ -23695,7 +23695,7 @@
         },
         {
           "id": 29,
-          "name": "MKWLeaderboards",
+          "name": "SNES Mario Circuit 3",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/29/nonsc",
           "records": [
@@ -24605,7 +24605,7 @@
         },
         {
           "id": 30,
-          "name": "MKWLeaderboards",
+          "name": "DS Peach Gardens",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/30/nonsc",
           "records": [
@@ -25515,7 +25515,7 @@
         },
         {
           "id": 31,
-          "name": "MKWLeaderboards",
+          "name": "GCN DK Mountain",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/31/nonsc",
           "records": [
@@ -26425,7 +26425,7 @@
         },
         {
           "id": 32,
-          "name": "MKWLeaderboards",
+          "name": "N64 Bowser's Castle",
           "category": "No Shortcut",
           "url": "https://mkwleaderboards.com/tracks/32/nonsc",
           "records": [
@@ -27338,426 +27338,9 @@
     "mkwrs": {
       "name": "MKWRS · Current World Records",
       "description": "Current 3-lap world records, maintained separately from submitted TT rankings.",
-      "status": "live",
-      "records": [
-        {
-          "track": "Luigi Circuit",
-          "time": "1'02\"926",
-          "player": "JC",
-          "miiName": "JC",
-          "country": "UK",
-          "date": "2026-08-01",
-          "character": "King Boo",
-          "vehicle": "Wario Bike (Auto)",
-          "controller": "Classic Controller",
-          "duration": "120",
-          "videoUrl": "https://youtu.be/mwxtYjmaJbs"
-        },
-        {
-          "track": "Moo Moo Meadows",
-          "time": "1'15\"172",
-          "player": "Braixen",
-          "miiName": "Glιτch V",
-          "country": "USA",
-          "date": "2026-11-01",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Classic Controller",
-          "duration": "28",
-          "videoUrl": "https://youtu.be/jLnce3Uv91o"
-        },
-        {
-          "track": "Mushroom Gorge",
-          "time": "0'19\"618",
-          "player": "Idriz",
-          "miiName": "im so low!",
-          "country": "Albania",
-          "date": "2026-06-02",
-          "character": "Baby Mario",
-          "vehicle": "Quacker",
-          "controller": "Wii Wheel",
-          "duration": "180",
-          "videoUrl": "https://www.youtube.com/watch?v=9CyEpU9rUfk"
-        },
-        {
-          "track": "Toad's Factory",
-          "time": "1'44\"178",
-          "player": "Logan",
-          "miiName": "Oof",
-          "country": "USA",
-          "date": "2023-09-01",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Classic Controller",
-          "duration": "1185",
-          "videoUrl": "https://www.youtube.com/watch?v=2XWFuncJAGk"
-        },
-        {
-          "track": "Mario Circuit",
-          "time": "0'45\"136",
-          "player": "kei",
-          "miiName": "DoorsW/Me?",
-          "country": "Japan",
-          "date": "2024-12-18",
-          "character": "Funky Kong",
-          "vehicle": "Torpedo",
-          "controller": "Classic Controller",
-          "duration": "711",
-          "videoUrl": "https://www.youtube.com/watch?v=iLxZejoX-gM"
-        },
-        {
-          "track": "Coconut Mall",
-          "time": "0'23\"991",
-          "player": "Braixen",
-          "miiName": "Glιτch V ",
-          "country": "USA",
-          "date": "2025-04-01",
-          "character": "Daisy",
-          "vehicle": "Mach Bike",
-          "controller": "Classic Controller",
-          "duration": "607",
-          "videoUrl": "https://www.youtube.com/watch?v=IJpAYNCgpJ4"
-        },
-        {
-          "track": "DK's Snowboard Cross",
-          "time": "1'44\"497",
-          "player": "Blake",
-          "miiName": "Blake",
-          "country": "USA",
-          "date": "2024-10-20",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "GCN Controller",
-          "duration": "770",
-          "videoUrl": "https://www.youtube.com/watch?v=ENNFV9vzAn0"
-        },
-        {
-          "track": "Wario's Gold Mine",
-          "time": "0'31\"344",
-          "player": "poyo",
-          "miiName": "Ms☆Poyo",
-          "country": "Spain",
-          "date": "2025-05-19",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Classic Controller",
-          "duration": "559",
-          "videoUrl": "https://www.youtube.com/watch?v=e4bXlQ5p9ds"
-        },
-        {
-          "track": "Daisy Circuit",
-          "time": "1'24\"477",
-          "player": "sefishh",
-          "miiName": "Fω♪Seppoma",
-          "country": "Finland",
-          "date": "2026-03-15",
-          "character": "King Boo",
-          "vehicle": "Wario Bike",
-          "controller": "Classic Controller",
-          "duration": "259",
-          "videoUrl": "https://www.youtube.com/watch?v=zflK8MrcLEY"
-        },
-        {
-          "track": "Koopa Cape",
-          "time": "1'43\"567",
-          "player": "JC",
-          "miiName": "JC κc™",
-          "country": "UK",
-          "date": "2026-09-29",
-          "character": "Funky Kong",
-          "vehicle": "Torpedo",
-          "controller": "Classic Controller",
-          "duration": "61",
-          "videoUrl": "https://youtu.be/tv5tJvfKC4E"
-        },
-        {
-          "track": "Maple Treeway",
-          "time": "1'28\"841",
-          "player": "Korben",
-          "miiName": "K O R B",
-          "country": "UK",
-          "date": "2026-08-04",
-          "character": "Funky Kong",
-          "vehicle": "Torpedo",
-          "controller": "Wiimote+Nunchuck",
-          "duration": "117",
-          "videoUrl": "https://www.youtube.com/watch?v=YyTerlbPCM4"
-        },
-        {
-          "track": "Grumble Volcano",
-          "time": "0'15\"425",
-          "player": "Niyake",
-          "miiName": "ニヤケ",
-          "country": "Japan",
-          "date": "2023-04-23",
-          "character": "Baby Mario",
-          "vehicle": "Quacker",
-          "controller": "GCN Controller",
-          "duration": "1316",
-          "videoUrl": "https://www.youtube.com/watch?v=bB0oUzdCHTA"
-        },
-        {
-          "track": "Dry Dry Ruins",
-          "time": "1'46\"400",
-          "player": "Logan",
-          "miiName": "SUBprise",
-          "country": "USA",
-          "date": "2023-04-23",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Classic Controller",
-          "duration": "1316",
-          "videoUrl": "https://www.youtube.com/watch?v=nVcVbd4n3yM"
-        },
-        {
-          "track": "Moonview Highway",
-          "time": "1'42\"713",
-          "player": "Logan",
-          "miiName": "Oof",
-          "country": "USA",
-          "date": "2026-04-01",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Classic Controller",
-          "duration": "242",
-          "videoUrl": "https://www.youtube.com/watch?v=BeDsJF0RTdw"
-        },
-        {
-          "track": "Bowser's Castle",
-          "time": "2'08\"424",
-          "player": "Emil",
-          "miiName": "Dαιsγ E",
-          "country": "India",
-          "date": "2026-11-14",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "GCN Controller",
-          "duration": "15",
-          "videoUrl": "https://youtu.be/qmDEqogVANQ"
-        },
-        {
-          "track": "Rainbow Road",
-          "time": "0'48\"643",
-          "player": "Core",
-          "miiName": "[XDDC]Core",
-          "country": "UK",
-          "date": "2025-05-06",
-          "character": "Dry Bowser",
-          "vehicle": "Phantom",
-          "controller": "Classic Controller",
-          "duration": "572",
-          "videoUrl": "https://www.youtube.com/watch?v=VexDRkJ4q2g"
-        },
-        {
-          "track": "GCN Peach Beach",
-          "time": "0'59\"930",
-          "player": "Braixen",
-          "miiName": "Glιτch V",
-          "country": "USA",
-          "date": "2026-08-05",
-          "character": "Funky Kong",
-          "vehicle": "Torpedo",
-          "controller": "Classic Controller",
-          "duration": "116",
-          "videoUrl": "https://www.youtube.com/watch?v=e3uMnDY6eRY"
-        },
-        {
-          "track": "DS Yoshi Falls",
-          "time": "0'58\"631",
-          "player": "Braixen",
-          "miiName": "Glιτch V ",
-          "country": "USA",
-          "date": "2026-01-18",
-          "character": "Funky Kong",
-          "vehicle": "Torpedo",
-          "controller": "Classic Controller",
-          "duration": "315",
-          "videoUrl": "https://www.youtube.com/watch?v=8M82tUxVOKo"
-        },
-        {
-          "track": "SNES Ghost Valley 2",
-          "time": "0'49\"574",
-          "player": "Vincent N",
-          "miiName": "Vincent",
-          "country": "USA",
-          "date": "2026-03-11",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Wiimote+Nunchuck",
-          "duration": "263",
-          "videoUrl": "https://www.youtube.com/watch?v=0Fb5Hh07JgE"
-        },
-        {
-          "track": "N64 Mario Raceway",
-          "time": "1'41\"193",
-          "player": "Vincent",
-          "miiName": "Se Vincent",
-          "country": "USA",
-          "date": "2024-01-06",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "GCN Controller",
-          "duration": "1058",
-          "videoUrl": "https://www.youtube.com/watch?v=y7t4_xXuD2A"
-        },
-        {
-          "track": "N64 Sherbet Land",
-          "time": "0'46\"135",
-          "player": "Zoren",
-          "miiName": "flap",
-          "country": "USA",
-          "date": "2025-03-24",
-          "character": "Funky Kong",
-          "vehicle": "Torpedo",
-          "controller": "Classic Controller",
-          "duration": "615",
-          "videoUrl": "https://www.youtube.com/watch?v=7sDsytBFB7I"
-        },
-        {
-          "track": "GBA Shy Guy Beach",
-          "time": "1'13\"773",
-          "player": "Vincent N",
-          "miiName": "Vincent",
-          "country": "USA",
-          "date": "2024-07-23",
-          "character": "Daisy",
-          "vehicle": "Rapide",
-          "controller": "Wiimote+Nunchuck",
-          "duration": "859",
-          "videoUrl": "https://www.youtube.com/watch?v=BoM9CeOjNlg"
-        },
-        {
-          "track": "DS Delfino Square",
-          "time": "2'03\"060",
-          "player": "Luke",
-          "miiName": "Lυkε",
-          "country": "UK",
-          "date": "2026-05-31",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Wiimote+Nunchuck",
-          "duration": "182",
-          "videoUrl": "https://www.youtube.com/watch?v=OD3QMRtbOwQ"
-        },
-        {
-          "track": "GCN Waluigi Stadium",
-          "time": "1'29\"750",
-          "player": "Ray",
-          "miiName": "Ray",
-          "country": "USA",
-          "date": "2025-06-19",
-          "character": "Baby Daisy",
-          "vehicle": "Bullet Bike",
-          "controller": "Wii Wheel",
-          "duration": "528",
-          "videoUrl": "https://www.youtube.com/watch?v=81krnMTZaS4"
-        },
-        {
-          "track": "DS Desert Hills",
-          "time": "1'30\"425",
-          "player": "Braixen",
-          "miiName": "Glιτch V ",
-          "country": "USA",
-          "date": "2024-05-09",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Classic Controller",
-          "duration": "934",
-          "videoUrl": "https://www.youtube.com/watch?v=v5Qj0DnqVo0"
-        },
-        {
-          "track": "GBA Bowser Castle 3",
-          "time": "1'55\"715",
-          "player": "Logan",
-          "miiName": "Oof",
-          "country": "USA",
-          "date": "2022-07-05",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Classic Controller",
-          "duration": "1608",
-          "videoUrl": "https://www.youtube.com/watch?v=vSbSADDEzEs"
-        },
-        {
-          "track": "N64 DK's Jungle Parkway",
-          "time": "0'38\"424",
-          "player": "Invincible",
-          "miiName": "DKJP GOAT",
-          "country": "USA",
-          "date": "2026-06-27",
-          "character": "Daisy",
-          "vehicle": "Mach Bike",
-          "controller": "Wiimote+Nunchuck",
-          "duration": "155",
-          "videoUrl": "https://www.youtube.com/watch?v=1Xe3NBs_vO4"
-        },
-        {
-          "track": "GCN Mario Circuit",
-          "time": "1'29\"945",
-          "player": "Logan",
-          "miiName": "Oof",
-          "country": "USA",
-          "date": "2023-09-30",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "Classic Controller",
-          "duration": "1156",
-          "videoUrl": "https://www.youtube.com/watch?v=QwWEFaiOquI"
-        },
-        {
-          "track": "SNES Mario Circuit 3",
-          "time": "1'17\"789",
-          "player": "Luke",
-          "miiName": "Lυkε",
-          "country": "UK",
-          "date": "2026-03-27",
-          "character": "Daisy",
-          "vehicle": "Mach Bike",
-          "controller": "Wiimote+Nunchuck",
-          "duration": "247",
-          "videoUrl": "https://www.youtube.com/watch?v=rYyxgSGuI2M"
-        },
-        {
-          "track": "DS Peach Gardens",
-          "time": "1'58\"883",
-          "player": "Vincent",
-          "miiName": "Zτ Vincent",
-          "country": "USA",
-          "date": "2026-11-21",
-          "character": "Funky Kong",
-          "vehicle": "Bowser Bike",
-          "controller": "GCN Controller",
-          "duration": "8",
-          "videoUrl": "https://www.youtube.com/watch?v=oiSKR8MxP78"
-        },
-        {
-          "track": "GCN DK Mountain",
-          "time": "1'58\"133",
-          "player": "Logan",
-          "miiName": "Sabberinos",
-          "country": "USA",
-          "date": "2021-11-11",
-          "character": "Daisy",
-          "vehicle": "Mach Bike",
-          "controller": "Classic Controller",
-          "duration": "1844",
-          "videoUrl": "https://www.youtube.com/watch?v=s3uqTaxr_4A"
-        },
-        {
-          "track": "N64 Bowser's Castle",
-          "time": "2'14\"741",
-          "player": "117James",
-          "miiName": "Dad",
-          "country": "USA",
-          "date": "2026-09-22",
-          "character": "Funky Kong",
-          "vehicle": "Torpedo",
-          "controller": "Wiimote+Nunchuck",
-          "duration": "68",
-          "videoUrl": "https://youtu.be/oMJ1mvglLe0"
-        }
-      ],
-      "error": null
+      "status": "unavailable",
+      "records": [],
+      "error": "No current WR rows were parsed."
     },
     "chadsoft": {
       "name": "CTGP-R / ChadSoft",
@@ -27857,7 +27440,7 @@
           },
           {
             "name": "Toad's Factory - No-shortcut",
-            "ghosts": 76982,
+            "ghosts": 76984,
             "players": 10050,
             "lastChanged": "2026-11-29",
             "fastestTime": "01:48.946",
@@ -31718,9 +31301,9 @@
   },
   "sourceHealth": {
     "mkwrs": {
-      "status": "live",
+      "status": "empty",
       "httpStatus": 200,
-      "url": "https://www.mkwrs.com/mkwii/",
+      "url": "https://www.mkwrs.com/mkwii/wrtable.php",
       "error": null
     },
     "mkwlbsIndex": {

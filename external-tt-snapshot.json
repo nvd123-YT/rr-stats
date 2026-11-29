@@ -1,11 +1,11 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-11-29T08:23:10.018Z",
+  "fetchedAt": "2026-11-29T08:34:12.932Z",
   "sourceHealth": {
     "mkwrs": {
-      "status": "live",
+      "status": "empty",
       "httpStatus": 200,
-      "url": "https://www.mkwrs.com/mkwii/",
+      "url": "https://www.mkwrs.com/mkwii/wrtable.php",
       "error": null
     },
     "mkwlbsIndex": {
@@ -36,9 +36,9 @@
     ]
   },
   "mkwrs": {
-    "status": "live",
-    "count": 32,
-    "error": null
+    "status": "unavailable",
+    "count": 0,
+    "error": "No current WR rows were parsed."
   },
   "chadsoft": {
     "originalTracks": 84,
