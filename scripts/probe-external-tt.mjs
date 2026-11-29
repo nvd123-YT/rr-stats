@@ -129,38 +129,43 @@ function parseMkwTrack(html, trackId, result) {
 
 function parseMkwrs(html, result) {
   if (!result.ok) return { status: "unavailable", error: result.error, records: [] };
-  const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)];
-  let target = null;
-  for (const candidate of tables) {
-    if (/Time\+Video/i.test(candidate[1]) && /Character/i.test(candidate[1])) {
-      target = candidate[1];
-      break;
-    }
-  }
-  if (!target) return { status: "unavailable", error: "Could not locate the current world-record table.", records: [] };
+  const tables = [...html.matchAll(/<table\\b[^>]*>([\\s\\S]*?)<\\/table>/gi)];
+  const target = tables.find(candidate =>
+    /3lap/i.test(candidate[1]) && /Flap/i.test(candidate[1]) && /Character/i.test(candidate[1])
+  );
+  if (!target) return { status: "unavailable", error: "Could not locate the current 3-lap / fastest-lap world-record table.", records: [] };
   const records = [];
-  for (const rowMatch of target.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
-    const cells = [...rowMatch[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(match => match[1]);
+  let currentTrack = "";
+  for (const rowMatch of target[1].matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
+    const cells = [...rowMatch[1].matchAll(/<t[dh]\\b[^>]*>([\\s\\S]*?)<\\/t[dh]>/gi)].map(match => match[1]);
     if (cells.length < 10) continue;
-    const track = htmlText(cells[0]);
-    const time = htmlText(cells[1]);
-    const player = htmlText(cells[2]);
-    if (!track || !time || !player || /^(Track|Current World Records)$/i.test(track)) continue;
-    const nationMatch = cells[4].match(/(?:alt|title)=['"]([^'"]+)['"]/i);
-    const videoMatch = cells[1].match(/href=['"]([^'"]+)['"]/i);
-    records.push({
-      track,
-      time,
+    const candidateTrack = htmlText(cells[0]);
+    if (candidateTrack && !/^track$/i.test(candidateTrack) && !/^image:/i.test(candidateTrack)) currentTrack = candidateTrack;
+    if (!currentTrack) continue;
+    const threeLapTime = htmlText(cells[2]);
+    const flapTime = htmlText(cells[3]);
+    const player = htmlText(cells[4]);
+    if (!player) continue;
+    const nationCell = cells[5] || "";
+    const nation = attr(nationCell, "alt") || attr(nationCell, "title") || htmlText(nationCell);
+    const common = {
+      track: currentTrack,
       player,
-      miiName: htmlText(cells[3]),
-      country: nationMatch ? htmlText(nationMatch[1]) : htmlText(cells[4]),
-      date: htmlText(cells[5]),
-      character: htmlText(cells[6]),
-      vehicle: htmlText(cells[7]),
-      controller: htmlText(cells[8]),
-      duration: htmlText(cells[9]),
-      videoUrl: videoMatch ? videoMatch[1] : null
-    });
+      country: nation,
+      date: htmlText(cells[6]),
+      character: htmlText(cells[7]),
+      vehicle: htmlText(cells[8]),
+      controller: htmlText(cells[9]),
+      duration: htmlText(cells[10] || "")
+    };
+    if (threeLapTime) {
+      const video = cells[2].match(/href=['"]([^'"]+)['"]/i);
+      records.push(Object.assign({}, common, { recordType: "3-lap", time: threeLapTime, videoUrl: video ? video[1] : null }));
+    }
+    if (flapTime) {
+      const video = cells[3].match(/href=['"]([^'"]+)['"]/i);
+      records.push(Object.assign({}, common, { recordType: "Fastest lap", time: flapTime, videoUrl: video ? video[1] : null }));
+    }
   }
   return { status: records.length ? "live" : "unavailable", records, error: records.length ? null : "No current WR rows were parsed." };
 }
@@ -203,7 +208,7 @@ function statusOf(result, records) {
 }
 
 const [mkwrsPage, mkwlbsIndex, chadsoftOriginal, chadsoftCustom] = await Promise.all([
-  fetchText("https://www.mkwrs.com/mkwii/"),
+  fetchText("https://www.mkwrs.com/mkwii/wrtable.php"),
   fetchText(BASE + "/leaderboards"),
   fetchText("https://chadsoft.co.uk/time-trials/original-track-leaderboards.html"),
   fetchText("https://chadsoft.co.uk/time-trials/ctgp-leaderboards.html")
@@ -214,7 +219,16 @@ const mkwTrackResults = await mapLimit(TRACK_IDS, 4, async trackId => ({
   result: await fetchText(BASE + "/tracks/" + trackId + "/nonsc")
 }));
 
-const mkwTracks = mkwTrackResults.map(item => parseMkwTrack(item.result.body, item.id, item.result));
+const mkwTrackNames = new Map();
+for (const match of (mkwlbsIndex.body || "").matchAll(/<a\\b[^>]*href=['"]\\/tracks\\/(\\d+)\\/nonsc['"][^>]*>([\\s\\S]*?)<\\/a>/gi)) {
+  const name = htmlText(match[2]);
+  if (name) mkwTrackNames.set(Number(match[1]), name);
+}
+const mkwTracks = mkwTrackResults.map(item => {
+  const track = parseMkwTrack(item.result.body, item.id, item.result);
+  track.name = mkwTrackNames.get(item.id) || track.name;
+  return track;
+});
 const mkwTotalRecords = mkwTracks.reduce((sum, track) => sum + track.records.length, 0);
 const mkwFailedTracks = mkwTracks.filter(track => track.error).map(track => track.id);
 const mkwrs = parseMkwrs(mkwrsPage.body, mkwrsPage);
