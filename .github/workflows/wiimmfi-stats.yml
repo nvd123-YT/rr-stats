@@ -200,7 +200,23 @@ jobs:
               ['dawnofthedRoot', 'http://172.8.199.18/'],
               ['dawnofthedDomain', 'https://dawnofthedwfc.de/'],
               ['dawnofthedDomainStats', 'http://dawnofthedwfc.de:9001/'],
-              ['dawnofthedDomainStatsTls', 'https://dawnofthedwfc.de:9001/']
+              ['dawnofthedDomainStatsTls', 'https://dawnofthedwfc.de:9001/'],
+              ['ninjaSite', 'https://www.ninjawfc.com/'],
+              ['ninjaSiteStats', 'https://www.ninjawfc.com/stats.html'],
+              ['ninjaSiteApi', 'https://www.ninjawfc.com/api/groups?game=mariokartwii'],
+              ['ninjaBareSite', 'https://ninjawfc.com/'],
+              ['ninjaHttpSite', 'http://www.ninjawfc.com/'],
+              ['ninjaHttpStats', 'http://www.ninjawfc.com/stats.html'],
+              ['ninjaHostMkwApi', 'https://www.ninjawfc.com/api/stats?game=mariokartwii'],
+              ['benfiIpRoot', 'http://24.218.177.103/'],
+              ['benfiIpStats', 'http://24.218.177.103/?page=stats'],
+              ['benfiIpApi', 'http://24.218.177.103/api/stats'],
+              ['twilitIpRoot', 'http://34.66.49.81/'],
+              ['twilitIpStats', 'http://34.66.49.81/?page=stats'],
+              ['twilitIpApi', 'http://34.66.49.81/api/stats'],
+              ['varonfiIpRoot', 'http://76.185.8.183/'],
+              ['varonfiIpStats', 'http://76.185.8.183/?page=stats'],
+              ['varonfiIpApi', 'http://76.185.8.183/api/stats']
             ];
             const portalPaths = [
               ['apiStats', 'http://172.8.199.18/api/stats?game=mariokartwii'],
