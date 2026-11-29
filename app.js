@@ -456,12 +456,16 @@ async function refreshSlow() {
     api("/racestats/global"),
     api("/roomstatus/analytics"),
     api("/racestats/races?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 12)),
-    api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false")
+    api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false"),
+    apiText("/multiplier"),
+    apiText("/multiplier?channel=beta")
   ]);
   if (results[0].status === "fulfilled") state.globalStats = results[0].value;
   if (results[1].status === "fulfilled") state.roomAnalytics = safeList(results[1].value);
   if (results[2].status === "fulfilled") { const page = normalizePage(results[2].value); state.races = page.items; state.raceTotal = page.totalCount; }
   if (results[3].status === "fulfilled") { state.leaderboard = safeList(results[3].value && results[3].value.players); state.leaderboardTotal = Number(results[3].value && results[3].value.totalCount) || state.leaderboard.length; state.leaderboardPages = Number(results[3].value && results[3].value.totalPages) || 1; }
+  if (results[4].status === "fulfilled") { const value = Number.parseFloat(results[4].value); state.vrMultipliers.stable = Number.isFinite(value) ? value : null; }
+  if (results[5].status === "fulfilled") { const value = Number.parseFloat(results[5].value); state.vrMultipliers.beta = Number.isFinite(value) ? value : null; }
   updateMetrics();
   if (state.view === "overview" || state.view === "meta") renderView();
   updateTimestamp();
