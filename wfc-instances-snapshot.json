@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T06:53:54.380Z",
+  "fetchedAt": "2026-11-29T07:02:35.325Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -34,6 +34,16 @@
         "error": "https://nas.ninjawfc.com/api/groups?game=mariokartwii: fetch failed · code=DEPTH_ZERO_SELF_SIGNED_CERT · cause=self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
         "url": "https://nas.ninjawfc.com/api/groups?game=mariokartwii"
       }
+    }
+  },
+  "dawnofthed": {
+    "statsPage": {
+      "ok": false,
+      "status": null,
+      "contentType": "",
+      "finalUrl": "http://172.8.199.18:9001/",
+      "body": "",
+      "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=9001 · cause=connect ECONNREFUSED 172.8.199.18:9001"
     }
   }
 }
