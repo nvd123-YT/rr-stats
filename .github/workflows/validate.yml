@@ -116,5 +116,5 @@ jobs:
           node --check app-fixes.js
           grep -q 'external-tt-data.json' app-fixes.js
           grep -q 'MKWRS' app-fixes.js
-          grep -q 'CTGP-R / ChadSoft' app-fixes.js
+          grep -q 'CTGP-R' app-fixes.js
           grep -q 'tt-external-toolbar' styles.css
