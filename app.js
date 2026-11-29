@@ -352,7 +352,7 @@ function roomPlayers(room) {
 function cleanRoomPlayerName(value) {
   const name = String(value == null ? "" : value).trim();
   if (!name) return "";
-  const normalized = name.toLowerCase().replace(/[._-]+/g, " ").replace(/\\s+/g, " ").trim();
+  const normalized = name.toLowerCase().replace(/[._-]+/g, " ").replace(/\s+/g, " ").trim();
   if (["player", "no name", "noname", "unknown", "unknown racer", "unnamed", "null", "undefined", "n a"].includes(normalized)) return "";
   return name;
 }
