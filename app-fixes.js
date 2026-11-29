@@ -35,10 +35,12 @@
       ["ALL-TIME POPULATION PEAK", rooms.peakPlayersAllTime],
       ["TODAY'S POPULATION PEAK", rooms.peakPlayersToday],
       ["PUBLIC ROOMS NOW", rooms.publicRooms],
-      ["PRIVATE ROOMS NOW", rooms.privateRooms]
+      ["PRIVATE ROOMS NOW", rooms.privateRooms],
+      ["STABLE VR MULTIPLIER", state.vrMultipliers && state.vrMultipliers.stable == null ? null : state.vrMultipliers.stable + "×"],
+      ["BETA VR MULTIPLIER", state.vrMultipliers && state.vrMultipliers.beta == null ? null : state.vrMultipliers.beta + "×"]
     ];
     const summaryHtml = '<section class="panel meta-archive-panel"><div class="panel-head"><div class="panel-title"><strong>RWFC archive and live snapshot</strong><small>Lifetime race archive alongside current room statistics and leaderboard coverage</small></div><span class="panel-kicker">SOURCE DATA</span></div><div class="panel-body"><div class="meta-archive-grid">' +
-      summary.map(([label, value]) => '<div class="meta-archive-stat"><span>' + esc(label) + '</span><b>' + (label === "TRACKED SINCE" ? esc(value) : fmt(value)) + '</b></div>').join("") +
+      summary.map(([label, value]) => '<div class="meta-archive-stat"><span>' + esc(label) + '</span><b>' + (value == null ? "—" : label === "TRACKED SINCE" || label.includes("MULTIPLIER") ? esc(value) : fmt(value)) + '</b></div>').join("") +
       '</div></div></section>';
     const counts = '<div class="section-spacer"></div><div class="lower-grid">' +
       '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + rateList(g.topCharactersByWinCount) + '</div></section>' +
@@ -67,9 +69,20 @@
     const positionRows = positions.map(item =>
       '<div class="rank-row"><span class="rank-name">Place #' + fmt(item.position) + '</span><span class="rank-value">' + fmt(item.count) + ' finishes</span></div>'
     ).join("");
+    const badgeResult = results && results[4];
+    const badgeList = badgeResult && badgeResult.status === "fulfilled"
+      ? safeList(badgeResult.value && badgeResult.value.badges)
+      : [];
+    const badgeBlock = '<section class="detail-section"><h3>Player badges</h3>' +
+      (badgeResult && badgeResult.status === "fulfilled"
+        ? badgeList.length
+          ? '<div class="badge-id-list">' + badgeList.map(id => '<span class="badge-id">BADGE #' + fmt(id) + '</span>').join("") + '</div>'
+          : '<div class="empty-state">NO BADGES RECORDED</div>'
+        : '<div class="empty-state">BADGE DATA UNAVAILABLE</div>') + '</section>';
     return html +
       '<section class="detail-section"><h3>Track-by-track performance</h3>' + (trackRows ? '<div class="rank-list">' + trackRows + '</div>' : '<div class="empty-state">NO TRACK BREAKDOWN AVAILABLE</div>') + '</section>' +
-      '<section class="detail-section"><h3>Finish position distribution</h3>' + (positionRows ? '<div class="rank-list">' + positionRows + '</div>' : '<div class="empty-state">NO FINISH DISTRIBUTION AVAILABLE</div>') + '</section>';
+      '<section class="detail-section"><h3>Finish position distribution</h3>' + (positionRows ? '<div class="rank-list">' + positionRows + '</div>' : '<div class="empty-state">NO FINISH DISTRIBUTION AVAILABLE</div>') + '</section>' +
+      badgeBlock;
   };
 
   // Time-trial data uses its own profile IDs and categories, separate from online VR.
