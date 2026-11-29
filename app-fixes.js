@@ -186,6 +186,124 @@
     ).join("") + '</div>';
   }
 
+
+  let externalTTData = null;
+  let externalTTLoading = false;
+  let externalTTError = "";
+  let externalTTLoadPromise = null;
+  let externalTTSource = "mkwleaderboards";
+  let externalTTTrackId = "1";
+
+  function externalTTTracks() {
+    return safeList(externalTTData && externalTTData.sources && externalTTData.sources.mkwleaderboards && externalTTData.sources.mkwleaderboards.tracks)
+      .filter(track => track && Array.isArray(track.records))
+      .sort((a, b) => Number(a.id) - Number(b.id));
+  }
+
+  function externalTTSelectedRecords() {
+    const sources = externalTTData && externalTTData.sources || {};
+    if (externalTTSource === "mkwleaderboards") {
+      const track = externalTTTracks().find(item => String(item.id) === String(externalTTTrackId));
+      return safeList(track && track.records);
+    }
+    if (externalTTSource === "mkwrs") return safeList(sources.mkwrs && sources.mkwrs.records);
+    if (externalTTSource === "chadsoft-original") return safeList(sources.chadsoft && sources.chadsoft.original && sources.chadsoft.original.tracks);
+    if (externalTTSource === "chadsoft-custom") return safeList(sources.chadsoft && sources.chadsoft.custom && sources.chadsoft.custom.tracks);
+    return [];
+  }
+
+  function externalTTRows(records, source) {
+    if (!records.length) return '<tr><td colspan="8" class="muted">No imported records are available for this source yet.</td></tr>';
+    if (source === "mkwleaderboards") {
+      return records.map(record => '<tr><td class="mono lime">#' + fmt(record.rank) + '</td>' +
+        '<td>' + esc(record.player || "Unknown") + (record.country ? ' <span class="muted">' + esc(record.country) + '</span>' : '') + '</td>' +
+        '<td class="mono lime">' + esc(record.time || "—") + '</td>' +
+        '<td class="mono muted">' + esc(record.splits || "—") + '</td>' +
+        '<td class="mono muted">' + esc(record.date || "—") + '</td></tr>').join("");
+    }
+    if (source === "mkwrs") {
+      return records.map(record => '<tr><td>' + esc(record.track || "—") + '</td>' +
+        '<td class="mono lime">' + esc(record.time || "—") + '</td>' +
+        '<td>' + esc(record.player || "—") + '</td>' +
+        '<td>' + esc(record.miiName || "—") + '</td>' +
+        '<td>' + esc(record.country || "—") + '</td>' +
+        '<td class="mono muted">' + esc(record.date || "—") + '</td>' +
+        '<td>' + esc(record.character || "—") + '</td>' +
+        '<td>' + esc(record.vehicle || "—") + '</td></tr>').join("");
+    }
+    return records.map(record => '<tr><td>' + esc(record.name || "—") + '</td>' +
+      '<td class="mono">' + fmt(record.ghosts) + '</td>' +
+      '<td class="mono">' + fmt(record.players) + '</td>' +
+      '<td class="mono lime">' + esc(record.fastestTime || "—") + '</td>' +
+      '<td class="mono muted">' + esc(record.lastChanged || "—").slice(0, 10) + '</td>' +
+      '<td class="mono muted">' + esc(record.recordSet || "—").slice(0, 10) + '</td></tr>').join("");
+  }
+
+  function externalTTTableHead(source) {
+    if (source === "mkwleaderboards") return '<tr><th>RANK</th><th>PLAYER</th><th>TIME</th><th>LAP SPLITS</th><th>DATE</th></tr>';
+    if (source === "mkwrs") return '<tr><th>TRACK</th><th>WORLD RECORD</th><th>PLAYER</th><th>MII NAME</th><th>COUNTRY</th><th>SET</th><th>CHARACTER</th><th>VEHICLE</th></tr>';
+    return '<tr><th>TRACK / CATEGORY</th><th>GHOSTS</th><th>UNIQUE PLAYERS</th><th>FASTEST TIME</th><th>LAST UPDATED</th><th>RECORD SET</th></tr>';
+  }
+
+  function renderExternalTTPanel() {
+    const tracks = externalTTTracks();
+    const records = externalTTSelectedRecords();
+    const selectedTrack = tracks.find(track => String(track.id) === String(externalTTTrackId));
+    const updated = externalTTData && externalTTData.fetchedAt ? shortDate(externalTTData.fetchedAt) : "—";
+    const sourceSelect = '<select id="ttExternalSource" class="filter-control" aria-label="External leaderboard source">' +
+      '<option value="mkwleaderboards"' + (externalTTSource === "mkwleaderboards" ? " selected" : "") + '>MKWLeaderboards · No Shortcut</option>' +
+      '<option value="mkwrs"' + (externalTTSource === "mkwrs" ? " selected" : "") + '>MKWRS · Current World Records</option>' +
+      '<option value="chadsoft-original"' + (externalTTSource === "chadsoft-original" ? " selected" : "") + '>CTGP-R · Original Tracks</option>' +
+      '<option value="chadsoft-custom"' + (externalTTSource === "chadsoft-custom" ? " selected" : "") + '>CTGP-R · Custom Tracks</option></select>';
+    const trackSelect = externalTTSource === "mkwleaderboards"
+      ? '<select id="ttExternalTrack" class="filter-control" aria-label="MKWLeaderboards track">' +
+        tracks.map(track => '<option value="' + fmt(track.id) + '"' + (String(track.id) === String(externalTTTrackId) ? " selected" : "") + '>' + esc(track.name) + '</option>').join("") + '</select>'
+      : "";
+    let note = "Independent community rankings are shown separately from Retro WFC submissions.";
+    if (externalTTSource === "mkwleaderboards") note = "No Shortcut rankings · up to 100 ranked players for each original Mario Kart Wii track.";
+    else if (externalTTSource === "mkwrs") note = "Current community-verified 3-lap world records · separate from full submission rankings.";
+    else if (externalTTSource === "chadsoft-original") note = "CTGP-R original-track summary · ghost volume, unique players and fastest submitted times.";
+    else if (externalTTSource === "chadsoft-custom") note = "CTGP-R custom-track summary · source categories and record counts remain intact.";
+    let content = "";
+    if (externalTTLoading && !externalTTData) content = '<div class="empty-state"><span class="loader"></span> Fetching imported community leaderboards…</div>';
+    else if (externalTTError && !externalTTData) content = '<div class="empty-state">EXTERNAL TT DATA UNAVAILABLE · ' + esc(externalTTError) + '</div>';
+    else if (!records.length) content = '<div class="empty-state">NO IMPORTED ROWS FOR THIS SOURCE.</div>';
+    else content = '<div class="table-wrap"><table id="ttExternalTable" class="data-table"><thead>' + externalTTTableHead(externalTTSource) + '</thead><tbody>' + externalTTRows(records, externalTTSource) + '</tbody></table></div>';
+    const sourceMeta = externalTTData && externalTTData.sources && externalTTData.sources.mkwleaderboards;
+    const status = sourceMeta ? fmt(sourceMeta.trackCount) + '/32 TRACKS · ' + fmt(sourceMeta.totalImportedRecords) + ' TIMES' : "COMMUNITY FEEDS";
+    const summary = externalTTSource === "mkwleaderboards" && selectedTrack
+      ? selectedTrack.name + " · " + fmt(selectedTrack.totalEntries) + " source entries · " + records.length + " imported"
+      : records.length + " rows";
+    return '<section class="panel tt-external-panel"><div class="panel-head"><div class="panel-title"><strong>Community time-trial leaderboards</strong><small>' + esc(note) + '</small></div><span class="panel-kicker">' + status + '</span></div>' +
+      '<div class="panel-body"><div class="tt-external-toolbar">' + sourceSelect + trackSelect +
+      '<input id="ttExternalSearch" class="searchbar" type="search" placeholder="Search this leaderboard…" aria-label="Search external TT leaderboard">' +
+      '<button type="button" class="quiet-button" data-action="tt-external-export"' + (!records.length ? ' disabled' : '') + '>EXPORT CSV ↓</button></div>' +
+      '<div class="tt-external-summary"><span>' + esc(summary) + '</span><span>UPDATED ' + esc(updated) + '</span></div>' +
+      content + '<div class="table-actions"><span class="subnote">Imported independently; rankings and categories are never merged across sources.</span></div></div></section>';
+  }
+
+  async function loadExternalTTData() {
+    if (externalTTData || externalTTLoading) return externalTTLoadPromise;
+    externalTTLoading = true;
+    externalTTError = "";
+    if (state.view === "time-trials") window.renderView();
+    externalTTLoadPromise = (async () => {
+      try {
+        const response = await fetch("external-tt-data.json?v=embedded-community-tt-boards-20261129", { cache: "no-store" });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        externalTTData = await response.json();
+        const firstTrack = externalTTTracks().find(track => track.records && track.records.length);
+        if (firstTrack) externalTTTrackId = String(firstTrack.id);
+      } catch (error) {
+        externalTTError = String(error && error.message || error);
+      } finally {
+        externalTTLoading = false;
+        if (state.view === "time-trials") window.renderView();
+      }
+    })();
+    return externalTTLoadPromise;
+  }
+
   function renderTimeTrials() {
     const tracks = ttVisibleTracks();
     const selected = tracks.find(track => Number(track.id) === Number(state.ttSelectedTrack)) || tracks[0] || null;
@@ -203,6 +321,7 @@
         '<div class="metric-card"><div class="metric-label">TRACK SUBMISSIONS <span class="metric-symbol">⌁</span></div><div class="metric-value">' + (leaderboard ? fmt(leaderboard.totalSubmissions) : "—") + '</div><div class="metric-foot">' + esc(trackTitle) + '</div></div>' +
         '<div class="metric-card"><div class="metric-label">CURRENT BEST <span class="metric-symbol">◷</span></div><div class="metric-value">' + (leaderboard && leaderboard.fastestLapDisplay ? ttTime(leaderboard.fastestLapDisplay) : "—") + '</div><div class="metric-foot">' + ttModeLabel + '</div></div>' +
       '</div>' +
+      renderExternalTTPanel() +
       '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Time trial filters</strong><small>Filter world records and per-track submissions. TT supports 150cc and 200cc categories.</small></div><span class="panel-kicker">RECORD LAB</span></div><div class="panel-body">' +
         '<form id="ttFilterForm" class="toolbar">' +
           '<select id="ttCc" class="filter-control" aria-label="Engine class"><option value="150"' + (filters.cc === "150" ? " selected" : "") + '>150 CC</option><option value="200"' + (filters.cc === "200" ? " selected" : "") + '>200 CC</option></select>' +
@@ -224,16 +343,7 @@
         '</section>' +
         '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Time-trial record holders</strong><small>Players with the most active world records</small></div><span class="panel-kicker">TT PLAYERS</span></div><div class="panel-body">' + ttRankingRows() + '</div></section>' +
       '</div>' +
-      '<div class="section-spacer"></div>' +
-      '<section class="panel tt-external-panel"><div class="panel-head"><div class="panel-title"><strong>Other Mario Kart Wii TT leaderboards</strong><small>Independent community boards, record histories and ghost archives</small></div><span class="panel-kicker">EXTERNAL SOURCES</span></div>' +
-        '<div class="panel-body"><p class="tt-external-note">These boards use different submission rules and categories. They are kept separate from Retro WFC results rather than being merged into one ranking.</p>' +
-        '<div class="tt-source-grid">' +
-          '<article class="tt-source-card"><div class="tt-source-kicker">GLOBAL TRACK RANKINGS</div><h3>MKWLeaderboards</h3><p>Worldwide per-track leaderboards, player profiles, current top times and track rankings.</p><a href="https://mkwlbs.com/leaderboards" target="_blank" rel="noopener noreferrer">OPEN LEADERBOARDS ↗</a></article>' +
-          '<article class="tt-source-card"><div class="tt-source-kicker">REGIONAL TOP 10S</div><h3>MKLeaderboards</h3><p>Worldwide, continental and national top 10s, with No Shortcut, Unrestricted and Alternate categories.</p><a href="https://www.mkleaderboards.com/mkw" target="_blank" rel="noopener noreferrer">OPEN MKW BOARDS ↗</a></article>' +
-          '<article class="tt-source-card"><div class="tt-source-kicker">VERIFIED WORLD RECORDS</div><h3>MKWRS</h3><p>Community-verified 3-lap and fastest-lap world records, player rankings and record history.</p><a href="https://mkwrs.com/mkwii/" target="_blank" rel="noopener noreferrer">OPEN WR HISTORY ↗</a><a class="tt-source-secondary" href="https://mkwrs.com/data/mkw_wrs.csv" target="_blank" rel="noopener noreferrer">DOWNLOAD WR DATA CSV ↓</a></article>' +
-          '<article class="tt-source-card"><div class="tt-source-kicker">GHOST DATABASE</div><h3>CTGP-R / Chadsoft</h3><p>Original-track leaderboards and a large 150cc / 200cc ghost database covering original and custom tracks.</p><a href="https://ctgpr.chadsoft.co.uk/time-trials/original-track-leaderboards.html" target="_blank" rel="noopener noreferrer">OPEN CTGP LEADERBOARDS ↗</a></article>' +
-          '<article class="tt-source-card"><div class="tt-source-kicker">HISTORIC PLAYER TIMESHEETS</div><h3>MKW Players’ Page</h3><p>Long-running player time-trial profiles and historical submissions dating back to the original community boards.</p><a href="https://www.mariokart64.com/mkw/" target="_blank" rel="noopener noreferrer">OPEN PLAYERS’ PAGE ↗</a></article>' +
-        '</div></div></section>';
+      ;
   }
 
   async function loadTTLeaderboard(page) {
@@ -384,6 +494,7 @@
     $("#viewTitle").innerHTML = "Chase the <em>world record.</em>";
     $("#viewSubtitle").textContent = "Track-by-track 150cc / 200cc leaderboards, ghost submissions, record history and TT player rankings.";
     window.renderView();
+    loadExternalTTData();
     if (!state.ttLoaded) loadTTData();
   };
 
@@ -406,6 +517,29 @@
       openTTWorldRecordHistory(Number(actionButton.dataset.id));
     } else if (action === "download-ghost") {
       downloadTTGhost(Number(actionButton.dataset.id));
+    } else if (action === "tt-external-export") {
+      const rows = externalTTSelectedRecords();
+      const source = externalTTSource;
+      if (source === "mkwleaderboards") {
+        exportCsv(rows, [
+          { key: "rank", label: "rank" }, { key: "player", label: "player" },
+          { key: "country", label: "country" }, { key: "time", label: "time" },
+          { key: "splits", label: "lapSplits" }, { key: "date", label: "date" }
+        ], "mkwleaderboards-" + externalTTTrackId + ".csv");
+      } else if (source === "mkwrs") {
+        exportCsv(rows, [
+          { key: "track", label: "track" }, { key: "time", label: "worldRecord" },
+          { key: "player", label: "player" }, { key: "miiName", label: "miiName" },
+          { key: "country", label: "country" }, { key: "date", label: "date" },
+          { key: "character", label: "character" }, { key: "vehicle", label: "vehicle" }
+        ], "mkwrs-current-world-records.csv");
+      } else {
+        exportCsv(rows, [
+          { key: "name", label: "track" }, { key: "ghosts", label: "ghosts" },
+          { key: "players", label: "uniquePlayers" }, { key: "fastestTime", label: "fastestTime" },
+          { key: "lastChanged", label: "lastChanged" }, { key: "recordSet", label: "recordSet" }
+        ], "ctgp-r-track-summary.csv");
+      }
     } else if (action === "tt-export") {
       const entries = safeList(state.ttLeaderboard && state.ttLeaderboard.submissions);
       exportCsv(entries.map(entry => ({
@@ -421,6 +555,19 @@
         { key: "dateSet", label: "date" }, { key: "glitch", label: "glitch" },
         { key: "shroomless", label: "shroomless" }, { key: "isFlap", label: "isFlap" }
       ], "retro-rewind-time-trial-submissions.csv");
+    }
+  });
+
+
+  document.addEventListener("change", event => {
+    if (event.target.id === "ttExternalSource") {
+      externalTTSource = event.target.value;
+      const firstTrack = externalTTTracks().find(track => track.records && track.records.length);
+      if (firstTrack) externalTTTrackId = String(firstTrack.id);
+      window.renderView();
+    } else if (event.target.id === "ttExternalTrack") {
+      externalTTTrackId = event.target.value;
+      window.renderView();
     }
   });
 
@@ -442,7 +589,13 @@
   document.addEventListener("input", event => {
     if (event.target.id === "ttTrackSearch") {
       const value = event.target.value.toLowerCase();
-      $$("#ttRecordTable tbody tr").forEach(row => {
+      $("#ttRecordTable tbody tr").forEach(row => {
+        row.hidden = !row.textContent.toLowerCase().includes(value);
+      });
+    }
+    if (event.target.id === "ttExternalSearch") {
+      const value = event.target.value.toLowerCase();
+      $("#ttExternalTable tbody tr").forEach(row => {
         row.hidden = !row.textContent.toLowerCase().includes(value);
       });
     }

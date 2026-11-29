@@ -681,3 +681,15 @@ body{
 .tt-source-card a{display:inline-block;font:9px var(--mono);letter-spacing:.55px;color:var(--lime)}
 .tt-source-card .tt-source-secondary{margin-left:12px;color:#a7b8cc}
 @media(max-width:700px){.tt-source-grid{grid-template-columns:1fr}.tt-source-card p{min-height:0}}
+
+/* Embedded community time-trial tables. */
+.tt-external-panel{margin-bottom:18px}
+.tt-external-panel .panel-head{align-items:flex-start}
+.tt-external-toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:12px}
+.tt-external-toolbar .filter-control{min-width:210px;max-width:280px}
+.tt-external-toolbar .searchbar{flex:1 1 180px;min-width:160px}
+.tt-external-summary{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin:0 0 10px;color:#98aabe;font:9px var(--mono);letter-spacing:.6px}
+#ttExternalTable td{white-space:nowrap}
+#ttExternalTable td:nth-child(2){white-space:normal;min-width:120px}
+#ttExternalTable .mono{font-variant-numeric:tabular-nums}
+@media(max-width:600px){.tt-external-toolbar .filter-control{width:100%;max-width:none}.tt-external-summary{font-size:8px}}

@@ -25,6 +25,11 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check app-fixes.js
+          node --check scripts/probe-external-tt.mjs
+          grep -q 'external-tt-data.json' app-fixes.js
+          grep -q 'ttExternalSource' app-fixes.js
+          grep -q 'Community time-trial leaderboards' app-fixes.js
+          grep -q 'embedded-community-tt-boards-20261129' index.html
           node --check networks.js
 
       - name: Verify Pages entry points
@@ -38,7 +43,7 @@ jobs:
           grep -q 'networks.js?v=ikwfc-mwfc-status-portal-20261129' index.html
           grep -q 'app.js?v=rwfc-homepage-pcount-20261129' index.html
           grep -q 'styles.css?v=suspicious-player-views-20261129' index.html
-          grep -q 'app-fixes.js?v=external-tt-boards-20261129' index.html
+          grep -q 'app-fixes.js?v=embedded-community-tt-boards-20261129' index.html
           grep -q "font-family: 'CTMKF'" assets/ctmkf.css
           grep -q 'font-family: "CTMKF", var(--sans)' networks.css
           test -f wiimmfi-snapshot.json
@@ -110,7 +115,7 @@ jobs:
           grep -q 'api("/roomstatus/pcount")' app.js
           grep -q 'app.js?v=rwfc-homepage-pcount-20261129' index.html
           node --check app-fixes.js
-          grep -q 'mkwlbs.com/leaderboards' app-fixes.js
-          grep -q 'mkwrs.com/mkwii/' app-fixes.js
-          grep -q 'ctgpr.chadsoft.co.uk/time-trials' app-fixes.js
-          grep -q 'tt-source-grid' styles.css
+          grep -q 'external-tt-data.json' app-fixes.js
+          grep -q 'MKWRS' app-fixes.js
+          grep -q 'CTGP-R / ChadSoft' app-fixes.js
+          grep -q 'tt-external-toolbar' styles.css
