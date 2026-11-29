@@ -121,7 +121,7 @@ jobs:
             ]);
             return { stats, groups };
           }
-          async function getPublicStatsPage(url) {
+          async function getPublicStatsPage(url, maxBytes = 12000) {
             const controller = new AbortController();
             const timeout = setTimeout(() => controller.abort(), 8000);
             try {
@@ -139,7 +139,7 @@ jobs:
                 status: response.status,
                 contentType: response.headers.get('content-type') || '',
                 finalUrl: response.url,
-                body: response.ok ? body.slice(0, 12000) : '',
+                body: response.ok ? body.slice(0, maxBytes) : '',
                 error: response.ok ? null : 'HTTP ' + response.status + (body ? ': ' + body.slice(0, 180) : '')
               };
             } catch (error) {
@@ -163,14 +163,14 @@ jobs:
             return Object.fromEntries(results);
           }
           async function probePortalAsset(url) {
-            const result = await getPublicStatsPage(url);
+            const result = await getPublicStatsPage(url, 350000);
             const body = result.body || '';
             const strings = [...body.matchAll(/["'`]([^"'`]{1,220})["'`]/g)]
               .map(match => match[1])
               .filter(value => /api|stats|status|room|player|online|health|metric|port|9001/i.test(value))
               .slice(0, 160);
             const contexts = [];
-            for (const token of ['/api', 'fetch(', 'axios', 'baseURL', '9001']) {
+            for (const token of ['/api', 'fetch(', 'axios', 'baseURL', 'API_URL', 'WebSocket', 'socket', 'rooms', 'status', 'online']) {
               let at = body.indexOf(token);
               if (at >= 0) contexts.push({ token, excerpt: body.slice(Math.max(0, at - 180), Math.min(body.length, at + 320)) });
             }
@@ -257,7 +257,7 @@ jobs:
               ['stats', 'http://172.8.199.18/stats'],
               ['health', 'http://172.8.199.18/health']
             ];
-            const [ninjawfc, dawnofthedApi, newwfc, cosmoswfc, legacyPages, portalAsset, portalPathsResult] = await Promise.all([
+            const [ninjawfc, dawnofthedApi, newwfc, cosmoswfc, legacyPages, portalAsset, portalPathsResult, ikwfcPortalAsset] = await Promise.all([
               // The public NinjaWFC project currently references nas.ninjawfc.com,
               // but the host resolves to a Netgear router certificate rather than
               // a NinjaWFC TLS identity. Keep the verified HTTPS check only; do
@@ -277,7 +277,8 @@ jobs:
               collect(['https://api.cosmos-wfc.com/api', 'https://cosmos-wfc.com/api', 'https://wfc.cosmos-wfc.com/api']),
               probePages(legacyPageUrls),
               probePortalAsset('http://172.8.199.18/assets/index-CbQIbWK6.js'),
-              probePages(portalPaths)
+              probePages(portalPaths),
+              probePortalAsset('http://thf-mods.com:91/status/assets/js/app.js')
             ]);
             const snapshot = {
               schemaVersion: 1,
@@ -285,6 +286,7 @@ jobs:
               collector: 'GitHub Actions',
               instances: { ninjawfc, newwfc, cosmoswfc },
               statusPortals: { ikwfc: 'http://thf-mods.com:91/status/' },
+              ikwfcPortalAsset,
               dawnofthed: { api: dawnofthedApi, probes: legacyPages, portalAsset, portalPaths: portalPathsResult },
               newwfc: {
                 probes: Object.fromEntries(Object.entries(legacyPages).filter(([key]) => key.startsWith('newwfc')))
@@ -302,6 +304,7 @@ jobs:
             console.log(JSON.stringify({
               fetchedAt: snapshot.fetchedAt,
               ikwfcStatusPortal: pageSummary.ikwfcStatusPortal,
+              ikwfcPortalAsset: { ok: ikwfcPortalAsset.ok, status: ikwfcPortalAsset.status, contentType: ikwfcPortalAsset.contentType, finalUrl: ikwfcPortalAsset.finalUrl, bytes: ikwfcPortalAsset.bytes, error: ikwfcPortalAsset.error, strings: ikwfcPortalAsset.strings, contexts: ikwfcPortalAsset.contexts },
               ninjawfc: {
                 stats: { ok: ninjawfc.stats.ok, status: ninjawfc.stats.status, bytes: ninjawfc.stats.body.length, url: ninjawfc.stats.url, error: ninjawfc.stats.error },
                 groups: { ok: ninjawfc.groups.ok, status: ninjawfc.groups.status, bytes: ninjawfc.groups.body.length, url: ninjawfc.groups.url, error: ninjawfc.groups.error }

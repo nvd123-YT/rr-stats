@@ -35,6 +35,8 @@ jobs:
           test -f networks.css
           test -f assets/ctmkf.css
           grep -q 'assets/ctmkf.css' index.html
+          grep -q 'networks.js?v=ikwfc-mwfc-status-portal-20261129' index.html
+          grep -q 'app-fixes.js?v=external-tt-boards-20261129' index.html
           grep -q "font-family: 'CTMKF'" assets/ctmkf.css
           grep -q 'font-family: "CTMKF", var(--sans)' networks.css
           test -f wiimmfi-snapshot.json
@@ -60,6 +62,7 @@ jobs:
           grep -q "instances: { ninjawfc, newwfc, cosmoswfc }" .github/workflows/wiimmfi-stats.yml
           grep -q 'http://thf-mods.com:91/status/' networks.js
           grep -q 'http://thf-mods.com:91/status/' .github/workflows/wiimmfi-stats.yml
+          grep -q 'http://thf-mods.com:91/status/assets/js/app.js' .github/workflows/wiimmfi-stats.yml
           ! grep -q 'ikwfc.xyz' networks.js
           ! grep -q 'ikwfc.xyz' .github/workflows/wiimmfi-stats.yml
           grep -q 'function parseCosmosWfcSnapshot' networks.js
