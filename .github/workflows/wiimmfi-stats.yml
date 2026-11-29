@@ -66,11 +66,89 @@ jobs:
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
 
+      - name: Fetch IKWFC and NinjaWFC public APIs
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          async function get(url) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 15000);
+            try {
+              const response = await fetch(url, {
+                signal: controller.signal,
+                headers: {
+                  'User-Agent': 'rr-stats-live-network-collector/1.0 (+https://github.com/nvd123-YT/rr-stats)',
+                  'Accept': 'application/json'
+                }
+              });
+              const body = await response.text();
+              if (!response.ok) return {
+                ok: false, status: response.status, body: '',
+                error: 'HTTP ' + response.status + (body ? ': ' + body.slice(0, 160) : ''),
+                url
+              };
+              try { JSON.parse(body); }
+              catch (error) { return { ok: false, status: response.status, body: '', error: 'Invalid JSON: ' + error.message, url }; }
+              return { ok: true, status: response.status, body, error: null, url };
+            } catch (error) {
+              return { ok: false, status: null, body: '', error: String(error && error.message || error), url };
+            } finally {
+              clearTimeout(timeout);
+            }
+          }
+
+          async function getFirstWorking(urls) {
+            const errors = [];
+            for (const url of urls) {
+              const result = await get(url);
+              if (result.ok) return result;
+              errors.push(url + ': ' + result.error);
+            }
+            return { ok: false, status: null, body: '', error: errors.join(' | '), url: urls[0] };
+          }
+
+          async function collect(baseCandidates) {
+            const [stats, groups] = await Promise.all([
+              getFirstWorking(baseCandidates.map(base => base + '/stats?game=mariokartwii')),
+              getFirstWorking(baseCandidates.map(base => base + '/groups?game=mariokartwii'))
+            ]);
+            return { stats, groups };
+          }
+
+          (async () => {
+            const [ikwfc, ninjawfc] = await Promise.all([
+              collect(['https://ikwfc.xyz/api']),
+              // NinjaWFC's published room viewer uses HTTP. Prefer HTTPS where
+              // available; collect over HTTP server-side if the host has no TLS.
+              collect(['https://nas.ninjawfc.com/api', 'http://nas.ninjawfc.com/api'])
+            ]);
+            const snapshot = {
+              schemaVersion: 1,
+              fetchedAt: new Date().toISOString(),
+              collector: 'GitHub Actions',
+              instances: { ikwfc, ninjawfc }
+            };
+            fs.writeFileSync('wfc-instances-snapshot.json', JSON.stringify(snapshot, null, 2) + '\n');
+            console.log(JSON.stringify({
+              fetchedAt: snapshot.fetchedAt,
+              ikwfc: {
+                stats: { ok: ikwfc.stats.ok, status: ikwfc.stats.status, bytes: ikwfc.stats.body.length, url: ikwfc.stats.url, error: ikwfc.stats.error },
+                groups: { ok: ikwfc.groups.ok, status: ikwfc.groups.status, bytes: ikwfc.groups.body.length, url: ikwfc.groups.url, error: ikwfc.groups.error }
+              },
+              ninjawfc: {
+                stats: { ok: ninjawfc.stats.ok, status: ninjawfc.stats.status, bytes: ninjawfc.stats.body.length, url: ninjawfc.stats.url, error: ninjawfc.stats.error },
+                groups: { ok: ninjawfc.groups.ok, status: ninjawfc.groups.status, bytes: ninjawfc.groups.body.length, url: ninjawfc.groups.url, error: ninjawfc.groups.error }
+              }
+            }, null, 2));
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
       - name: Publish updated snapshot
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add wiimmfi-snapshot.json
+          git add wiimmfi-snapshot.json wfc-instances-snapshot.json
           if git diff --cached --quiet; then
             echo "Snapshot unchanged; nothing to publish."
           else
