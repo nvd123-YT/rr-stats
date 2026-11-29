@@ -854,27 +854,44 @@
     const rooms = w.roomGroups || [];
     const rows = rooms.map(room => {
       const race = room.race || {};
-      const roster = (room.players || []).map(player => '<div class="network-player-line"><b>' + esc(player.name) +
-        '</b><span>' + (player.friendCode ? esc(player.friendCode) + ' · ' : '') +
-        'VS ' + fmt(player.versusElo) + ' / BT ' + fmt(player.battleElo) +
-        (player.consolePlayers > 1 ? ' · ' + player.consolePlayers + 'P' : '') +
-        (player.connectionFailures ? ' · ' + player.connectionFailures + ' failed links' : '') +
-        '</span></div>').join("");
-      return '<tr><td class="mono">' + esc(room.id) + '</td><td>' + esc(room.type) +
-        (room.suspended ? ' · SUSPENDED' : '') + '</td><td>' + esc(room.region || "—") +
-        '</td><td>' + esc(room.created ? localTime(room.created) : "—") +
-        '</td><td>' + (race.num == null ? "—" : 'Race ' + fmt(race.num)) +
+      const roster = (room.players || []).map(player => {
+        const miiNames = (player.miis || []).map(mii => mii.name).filter(Boolean).join(", ");
+        return '<div class="network-player-line"><b>' + esc(player.name) + '</b><span>' +
+          (player.friendCode ? esc(player.friendCode) + ' · ' : '') +
+          'VS ' + fmt(player.versusElo) + ' / BT ' + fmt(player.battleElo) +
+          ' · ' + fmt(player.consolePlayers) + 'P' +
+          ' · LINK ' + esc(player.connectionMap || "—") +
+          ' · ' + fmt(player.connectionFailures) + ' failed links' +
+          (miiNames ? ' · Mii: ' + esc(miiNames) : '') +
+          (player.suspended ? ' · SUSPENDED' : '') +
+          '</span></div>';
+      }).join("");
+      const known = ["id", "game", "type", "created", "suspend", "host", "rk", "race", "players"];
+      const extra = Object.entries(room.rawFields || {}).filter(([key]) => !known.includes(key));
+      const raw = extra.length ? '<details class="network-raw-fields"><summary>ROOM SOURCE FIELDS · ' + extra.length + '</summary><div>' +
+        extra.map(([key, value]) => '<span><b>' + esc(key) + '</b><i>' + esc(typeof value === "object" ? JSON.stringify(value) : value) + '</i></span>').join("") +
+        '</div></details>' : "";
+      return '<tr><td class="mono"><b>' + esc(room.id) + '</b><div class="subnote">' + fmt(room.playerSlots) + ' PLAYER SLOTS</div>' + raw + '</td>' +
+        '<td>' + esc(room.type) + '<div class="subnote">' + (room.joinable ? "JOINABLE" : "NOT JOINABLE") + (room.suspended ? " · SUSPENDED" : "") + '</div></td>' +
+        '<td>' + esc(room.region || "—") + '</td>' +
+        '<td>' + esc(room.created ? localTime(room.created) : "—") + '<div class="subnote">HOST ' + esc(room.host || "—") + '</div></td>' +
+        '<td>' + (race.num == null ? "—" : 'Race ' + fmt(race.num)) +
         (race.course == null ? "" : ' · ' + esc(courseDisplayName(race.trackName || race.courseName, race.course))) +
-        (race.cc == null ? "" : ' · ' + fmt(race.cc) + ' CC') +
-        '</td><td>' + fmt(room.playerSlots) + '<div class="network-room-players">' + roster + '</div></td></tr>';
+        (race.cc == null ? "" : ' · ' + fmt(race.cc) + ' CC') + '</td>' +
+        '<td><div class="network-room-players">' + (roster || '<span class="subnote">No player details</span>') + '</div></td></tr>';
     }).join("");
+    const summary = w.roomBreakdown || {};
     return '<div class="network-section-grid">' +
       networkStat("PLAYERS ONLINE", w.onlinePlayers) +
       networkStat("ACTIVE PLAYER SLOTS", w.activePlayers) +
       networkStat("ONLINE CONSOLES", w.onlineSessions) +
-      networkStat("ACTIVE ROOMS", w.rooms) +
-      '</div>' + networkPanel("WiiLink active rooms", "Public and private groups, race metadata and current player rosters",
-        '<div class="table-wrap"><table class="data-table"><thead><tr><th>ROOM</th><th>TYPE</th><th>REGION / MATCH</th><th>CREATED</th><th>RACE / COURSE</th><th>PLAYER SLOTS / ROSTER</th></tr></thead><tbody>' +
+      networkStat("ACTIVE GROUPS", w.rooms) +
+      networkStat("PUBLIC GROUPS", summary.public) +
+      networkStat("PRIVATE GROUPS", summary.private) +
+      networkStat("JOINABLE GROUPS", summary.joinable) +
+      networkStat("GROUPS WITH RACE DATA", summary.withRace) +
+      '</div>' + networkPanel("WiiLink active rooms", "All Mario Kart Wii groups with status, host, race information and full available player telemetry",
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>ROOM / SOURCE</th><th>TYPE / JOINABILITY</th><th>MATCH TYPE</th><th>CREATED / HOST</th><th>RACE / COURSE / CC</th><th>PLAYER TELEMETRY</th></tr></thead><tbody>' +
         (rows || '<tr><td colspan="6">No active Mario Kart Wii room groups are currently returned.</td></tr>') +
         '</tbody></table></div>' +
         (w.error ? '<p class="network-error" style="margin-top:12px">ROOM DETAIL FEED · ' + esc(w.error) + '</p>' : ''));
@@ -883,20 +900,29 @@
   function renderWiiLinkPlayersPage() {
     const w = networkState.wiilink;
     const players = allWiiLinkPlayers();
-    const rows = players.map(player => '<tr><td><b>' + esc(player.name) + '</b></td><td class="mono">' +
-      esc(player.pid || "—") + '</td><td class="mono">' + esc(player.friendCode || "—") +
-      '</td><td>' + fmt(player.versusElo) + '</td><td>' + fmt(player.battleElo) +
-      '</td><td>' + fmt(player.consolePlayers) + '</td><td>' +
-      (player.suspended ? "Suspended" : "Normal") + '</td><td class="mono">' +
-      esc(player.roomId) + '</td></tr>').join("");
+    const rows = players.map(player => {
+      const miiNames = (player.miis || []).map(mii => mii.name || "Unnamed Mii").join(", ");
+      return '<tr><td><b>' + esc(player.name) + '</b><div class="subnote">' + (miiNames ? 'Mii: ' + esc(miiNames) : "No Mii name supplied") + '</div></td>' +
+        '<td class="mono">' + esc(player.pid || "—") + '</td><td class="mono">' + esc(player.friendCode || "—") +
+        '</td><td>' + fmt(player.versusElo) + '</td><td>' + fmt(player.battleElo) +
+        '</td><td>' + fmt(player.consolePlayers) + '</td><td>' +
+        (player.suspended ? "Suspended" : "Normal") + '</td><td class="mono">' + esc(player.roomId) +
+        '<div class="subnote">' + esc(player.roomType || "—") + ' · ' + esc(player.region || "—") + '</div></td>' +
+        '<td class="mono">' + esc(player.connectionMap || "—") + '</td><td>' + fmt(player.connectionFailures) + '</td></tr>';
+    }).join("");
+    const summary = w.playerBreakdown || {};
     return '<div class="network-section-grid">' +
       networkStat("VISIBLE CONSOLES", w.onlineSessions) +
       networkStat("PLAYER SLOTS", w.onlinePlayers) +
       networkStat("ACTIVE SLOTS", w.activePlayers) +
       networkStat("ROOM ROSTERS", players.length) +
-      '</div>' + networkPanel("WiiLink live player directory", "Current online group members, friend codes and WiiLink ELO ratings",
-        '<div class="table-wrap"><table class="data-table"><thead><tr><th>PLAYER</th><th>PROFILE ID</th><th>FRIEND CODE</th><th>VS ELO</th><th>BATTLE ELO</th><th>LOCAL SLOTS</th><th>STATUS</th><th>ROOM</th></tr></thead><tbody>' +
-        (rows || '<tr><td colspan="8">No player roster returned. If the room endpoint is unavailable, the console/session totals remain separate and player-slot totals are withheld.</td></tr>') +
+      networkStat("FRIEND CODES", summary.withFriendCode) +
+      networkStat("PLAYERS WITH VS ELO", summary.withVersusElo) +
+      networkStat("PLAYERS WITH BATTLE ELO", summary.withBattleElo) +
+      networkStat("CONNECTION FAILURES", summary.connectionFailures) +
+      '</div>' + networkPanel("WiiLink live player directory", "All returned MKWii online group members and their public profile / connection fields",
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>PLAYER / MII</th><th>PROFILE ID</th><th>FRIEND CODE</th><th>VS ELO</th><th>BATTLE ELO</th><th>LOCAL SLOTS</th><th>STATUS</th><th>ROOM / MATCH</th><th>CONNECTION MAP</th><th>FAILURES</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="10">No player roster returned. If the group endpoint is unavailable, console/session totals remain separate and player-slot totals are withheld.</td></tr>') +
         '</tbody></table></div>' +
         (w.error ? '<p class="network-error" style="margin-top:12px">ROOM DETAIL FEED · ' + esc(w.error) + '</p>' : ''));
   }
