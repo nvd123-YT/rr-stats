@@ -73,3 +73,52 @@
 .wiimmfi-room-extra>div span{color:#8395a3;text-transform:capitalize}
 .wiimmfi-room-extra>div b{color:#d3dfe6;text-align:right;overflow-wrap:anywhere}
 @media(max-width:640px){.wiimmfi-room-grid{grid-template-columns:1fr}.wiimmfi-room-facts{grid-template-columns:1fr 1fr}}
+
+
+/* Network telemetry cards and expanded feed-field views */
+.network-summary{
+  background:linear-gradient(125deg,rgba(26,43,70,.98),rgba(13,23,41,.98));
+  border-color:rgba(117,151,207,.28);
+  border-radius:16px;
+  box-shadow:0 14px 36px rgba(0,0,0,.14);
+}
+.network-total{color:#9dbdff}
+.network-card{
+  background:linear-gradient(155deg,rgba(18,30,50,.98),rgba(12,22,39,.98));
+  border-color:rgba(117,151,207,.24);
+  border-radius:14px;
+}
+.network-card:hover{border-color:#789fe4}
+.network-status.live{color:#8fb6ff}
+.network-capability.good{border-color:rgba(134,173,255,.3);color:#a9c5ff}
+.network-external{color:#9dbdff}
+.network-numbers div{background:#0b172a;border-color:rgba(117,151,207,.15)}
+.network-substats{border-color:rgba(117,151,207,.18)}
+.network-substats b{color:#75d7e5}
+.network-important{
+  background:rgba(255,194,122,.06);
+  border-color:rgba(255,194,122,.24);
+  color:#d4c0a8;
+}
+.wiimmfi-room-card{background:rgba(10,19,34,.94);border-color:rgba(117,151,207,.22);border-radius:11px}
+.wiimmfi-room-card>header>strong{color:#87b6ee}
+.wiimmfi-room-card>header>b{color:#a2c0ff}
+.wiimmfi-room-roster span{border-color:#3c5272}
+.network-raw-fields{margin-top:8px;max-width:340px}
+.network-raw-fields summary{cursor:pointer;color:#94b5ed;font:9px var(--mono);letter-spacing:.45px}
+.network-raw-fields>div{margin-top:6px;padding:7px;background:rgba(8,16,30,.78);border:1px solid rgba(117,151,207,.17);border-radius:7px}
+.network-raw-fields>div span{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border-bottom:1px solid rgba(143,169,214,.09);font:9px var(--mono)}
+.network-raw-fields>div span:last-child{border:0}
+.network-raw-fields b{color:#91a8cb;font-weight:500}
+.network-raw-fields i{color:#d8e6ff;font-style:normal;text-align:right;overflow-wrap:anywhere}
+.network-raw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:12px}
+.network-raw-grid>div{padding:9px 11px;background:rgba(8,17,31,.65);border:1px solid rgba(117,151,207,.15);border-radius:8px;min-width:0}
+.network-raw-grid span{display:block;font:8px var(--mono);letter-spacing:.5px;color:#8fa4c4;text-transform:uppercase}
+.network-raw-grid b{display:block;margin-top:5px;font:650 15px var(--sans);color:#e0ebff;overflow-wrap:anywhere}
+.network-substats b{font-family:var(--sans);font-size:18px}
+.network-section-note{line-height:1.65}
+@media(max-width:640px){
+  .network-summary{padding:18px}
+  .network-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .network-raw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
