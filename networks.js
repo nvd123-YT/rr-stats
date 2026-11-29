@@ -683,22 +683,23 @@
   }
 
   async function refreshWfcInstance(key, name, baseUrl) {
+    let snapshotParsed = null;
     let snapshotError = null;
     try {
       const snapshot = await fetchInstanceSnapshot();
-      const parsed = parseInstanceSnapshot(snapshot, key, name);
-      if (parsed) {
-        networkState[key] = Object.assign({}, parsed, { url: key === "ikwfc" ? "https://ikwfc.xyz/" : "https://www.ninjawfc.com/" });
-        return;
+      snapshotParsed = parseInstanceSnapshot(snapshot, key, name);
+      if (snapshotParsed && snapshotParsed.status === "unavailable") {
+        snapshotError = snapshotParsed.error || "The stored snapshot has no readable source data.";
+        snapshotParsed = null;
       }
-      snapshotError = "No " + name + " record in the latest collector snapshot.";
     } catch (error) {
       snapshotError = String(error && error.message || error);
     }
 
-    // The snapshot workflow is the primary path. A direct HTTPS attempt is a
-    // fallback for hosts that permit browser CORS; NinjaWFC's public page has
-    // historically used HTTP, so its HTTP endpoint is collected server-side.
+    // Query the public endpoints directly on every one-minute page refresh.
+    // The GitHub Actions snapshot is a fallback for browser/CORS/TLS failures,
+    // not a reason to suppress a fresh live request.
+    let directError = null;
     try {
       const suffix = "?game=mariokartwii";
       const [statsResult, groupsResult] = await Promise.allSettled([
@@ -717,24 +718,37 @@
         parsed = parseGroupOnlySnapshot(groupsResult.value, name, String(statsResult.reason || "Stats endpoint unavailable"));
       }
       if (!parsed) {
-        const detail = [
+        directError = [
           statsResult.status === "rejected" ? "stats: " + String(statsResult.reason && statsResult.reason.message || statsResult.reason) : "",
           groupsResult.status === "rejected" ? "groups: " + String(groupsResult.reason && groupsResult.reason.message || groupsResult.reason) : ""
-        ].filter(Boolean).join(" · ");
-        throw new Error(detail || "Unrecognized public stats/groups JSON shape.");
+        ].filter(Boolean).join(" · ") || "Unrecognized public stats/groups JSON shape.";
+        throw new Error(directError);
       }
       parsed.updatedAt = new Date().toISOString();
-      parsed.url = key === "ikwfc" ? "https://ikwfc.xyz/" : "https://www.ninjawfc.com/";
+      parsed.url = key === "ikwfc" ? "https://ikwfc.xyz/" : "https://github.com/ImZeraora/NinjaWFC";
       networkState[key] = parsed;
+      return;
     } catch (error) {
-      const prior = networkState[key];
-      networkState[key] = Object.assign({}, prior, {
-        status: "unavailable",
-        error: [snapshotError, String(error && error.message || error)].filter(Boolean).join(" · "),
-        detail: "The " + name + " live endpoint could not be read in this session.",
-        updatedAt: new Date().toISOString()
-      });
+      directError = directError || String(error && error.message || error);
     }
+
+    if (snapshotParsed) {
+      const priorError = [snapshotParsed.error, directError].filter(Boolean).join(" · ");
+      networkState[key] = Object.assign({}, snapshotParsed, {
+        status: snapshotParsed.status === "live" ? "partial" : snapshotParsed.status,
+        error: priorError || null,
+        detail: snapshotParsed.detail + " · Using the last server-collected snapshot because the direct one-minute request failed."
+      });
+      return;
+    }
+
+    const prior = networkState[key];
+    networkState[key] = Object.assign({}, prior, {
+      status: "unavailable",
+      error: [snapshotError, directError].filter(Boolean).join(" · ") || "No verifiable public data was returned.",
+      detail: "The " + name + " live endpoint could not be read in this session.",
+      updatedAt: new Date().toISOString()
+    });
   }
 
   function allInstancePlayers(key) {
