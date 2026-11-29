@@ -538,3 +538,16 @@ body{
   background:rgba(255,117,141,.10);color:#ff9aaa;
   font:800 8px var(--mono);letter-spacing:.4px;vertical-align:middle;
 }
+
+
+.time-range-toolbar[aria-busy="true"] .time-range-button.active{
+  box-shadow:inset 0 0 0 1px rgba(134,173,255,.12),0 0 0 2px rgba(98,215,232,.10);
+  animation:range-pulse .9s ease-in-out infinite alternate;
+}
+.time-range-toolbar[aria-busy="true"] #timeRangeHint{color:#b5d4ff}
+.time-range-toolbar[aria-busy="false"] #timeRangeHint{color:#91a6c5}
+@keyframes range-pulse{
+  from{filter:brightness(1);transform:translateY(0)}
+  to{filter:brightness(1.22);transform:translateY(-1px)}
+}
+.time-range-button:disabled{opacity:.5;cursor:wait}
