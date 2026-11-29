@@ -21,13 +21,37 @@
   };
 
   const baseRenderMeta = window.renderMeta;
-  window.renderMeta = function renderMetaWithExtraRates() {
+  window.renderMeta = function renderMetaWithCompleteArchiveStats() {
     const html = typeof baseRenderMeta === "function" ? baseRenderMeta() : "";
     const g = state.globalStats || {};
-    return html +
-      '<div class="section-spacer"></div><div class="lower-grid">' +
+    const rooms = state.roomStats || {};
+    const players = state.leaderboardStats || {};
+    const summary = [
+      ["RACES TRACKED", g.totalRacesTracked],
+      ["UNIQUE RACERS", g.uniquePlayersCount],
+      ["TRACKED SINCE", g.trackedSince ? shortDate(g.trackedSince) : "—"],
+      ["LEADERBOARD PROFILES", players.totalPlayers],
+      ["SUSPICIOUS PROFILES", players.suspiciousPlayers],
+      ["ALL-TIME POPULATION PEAK", rooms.peakPlayersAllTime],
+      ["TODAY'S POPULATION PEAK", rooms.peakPlayersToday],
+      ["PUBLIC ROOMS NOW", rooms.publicRooms],
+      ["PRIVATE ROOMS NOW", rooms.privateRooms]
+    ];
+    const summaryHtml = '<section class="panel meta-archive-panel"><div class="panel-head"><div class="panel-title"><strong>RWFC archive and live snapshot</strong><small>Lifetime race archive alongside current room statistics and leaderboard coverage</small></div><span class="panel-kicker">SOURCE DATA</span></div><div class="panel-body"><div class="meta-archive-grid">' +
+      summary.map(([label, value]) => '<div class="meta-archive-stat"><span>' + esc(label) + '</span><b>' + (label === "TRACKED SINCE" ? esc(value) : fmt(value)) + '</b></div>').join("") +
+      '</div></div></section>';
+    const counts = '<div class="section-spacer"></div><div class="lower-grid">' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + rateList(g.topCharactersByWinCount) + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + rateList(g.topVehiclesByWinCount) + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Combo wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + rateList(g.topCombosByWinCount) + '</div></section>' +
       '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character win rates</strong><small>Win percentage by character</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topCharactersByWinRate) + '</div></section>' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle win rates</strong><small>Win percentage by vehicle</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topVehiclesByWinRate) + '</div></section></div>';
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle win rates</strong><small>Win percentage by vehicle</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topVehiclesByWinRate) + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Combo win rates</strong><small>Win percentage by exact setup</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topCombosByWinRate) + '</div></section></div>';
+    const days = safeList(g.racesByDayOfWeek);
+    const activity = days.length
+      ? '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Race totals by weekday</strong><small>All-time recorded races grouped by UTC weekday</small></div><span class="panel-kicker">ALL-TIME</span></div><div class="panel-body">' + barChart(days, "dayName", "raceCount") + '</div></section>'
+      : "";
+    return summaryHtml + html + counts + '<div class="section-spacer"></div>' + activity;
   };
 
   const basePlayerDetail = window.playerDetail;
