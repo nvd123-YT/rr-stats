@@ -1,0 +1,75 @@
+name: Collect Wiimmfi live stats
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: wiimmfi-stats-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out site
+        uses: actions/checkout@v4
+
+      - name: Fetch public Wiimmfi feeds
+        env:
+          WIIMMFI_JSON_URL: https://wiimmfi.de/stats/mkwx?m=json
+          WIIMMFI_TEXT_URL: https://wiimmfi.de/stats/game/mariokartwii/text
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const urls = {
+            json: process.env.WIIMMFI_JSON_URL,
+            text: process.env.WIIMMFI_TEXT_URL
+          };
+          async function get(url) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 20000);
+            try {
+              const response = await fetch(url, {
+                signal: controller.signal,
+                headers: {
+                  'User-Agent': 'rr-stats-wiimmfi-collector/1.0 (+https://github.com/nvd123-YT/rr-stats)',
+                  'Accept': 'application/json, text/plain, text/html;q=0.9, */*;q=0.8'
+                }
+              });
+              const body = await response.text();
+              return { ok: response.ok, status: response.status, body: response.ok ? body : '', error: response.ok ? null : 'HTTP ' + response.status + (body ? ': ' + body.slice(0, 160) : '') };
+            } catch (error) {
+              return { ok: false, status: null, body: '', error: String(error && error.message || error) };
+            } finally {
+              clearTimeout(timeout);
+            }
+          }
+          (async () => {
+            const [json, text] = await Promise.all([get(urls.json), get(urls.text)]);
+            const snapshot = { schemaVersion: 1, fetchedAt: new Date().toISOString(), collector: 'GitHub Actions', json, text };
+            fs.writeFileSync('wiimmfi-snapshot.json', JSON.stringify(snapshot, null, 2) + '\n');
+            console.log(JSON.stringify({
+              fetchedAt: snapshot.fetchedAt,
+              json: { ok: json.ok, status: json.status, bytes: json.body.length, error: json.error },
+              text: { ok: text.ok, status: text.status, bytes: text.body.length, error: text.error }
+            }, null, 2));
+          })().catch(error => { console.error(error); process.exit(1); });
+          NODE
+
+      - name: Publish updated snapshot
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wiimmfi-snapshot.json
+          if git diff --cached --quiet; then
+            echo "Snapshot unchanged; nothing to publish."
+          else
+            git commit -m "Update Wiimmfi live stats snapshot"
+            git push
+          fi
