@@ -91,6 +91,19 @@
       <div class="metric-card"><div class="metric-label">PLAYERS TRACKED <span class="metric-symbol">◎</span></div><div class="metric-value" id="metricPlayersTracked">—</div><div class="metric-foot" id="metricPlayersTrackedFoot">Unique recorded racers</div></div>
     </section>
 
+    <section class="time-range-toolbar" aria-label="Statistics time range">
+      <div class="time-range-copy">
+        <strong>STATISTICS RANGE</strong>
+        <span id="timeRangeHint">ALL TIME · applies to RWFC historical statistics and player profiles.</span>
+      </div>
+      <div class="time-range-buttons" role="group" aria-label="Choose a statistics time range">
+        <button class="time-range-button" type="button" data-action="set-time-range" data-range="7d" aria-pressed="false">7D</button>
+        <button class="time-range-button" type="button" data-action="set-time-range" data-range="30d" aria-pressed="false">30D</button>
+        <button class="time-range-button" type="button" data-action="set-time-range" data-range="90d" aria-pressed="false">90D</button>
+        <button class="time-range-button active" type="button" data-action="set-time-range" data-range="all" aria-pressed="true">ALL TIME</button>
+      </div>
+    </section>
+
     <section id="viewContent" class="view-content" aria-live="polite">
       <div class="loading-state"><span class="loader"></span><span>Connecting to Retro WFC…</span></div>
     </section>
