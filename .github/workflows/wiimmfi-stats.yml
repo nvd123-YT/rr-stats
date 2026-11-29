@@ -92,15 +92,30 @@ jobs:
               catch (error) { return { ok: false, status: response.status, body: '', error: 'Invalid JSON: ' + error.message, url }; }
               return { ok: true, status: response.status, body, error: null, url };
             } catch (error) {
-              return { ok: false, status: null, body: '', error: String(error && error.message || error), url };
+              const cause = error && error.cause;
+              const diagnostic = [
+                String(error && error.message || error),
+                cause && cause.code ? "code=" + cause.code : "",
+                cause && cause.hostname ? "host=" + cause.hostname : "",
+                cause && cause.message ? "cause=" + cause.message : ""
+              ].filter(Boolean).join(" · ");
+              return { ok: false, status: null, body: '', error: diagnostic, url };
             } finally {
               clearTimeout(timeout);
             }
           }
 
+          function withPublicProxyFallbacks(urls) {
+            return urls.flatMap(url => [
+              url,
+              'https://api.allorigins.win/raw?url=' + encodeURIComponent(url),
+              'https://api.codetabs.com/v1/proxy?quest=' + encodeURIComponent(url)
+            ]);
+          }
+
           async function getFirstWorking(urls) {
             const errors = [];
-            for (const url of urls) {
+            for (const url of withPublicProxyFallbacks(urls)) {
               const result = await get(url);
               if (result.ok) return result;
               errors.push(url + ': ' + result.error);
@@ -148,13 +163,21 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add wiimmfi-snapshot.json wfc-instances-snapshot.json
-          if git diff --cached --quiet; then
-            echo "Snapshot unchanged; nothing to publish."
-          else
-            git commit -m "Update Wiimmfi live stats snapshot"
-            # A site commit can land while this collector is running. Rebase the
-            # snapshot commit onto the latest main before publishing it.
-            git pull --rebase origin main
-            git push
-          fi
+          # Only snapshot files are generated in this job. Rebase them onto the
+          # newest main tree without carrying stale versions of site files.
+          for attempt in 1 2 3 4 5; do
+            git fetch origin main
+            git reset --mixed origin/main
+            git add wiimmfi-snapshot.json wfc-instances-snapshot.json
+            if git diff --cached --quiet; then
+              echo "Snapshots unchanged; nothing to publish."
+              exit 0
+            fi
+            git commit -m "Update public WFC live stats snapshots"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push raced with another main commit; retrying snapshot publication ($attempt/5)."
+          done
+          echo "Unable to publish snapshots after five attempts."
+          exit 1
