@@ -228,7 +228,7 @@ jobs:
               ['stats', 'http://172.8.199.18/stats'],
               ['health', 'http://172.8.199.18/health']
             ];
-            const [ikwfc, ninjawfc, dawnofthedApi, newwfc, legacyPages, portalAsset, portalPathsResult] = await Promise.all([
+            const [ikwfc, ninjawfc, dawnofthedApi, newwfc, cosmoswfc, legacyPages, portalAsset, portalPathsResult] = await Promise.all([
               collect(['https://ikwfc.xyz/api']),
               // The public NinjaWFC project currently references nas.ninjawfc.com,
               // but the host resolves to a Netgear router certificate rather than
@@ -240,9 +240,13 @@ jobs:
               // Its live JSON API is served on the HTTP port 80, not the old 9001
               // stats port or the currently non-resolving dawnofthedwfc.de domain.
               collect(['http://172.8.199.18/api']),
-              // The .xyz NewWFC instance is returning a game-specific MKWii
-              // stats object. Prefer its HTTPS API rather than its old stats-page URL.
+              // NewWFC's active .xyz instance has been verified to return
+              // game-specific MKWii stats and group records over HTTPS.
               collect(['https://newwfc.xyz/api']),
+              // Aurora's official source config sets WWFC_DOMAIN to cosmos-wfc.com.
+              // Probe the likely public API hosts without bypassing TLS or assuming
+              // that the console NAS hostname is also a stats API.
+              collect(['https://api.cosmos-wfc.com/api', 'https://cosmos-wfc.com/api', 'https://wfc.cosmos-wfc.com/api']),
               probePages(legacyPageUrls),
               probePortalAsset('http://172.8.199.18/assets/index-CbQIbWK6.js'),
               probePages(portalPaths)
@@ -251,7 +255,7 @@ jobs:
               schemaVersion: 1,
               fetchedAt: new Date().toISOString(),
               collector: 'GitHub Actions',
-              instances: { ikwfc, ninjawfc, newwfc },
+              instances: { ikwfc, ninjawfc, newwfc, cosmoswfc },
               dawnofthed: { api: dawnofthedApi, probes: legacyPages, portalAsset, portalPaths: portalPathsResult },
               newwfc: {
                 probes: Object.fromEntries(Object.entries(legacyPages).filter(([key]) => key.startsWith('newwfc')))
@@ -280,6 +284,10 @@ jobs:
               newwfcApi: {
                 stats: { ok: newwfc.stats.ok, status: newwfc.stats.status, bytes: newwfc.stats.body.length, url: newwfc.stats.url, error: newwfc.stats.error },
                 groups: { ok: newwfc.groups.ok, status: newwfc.groups.status, bytes: newwfc.groups.body.length, url: newwfc.groups.url, error: newwfc.groups.error }
+              },
+              cosmosWfcApi: {
+                stats: { ok: cosmoswfc.stats.ok, status: cosmoswfc.stats.status, bytes: cosmoswfc.stats.body.length, url: cosmoswfc.stats.url, error: cosmoswfc.stats.error },
+                groups: { ok: cosmoswfc.groups.ok, status: cosmoswfc.groups.status, bytes: cosmoswfc.groups.body.length, url: cosmoswfc.groups.url, error: cosmoswfc.groups.error }
               },
               newwfcProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('newwfc'))),
               publicStatsPageProbes: pageSummary,
