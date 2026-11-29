@@ -422,8 +422,13 @@ function roomCard(room, index) {
   if (race.cc) tags.push('<span class="tag">' + fmt(race.cc) + ' CC</span>');
   const playerRows = players.slice().sort((a, b) => (Number(b.vr) || 0) - (Number(a.vr) || 0)).map(player => {
     const isHost = String(room.host || "") === String(player.pid || player.friendCode || player.name || "");
-    const mii = player.mii && player.friendCode
-      ? '<img class="room-player-mii" loading="lazy" alt="" src="' + esc(apiPath("/roomstatus/mii/" + encodeURIComponent(player.friendCode))) + '">'
+    const friendCode = player.friendCode || player.fc || "";
+    const roomMiiUrl = friendCode ? apiPath("/roomstatus/mii/" + encodeURIComponent(friendCode)) : "";
+    const playerMiiUrl = friendCode ? apiPath("/leaderboard/player/" + encodeURIComponent(friendCode) + "/mii/image") : "";
+    const primaryMiiUrl = player.mii ? roomMiiUrl : playerMiiUrl;
+    const fallbackMiiUrl = player.mii ? playerMiiUrl : roomMiiUrl;
+    const mii = friendCode
+      ? '<img class="room-player-mii" loading="lazy" alt="" data-mii-fallback-src="' + esc(fallbackMiiUrl) + '" src="' + esc(primaryMiiUrl) + '">'
       : "";
     const details = [
       player.friendCode || "",
@@ -919,6 +924,20 @@ async function openPlayer(pid, friendCode, playerName) {
   if (!profile.badges.length && Array.isArray(full.badges)) profile.badges = full.badges;
   if (!profile.raceStats && state.timeRange === "all" && full.raceStats) profile.raceStats = full.raceStats;
 
+  // A player/profile response may omit its rendered Mii until the cache is warm.
+  // RWFC exposes an on-demand Mii route; load it independently so the rest of the
+  // profile renders immediately and the avatar appears when its image is ready.
+  const existingMii = profile.player && profile.player.miiImageBase64 || full.miiImageBase64;
+  if (!existingMii && profile.friendCode) {
+    api("/leaderboard/player/" + encodeURIComponent(profile.friendCode) + "/mii")
+      .then(response => {
+        if (!isCurrentProfile() || !response || !response.miiImageBase64) return;
+        profile.miiImageBase64 = response.miiImageBase64;
+        if (state.view === "player-profile") renderView();
+      })
+      .catch(() => {});
+  }
+
   const stats = profile.raceStats || (state.timeRange === "all" ? full.raceStats : null) || {};
   profile.racePage = Number(stats.currentPage) || 1;
   profile.racePages = Number(stats.totalPages) || 1;
@@ -1034,7 +1053,7 @@ function renderPlayerProfile() {
     (profile.friendCode && String(p.friendCode || "") === String(profile.friendCode))
   ) : null;
 
-  const miiData = player.miiImageBase64 || full.miiImageBase64;
+  const miiData = player.miiImageBase64 || full.miiImageBase64 || profile.miiImageBase64;
   const miiSrc = miiData
     ? (String(miiData).startsWith("data:image") ? miiData : "data:image/png;base64," + miiData)
     : "";
@@ -1806,6 +1825,20 @@ document.addEventListener("click", event => {
     ], "retro-rewind-races.csv");
   }
 });
+// If a room-snapshot Mii is missing or its renderer returns 404, try the
+// player's persisted leaderboard Mii. If both are unavailable, remove only
+// that avatar image; the player row itself remains usable.
+document.addEventListener("error", event => {
+  const image = event.target;
+  if (!(image instanceof HTMLImageElement) || !image.classList.contains("room-player-mii")) return;
+  const fallback = image.dataset.miiFallbackSrc;
+  if (fallback && !image.dataset.miiFallbackTried) {
+    image.dataset.miiFallbackTried = "true";
+    image.src = fallback;
+    return;
+  }
+  image.remove();
+}, true);
 document.addEventListener("submit", event => {
   if (event.target.id === "raceFilterForm") {
     event.preventDefault();
