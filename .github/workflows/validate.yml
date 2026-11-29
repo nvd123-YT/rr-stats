@@ -44,6 +44,9 @@ jobs:
           grep -q 'function renderRaceProfile' app.js
           grep -q 'function renderTrackProfile' app.js
           grep -q 'function loadTrackProfilePage' app.js
+          grep -q 'data-action="open-track-record"' app.js
+          grep -q 'data-action="track-race-page"' app.js
+          grep -q 'data-action="track-profile-back"' app.js
           grep -q 'function openRaceRecord' app.js
           grep -q 'data-action="player-race-page"' app.js
           grep -q 'data-action="player-profile-export"' app.js
