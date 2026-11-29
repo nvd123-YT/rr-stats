@@ -1,4 +1,4 @@
-name: Probe external Mario Kart Wii TT sources
+name: Refresh external Mario Kart Wii TT leaderboards
 
 on:
   push:
@@ -6,6 +6,8 @@ on:
     paths:
       - 'scripts/probe-external-tt.mjs'
       - '.github/workflows/probe-external-tt.yml'
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,8 +18,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  probe:
+  refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -25,22 +28,22 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Probe external leaderboard sources
+      - name: Fetch and parse external leaderboards
         run: node scripts/probe-external-tt.mjs
-      - name: Publish source availability snapshot
+      - name: Publish external leaderboard data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
             git fetch origin main
             git reset --mixed origin/main
-            git add external-tt-snapshot.json
+            git add external-tt-data.json external-tt-snapshot.json
             if git diff --cached --quiet; then
-              echo "Probe availability unchanged."
+              echo "External leaderboard data unchanged."
               exit 0
             fi
-            git commit -m "Probe external Mario Kart Wii TT feeds"
+            git commit -m "Refresh imported MKWii time-trial leaderboards"
             if git push origin HEAD:main; then exit 0; fi
-            echo "Retrying snapshot push after main advanced ($attempt/5)."
+            echo "Retrying after main advanced ($attempt/5)."
           done
           exit 1
