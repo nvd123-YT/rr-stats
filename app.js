@@ -312,8 +312,8 @@ async function initialLoad() {
   const paths = [
     api("/roomstatus"),
     api("/roomstatus/stats"),
-    api("/roomstatus/analytics?days=7"),
-    api("/racestats/global?days=30"),
+    api("/roomstatus/analytics"),
+    api("/racestats/global"),
     api("/racestats/races?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 12)),
     api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false")
   ];
@@ -376,8 +376,8 @@ async function refreshLive() {
 }
 async function refreshSlow() {
   const results = await Promise.allSettled([
-    api("/racestats/global?days=30"),
-    api("/roomstatus/analytics?days=7"),
+    api("/racestats/global"),
+    api("/roomstatus/analytics"),
     api("/racestats/races?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 12)),
     api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false")
   ]);
@@ -453,7 +453,7 @@ async function openPlayer(pid, friendCode) {
     friendCode ? api("/leaderboard/player/" + fc) : Promise.reject(new Error("No friend code")),
     pid ? api("/racestats/player/" + safePid + "?page=1&pageSize=20") : Promise.reject(new Error("No player ID")),
     pid ? api("/racestats/player/" + safePid + "/analytics") : Promise.reject(new Error("No player ID")),
-    friendCode ? api("/leaderboard/player/" + fc + "/history?days=30") : Promise.reject(new Error("No friend code"))
+    friendCode ? api("/leaderboard/player/" + fc + "/history") : Promise.reject(new Error("No friend code"))
   ]);
   const player = results[0].status === "fulfilled" ? results[0].value : null;
   const raceStats = results[1].status === "fulfilled" ? results[1].value : null;
