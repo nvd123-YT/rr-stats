@@ -30,7 +30,8 @@ jobs:
           grep -q 'external-tt-data.json' app-fixes.js
           grep -q 'ttExternalSource' app-fixes.js
           grep -q 'Community time-trial leaderboards' app-fixes.js
-          grep -q 'embedded-community-tt-boards-20261129' index.html
+          grep -q 'app-fixes.js?v=community-tt-boards-separated-20261129' index.html
+          grep -q 'networks.js?v=community-tt-boards-separated-20261129' index.html
           node --check networks.js
 
       - name: Verify Pages entry points
