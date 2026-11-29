@@ -1,24 +1,8 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T07:36:44.238Z",
+  "fetchedAt": "2026-11-29T08:01:00.594Z",
   "collector": "GitHub Actions",
   "instances": {
-    "ikwfc": {
-      "stats": {
-        "ok": false,
-        "status": null,
-        "body": "",
-        "error": "https://ikwfc.xyz/api/stats?game=mariokartwii: fetch failed · code=ENOTFOUND · host=ikwfc.xyz · cause=getaddrinfo ENOTFOUND ikwfc.xyz",
-        "url": "https://ikwfc.xyz/api/stats?game=mariokartwii"
-      },
-      "groups": {
-        "ok": false,
-        "status": null,
-        "body": "",
-        "error": "https://ikwfc.xyz/api/groups?game=mariokartwii: fetch failed · code=ENOTFOUND · host=ikwfc.xyz · cause=getaddrinfo ENOTFOUND ikwfc.xyz",
-        "url": "https://ikwfc.xyz/api/groups?game=mariokartwii"
-      }
-    },
     "ninjawfc": {
       "stats": {
         "ok": false,
@@ -754,5 +738,8 @@
       "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
       "error": null
     }
+  },
+  "statusPortals": {
+    "ikwfc": "http://thf-mods.com:91/status/"
   }
 }

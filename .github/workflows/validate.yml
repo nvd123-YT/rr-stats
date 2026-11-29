@@ -57,7 +57,11 @@ jobs:
           grep -q 'refreshWfcInstance("newwfc", "NewWFC"' networks.js
           grep -q 'startsWith("vs")' networks.js
           grep -q 'startsWith("bt")' networks.js
-          grep -q "instances: { ikwfc, ninjawfc, newwfc, cosmoswfc }" .github/workflows/wiimmfi-stats.yml
+          grep -q "instances: { ninjawfc, newwfc, cosmoswfc }" .github/workflows/wiimmfi-stats.yml
+          grep -q 'http://thf-mods.com:91/status/' networks.js
+          grep -q 'http://thf-mods.com:91/status/' .github/workflows/wiimmfi-stats.yml
+          ! grep -q 'ikwfc.xyz' networks.js
+          ! grep -q 'ikwfc.xyz' .github/workflows/wiimmfi-stats.yml
           grep -q 'function parseCosmosWfcSnapshot' networks.js
           grep -q 'async function refreshCosmosWfc' networks.js
           grep -q 'https://api.cosmos-wfc.com/api' .github/workflows/wiimmfi-stats.yml
@@ -97,3 +101,8 @@ jobs:
           grep -q 'async function hydrateRoomPlayerNames' app.js
           grep -q 'hydrateRoomPlayerNames(state.rooms)' app.js
           node --check app.js
+          node --check app-fixes.js
+          grep -q 'mkwlbs.com/leaderboards' app-fixes.js
+          grep -q 'mkwrs.com/mkwii/' app-fixes.js
+          grep -q 'ctgpr.chadsoft.co.uk/time-trials' app-fixes.js
+          grep -q 'tt-source-grid' styles.css

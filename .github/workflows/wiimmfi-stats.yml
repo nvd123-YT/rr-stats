@@ -66,7 +66,7 @@ jobs:
           })().catch(error => { console.error(error); process.exit(1); });
           NODE
 
-      - name: Fetch IKWFC and NinjaWFC public APIs
+      - name: Fetch public WFC APIs and status portals
         run: |
           node <<'NODE'
           const fs = require('node:fs');
@@ -183,6 +183,7 @@ jobs:
 
           (async () => {
             const legacyPageUrls = [
+              ['ikwfcStatusPortal', 'http://thf-mods.com:91/status/'],
               ['nintendowifi', 'http://nintendowifi.org:9001/'],
               ['benfiStats', 'https://stats.benfi.ml/'],
               ['benfiCowfc', 'https://benfi.ml/?page=stats'],
@@ -256,8 +257,7 @@ jobs:
               ['stats', 'http://172.8.199.18/stats'],
               ['health', 'http://172.8.199.18/health']
             ];
-            const [ikwfc, ninjawfc, dawnofthedApi, newwfc, cosmoswfc, legacyPages, portalAsset, portalPathsResult] = await Promise.all([
-              collect(['https://ikwfc.xyz/api']),
+            const [ninjawfc, dawnofthedApi, newwfc, cosmoswfc, legacyPages, portalAsset, portalPathsResult] = await Promise.all([
               // The public NinjaWFC project currently references nas.ninjawfc.com,
               // but the host resolves to a Netgear router certificate rather than
               // a NinjaWFC TLS identity. Keep the verified HTTPS check only; do
@@ -283,7 +283,8 @@ jobs:
               schemaVersion: 1,
               fetchedAt: new Date().toISOString(),
               collector: 'GitHub Actions',
-              instances: { ikwfc, ninjawfc, newwfc, cosmoswfc },
+              instances: { ninjawfc, newwfc, cosmoswfc },
+              statusPortals: { ikwfc: 'http://thf-mods.com:91/status/' },
               dawnofthed: { api: dawnofthedApi, probes: legacyPages, portalAsset, portalPaths: portalPathsResult },
               newwfc: {
                 probes: Object.fromEntries(Object.entries(legacyPages).filter(([key]) => key.startsWith('newwfc')))
@@ -300,10 +301,7 @@ jobs:
             }]));
             console.log(JSON.stringify({
               fetchedAt: snapshot.fetchedAt,
-              ikwfc: {
-                stats: { ok: ikwfc.stats.ok, status: ikwfc.stats.status, bytes: ikwfc.stats.body.length, url: ikwfc.stats.url, error: ikwfc.stats.error },
-                groups: { ok: ikwfc.groups.ok, status: ikwfc.groups.status, bytes: ikwfc.groups.body.length, url: ikwfc.groups.url, error: ikwfc.groups.error }
-              },
+              ikwfcStatusPortal: pageSummary.ikwfcStatusPortal,
               ninjawfc: {
                 stats: { ok: ninjawfc.stats.ok, status: ninjawfc.stats.status, bytes: ninjawfc.stats.body.length, url: ninjawfc.stats.url, error: ninjawfc.stats.error },
                 groups: { ok: ninjawfc.groups.ok, status: ninjawfc.groups.status, bytes: ninjawfc.groups.body.length, url: ninjawfc.groups.url, error: ninjawfc.groups.error }

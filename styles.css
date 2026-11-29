@@ -670,3 +670,14 @@ body{
   .player-list-tabs{padding:9px 12px}
   .player-list-tab{flex:1;justify-content:center;padding:8px 5px}
 }
+
+/* Independent external Mario Kart Wii time-trial sources. */
+.tt-external-note{margin:0 0 14px;color:#9aaecb;font-size:11px;line-height:1.65}
+.tt-source-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tt-source-card{min-width:0;padding:15px 16px;border:1px solid rgba(135,157,174,.18);border-radius:9px;background:linear-gradient(145deg,rgba(18,28,40,.86),rgba(12,19,29,.86))}
+.tt-source-kicker{font:9px var(--mono);letter-spacing:1px;color:var(--lime)}
+.tt-source-card h3{margin:7px 0 6px;font:700 17px var(--display);letter-spacing:.35px;color:var(--text)}
+.tt-source-card p{min-height:42px;margin:0 0 10px;color:#99aaba;font-size:11px;line-height:1.55}
+.tt-source-card a{display:inline-block;font:9px var(--mono);letter-spacing:.55px;color:var(--lime)}
+.tt-source-card .tt-source-secondary{margin-left:12px;color:#a7b8cc}
+@media(max-width:700px){.tt-source-grid{grid-template-columns:1fr}.tt-source-card p{min-height:0}}

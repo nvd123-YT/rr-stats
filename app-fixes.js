@@ -223,7 +223,17 @@
           '<div class="table-actions"><span class="subnote">Character and vehicle IDs are the exact identifiers from RWFC submission records.</span><div class="pagination"><button data-action="tt-page" data-page="' + Math.max(1, state.ttPage - 1) + '"' + (state.ttPage <= 1 ? " disabled" : "") + '>‹</button><span>PAGE ' + state.ttPage + ' / ' + Math.max(1, state.ttPages) + '</span><button data-action="tt-page" data-page="' + Math.min(state.ttPages, state.ttPage + 1) + '"' + (state.ttPage >= state.ttPages ? " disabled" : "") + '>›</button></div></div>' +
         '</section>' +
         '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Time-trial record holders</strong><small>Players with the most active world records</small></div><span class="panel-kicker">TT PLAYERS</span></div><div class="panel-body">' + ttRankingRows() + '</div></section>' +
-      '</div>';
+      '</div>' +
+      '<div class="section-spacer"></div>' +
+      '<section class="panel tt-external-panel"><div class="panel-head"><div class="panel-title"><strong>Other Mario Kart Wii TT leaderboards</strong><small>Independent community boards, record histories and ghost archives</small></div><span class="panel-kicker">EXTERNAL SOURCES</span></div>' +
+        '<div class="panel-body"><p class="tt-external-note">These boards use different submission rules and categories. They are kept separate from Retro WFC results rather than being merged into one ranking.</p>' +
+        '<div class="tt-source-grid">' +
+          '<article class="tt-source-card"><div class="tt-source-kicker">GLOBAL TRACK RANKINGS</div><h3>MKWLeaderboards</h3><p>Worldwide per-track leaderboards, player profiles, current top times and track rankings.</p><a href="https://mkwlbs.com/leaderboards" target="_blank" rel="noopener noreferrer">OPEN LEADERBOARDS ↗</a></article>' +
+          '<article class="tt-source-card"><div class="tt-source-kicker">REGIONAL TOP 10S</div><h3>MKLeaderboards</h3><p>Worldwide, continental and national top 10s, with No Shortcut, Unrestricted and Alternate categories.</p><a href="https://www.mkleaderboards.com/mkw" target="_blank" rel="noopener noreferrer">OPEN MKW BOARDS ↗</a></article>' +
+          '<article class="tt-source-card"><div class="tt-source-kicker">VERIFIED WORLD RECORDS</div><h3>MKWRS</h3><p>Community-verified 3-lap and fastest-lap world records, player rankings and record history.</p><a href="https://mkwrs.com/mkwii/" target="_blank" rel="noopener noreferrer">OPEN WR HISTORY ↗</a><a class="tt-source-secondary" href="https://mkwrs.com/data/mkw_wrs.csv" target="_blank" rel="noopener noreferrer">DOWNLOAD WR DATA CSV ↓</a></article>' +
+          '<article class="tt-source-card"><div class="tt-source-kicker">GHOST DATABASE</div><h3>CTGP-R / Chadsoft</h3><p>Original-track leaderboards and a large 150cc / 200cc ghost database covering original and custom tracks.</p><a href="https://ctgpr.chadsoft.co.uk/time-trials/original-track-leaderboards.html" target="_blank" rel="noopener noreferrer">OPEN CTGP LEADERBOARDS ↗</a></article>' +
+          '<article class="tt-source-card"><div class="tt-source-kicker">HISTORIC PLAYER TIMESHEETS</div><h3>MKW Players’ Page</h3><p>Long-running player time-trial profiles and historical submissions dating back to the original community boards.</p><a href="https://www.mariokart64.com/mkw/" target="_blank" rel="noopener noreferrer">OPEN PLAYERS’ PAGE ↗</a></article>' +
+        '</div></div></section>';
   }
 
   async function loadTTLeaderboard(page) {
