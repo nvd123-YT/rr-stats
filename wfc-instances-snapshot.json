@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T08:01:28.756Z",
+  "fetchedAt": "2026-11-29T08:04:15.224Z",
   "collector": "GitHub Actions",
   "instances": {
     "ninjawfc": {
@@ -23,7 +23,7 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":3,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
@@ -54,6 +54,63 @@
   },
   "statusPortals": {
     "ikwfc": "http://thf-mods.com:91/status/"
+  },
+  "ikwfcPortalAsset": {
+    "ok": true,
+    "status": 200,
+    "contentType": "application/javascript",
+    "finalUrl": "http://thf-mods.com:91/status/assets/js/app.js",
+    "bytes": 10755,
+    "error": null,
+    "strings": [
+      "./rooms.js",
+      "HTTP ${response.status}: ${response.statusText}",
+      "HTTP ${response.status}: ${response.statusText}",
+      "${REMOTE_API_ENDPOINT} -> ${error.message}",
+      "No room-data proxy succeeded. Try the HTTPS Jina proxy or configure your web server to proxy ../api/groups to http://mk.acidpaws.cam/api/groups.",
+      "roomsContainer",
+      "Fetching rooms...",
+      "s a valid game\n            if (room.game !== ",
+      "s valid\n            if (!room.rk) return true;\n            \n            // If it",
+      "No rooms available",
+      "roomsContainer",
+      ">No one is online right now. How Lonely...</div>",
+      "API OK (${endpoint})! Found ${validRooms.length} VS rooms",
+      "API ERROR:",
+      "roomsContainer",
+      ">Failed to load rooms: ${error.message}</div>",
+      "s context\n        const playerCard = avatarElement.closest(",
+      ");\n        if (!playerCard) return;\n        \n        // Find the corresponding player data\n        const playerName = playerCard.querySelector(",
+      ";\n        const playerFC = playerCard.querySelector(",
+      ").includes(playerName.replace(",
+      "guest-${player.fc}",
+      ">\n                ${player.openhost === ",
+      "\n                👤\n                ${player.openhost === ",
+      ";\n    \n    try {\n        await fetchRooms();\n    } finally {\n        isRefreshing = false;\n        refreshBtn.disabled = false;\n        refreshBtn.innerHTML = ",
+      ";\n    }\n}\n\nfunction startAutoUpdate() {\n    updateInterval = setInterval(fetchRooms, REFRESH_INTERVAL);\n}\n\n// Initialize\ndocument.addEventListener("
+    ],
+    "contexts": [
+      {
+        "token": "/api",
+        "excerpt": "sh(`${REMOTE_API_ENDPOINT} -> ${error.message}`);\n        }\n    }\n\n    const hint = 'No room-data proxy succeeded. Try the HTTPS Jina proxy or configure your web server to proxy ../api/groups to http://mk.acidpaws.cam/api/groups.';\n    throw new Error(`${hint} Tried: ${errors.join(' | ')}`);\n}\n\nasync function fetchRooms() {\n    const container = document.getElementById('roomsContainer');\n    container.classList.add('updating');\n\n    try {\n        updateStatus('connecting', 'Fetching rooms...');\n"
+      },
+      {
+        "token": "fetch(",
+        "excerpt": "of the JSON data`);\n}\n\nasync function fetchRoomsData() {\n    const errors = [];\n\n    for (const endpoint of API_PROXY_ENDPOINTS) {\n        try {\n            const response = await fetch(endpoint);\n            if (!response.ok) {\n                throw new Error(`HTTP ${response.status}: ${response.statusText}`);\n            }\n            const data = await parseJsonResponse(response);\n            return { data, endpoint };\n        } catch (error) {\n            errors.push(`${endpoint} -> ${error."
+      },
+      {
+        "token": "rooms",
+        "excerpt": "s';\nimport { populateModpackFilter, onModpackChange, populateGamemodeFilter, filterRooms, filterByGamemode, toggleFriendRooms } from './filters.js';\nimport { renderRooms } from './rooms.js';\nimport { initTooltip } from './tooltip.js';\n\n// Initialize global state\nfunction initializeGlobalState() {\n    window.miiCache = new Map(); // Cache for successful Mii images\n    window.miiFailedCache = new Map(); // Cache for failed Mii fetches\n    window.allRooms = []; // Store all rooms for filtering\n}\n\n/"
+      },
+      {
+        "token": "status",
+        "excerpt": "dpoint of API_PROXY_ENDPOINTS) {\n        try {\n            const response = await fetch(endpoint);\n            if (!response.ok) {\n                throw new Error(`HTTP ${response.status}: ${response.statusText}`);\n            }\n            const data = await parseJsonResponse(response);\n            return { data, endpoint };\n        } catch (error) {\n            errors.push(`${endpoint} -> ${error.message}`);\n        }\n    }\n\n    // Five Server and other static local dev servers cannot execute "
+      },
+      {
+        "token": "online",
+        "excerpt": " \n        // Store all rooms for filtering in global scope\n        window.allRooms = validRooms;\n        \n        // If API returns data but no valid rooms found, assume no one is online\n        if (validRooms.length === 0) {\n            updateStatus('connected', 'No rooms available');\n            document.getElementById('roomsContainer').innerHTML = \n                '<div class=\"no-rooms\">No one is online right now. How Lonely...</div>';\n        } else {\n            // Apply current filter\n    "
+      }
+    ]
   },
   "dawnofthed": {
     "api": {
@@ -134,7 +191,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":3,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -142,7 +199,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":3,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -446,7 +503,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://zwei.moe:9001/",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
         "error": null
       },
       "wfzweiPort9001Stats": {
@@ -454,7 +511,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://zwei.moe:9001/stats",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
         "error": null
       },
       "wfzweiIp9001Root": {
@@ -462,7 +519,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://172.104.88.237:9001/",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
         "error": null
       },
       "wfzweiIp9001Stats": {
@@ -470,7 +527,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://172.104.88.237:9001/stats",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
         "error": null
       },
       "wfzweiAltIp9001Root": {
@@ -583,7 +640,7 @@
       "status": 200,
       "contentType": "application/javascript",
       "finalUrl": "http://172.8.199.18/assets/index-CbQIbWK6.js",
-      "bytes": 12000,
+      "bytes": 20757,
       "error": null,
       "strings": [
         "./room-tile-DtbjrCT7.js",
@@ -596,12 +653,35 @@
         ")!==String(n.pid)&&!!N(t)}function bt(e,t,n){let r=fe(n);return!!n&&!!e.id&&oe(e,n)&&!(t.pid&&r.has(String(t.pid)))&&!!N(t)}function xt({stats:e}){let t=Object.entries(e).filter(([e])=>e!==",
         ").map(([e,t])=>({game:e,...t})).sort((e,t)=>t.online-e.online).slice(0,5),n=Math.max(1,...t.map(e=>e.online));return t.length?(0,z.jsx)(",
         ",children:[e.online,",
-        "})]})]}),(0,z.jsx)(gt,{value:e.online/n*100,className:"
+        "})]})]}),(0,z.jsx)(gt,{value:e.online/n*100,className:",
+        "Report ${j(n)}",
+        "Moderators see this report together with the room it came from.",
+        "Submit report",
+        "/api/panel/my/report",
+        ")}catch(e){c.error(b(e))}}let Ze=i.global??{online:0,active:0,groups:0};return(0,z.jsxs)(",
+        ",counts:{rooms:f.length,players:l.length}}),U===",
+        "}):Ze.online}),(0,z.jsx)(",
+        ",Object.keys(q.players).length,",
+        "}):(0,z.jsx)(xt,{stats:i})]})]})}),(0,z.jsxs)(",
+        ",children:Je.map(e=>(0,z.jsx)(De,{room:e,account:W,onOpen:()=>B(e.id)},e.id))}):(0,z.jsx)(pe,{className:",
+        ",onClick:()=>H({room:J,player:t}),children:"
       ],
       "contexts": [
         {
           "token": "/api",
           "excerpt": "1),[f,p]=(0,R.useState)(!1);(0,R.useEffect)(()=>{o(``),l(!1)},[e]);let m=e?M(e.room)===`private`:!1;async function g(i){if(i.preventDefault(),e&&a.trim()){p(!0);try{let i=await r(`/api/panel/my/kick`,{room_id:e.room.id,identifier:N(e.player),reason:a.trim(),blacklist_open_host:m&&s});c.success(`Kick sent to ${j(e.player)}`,{description:i?.open_host_block?`Open Host blacklist updated.`:void 0}),n(),t()}catch(e){c.error(b(e))}finally{p(!1)}}}return(0,z.jsx)(u,{open:!!e,onOpenChange:e=>!e&&t(),chil"
+        },
+        {
+          "token": "rooms",
+          "excerpt": "z.jsx)(gt,{value:e.online/n*100,className:`h-1.5`})]},e.game))}):(0,z.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:`Nobody is playing right now.`})}var St=[`home`,`rooms`,`players`,`bans`];function Ct(){let e=window.location.hash.replace(/^#/,``);return St.includes(e)?e:`home`}function wt(){let{session:e}=S(),{prompt:t}=p(),[n]=(0,R.useState)(ee),[i,a]=(0,R.useState)({}),[l,d]=(0,R.useState)([]),[f,m]=(0,R.useState)([]),[h,g]=(0,R.useState)([]),[v,y]=(0,R.useState)([]),[x,te]=(0,"
+        },
+        {
+          "token": "status",
+          "excerpt": "{c.error(b(e))}}let Ze=i.global??{online:0,active:0,groups:0};return(0,z.jsxs)(`div`,{className:`min-h-svh bg-background`,children:[(0,z.jsx)(he,{session:e,page:U,subtitle:`Public status`,counts:{rooms:f.length,players:l.length}}),U===`home`&&(0,z.jsx)(`section`,{className:`border-b`,children:(0,z.jsxs)(`div`,{className:`mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[1.4fr_1fr] lg:items-center`,children:[(0,z.jsxs)(`div`,{className:`grid gap-5`,children:[(0,z.jsxs)(`div`,{className:`grid "
+        },
+        {
+          "token": "online",
+          "excerpt": "!!n&&!!e.id&&oe(e,n)&&!(t.pid&&r.has(String(t.pid)))&&!!N(t)}function xt({stats:e}){let t=Object.entries(e).filter(([e])=>e!==`global`).map(([e,t])=>({game:e,...t})).sort((e,t)=>t.online-e.online).slice(0,5),n=Math.max(1,...t.map(e=>e.online));return t.length?(0,z.jsx)(`ol`,{className:`grid gap-3`,children:t.map((e,t)=>(0,z.jsxs)(`li`,{className:`grid gap-1.5`,children:[(0,z.jsxs)(`div`,{className:`flex items-center gap-2 text-sm`,children:[(0,z.jsx)(`span`,{className:`w-4 text-muted-foreground "
         }
       ]
     },
@@ -687,7 +767,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":3,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -695,7 +775,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":3,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -746,7 +826,7 @@
       "status": 200,
       "contentType": "text/html",
       "finalUrl": "http://zwei.moe:9001/",
-      "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
+      "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
       "error": null
     }
   }
