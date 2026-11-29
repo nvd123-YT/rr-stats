@@ -40,6 +40,7 @@ jobs:
           node -e "JSON.parse(require('fs').readFileSync('wfc-instances-snapshot.json', 'utf8'))"
           grep -q 'const REFRESH_MS = 60000;' networks.js
           grep -q 'function parseGroupOnlySnapshot' networks.js
+          grep -q 'Query the public endpoints directly on every one-minute page refresh' networks.js
           grep -q 'data-page="rooms" data-network="retro"' index.html
           grep -q 'data-page="rooms" data-network="wiimmfi"' index.html
           grep -q 'data-page="rooms" data-network="wiilink"' index.html
