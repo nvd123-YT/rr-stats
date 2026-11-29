@@ -1329,12 +1329,18 @@ function renderTrackProfile() {
   const sample = safeList(profile.races);
   const participants = sample.flatMap(race => safeList(race.participants));
   const racers = new Set(), characters = new Map(), vehicles = new Map(), winners = new Map(), daily = new Map();
-  let cc150 = 0, cc200 = 0;
+  let cc150 = 0, cc200 = 0, characterRows = 0, vehicleRows = 0;
   participants.forEach(player => {
     const key = player.profileId || player.friendCode || player.name;
     if (key) racers.add(String(key));
-    if (player.characterName) characters.set(player.characterName, (characters.get(player.characterName) || 0) + 1);
-    if (player.vehicleName) vehicles.set(player.vehicleName, (vehicles.get(player.vehicleName) || 0) + 1);
+    if (player.characterName) {
+      characterRows++;
+      characters.set(player.characterName, (characters.get(player.characterName) || 0) + 1);
+    }
+    if (player.vehicleName) {
+      vehicleRows++;
+      vehicles.set(player.vehicleName, (vehicles.get(player.vehicleName) || 0) + 1);
+    }
   });
   sample.forEach(race => {
     if (Number(race.engineClassId) === 2) cc150++;
@@ -1350,11 +1356,12 @@ function renderTrackProfile() {
     }
   });
   const ranked = map => Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  const rankPanel = (title, subtitle, entries, suffix) =>
+  const rankPanel = (title, subtitle, entries, suffix, denominator, denominatorLabel) =>
     '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>' + esc(title) + '</strong><small>' + esc(subtitle) + '</small></div></div><div class="panel-body">' +
-    (entries.length ? '<div class="rank-list">' + entries.map(([name, count], index) =>
-      '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") + '</span><span class="rank-name">' + esc(name) + '</span><span class="rank-value">' + fmt(count) + (suffix || "") + '</span></div>'
-    ).join("") + '</div>' : '<div class="empty-state">NO SAMPLE DATA RETURNED</div>') + '</div></section>';
+    (entries.length ? '<div class="rank-list">' + entries.map(([name, count], index) => {
+      const share = Number(denominator) > 0 ? (Number(count) / Number(denominator) * 100).toFixed(1) + '% of ' + denominatorLabel : "";
+      return '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") + '</span><span class="rank-name">' + esc(name) + '</span><span class="rank-value">' + fmt(count) + (suffix || "") + (share ? '<div class="subnote">' + esc(share) + '</div>' : "") + '</span></div>';
+    }).join("") + '</div>' : '<div class="empty-state">NO SAMPLE DATA RETURNED</div>') + '</div></section>';
   const activity = Array.from(daily.entries()).sort((a, b) => a[0].localeCompare(b[0]))
     .map(([day, raceCount]) => ({ dayName: day, raceCount }));
   const historyRows = sample.map(race => {
@@ -1366,7 +1373,7 @@ function renderTrackProfile() {
   }).join("");
   const backLabel = profile.returnView === "player-profile" ? "PLAYER PROFILE" : profile.returnView === "race-profile" ? "RACE PROFILE" : "META";
   const subtitle = selectedRangeLabel() + " · " + fmt(profile.totalCount) + " matching races";
-  const breakdownNote = 'Breakdowns below use the ' + fmt(sample.length) + ' race records on this page; page through the archive for older results.';
+  const breakdownNote = 'The ' + fmt(profile.totalCount) + ' figure is the full matching race archive. Character and vehicle counts below use only page ' + fmt(profile.currentPage) + ' (' + fmt(sample.length) + ' races, ' + fmt(characterRows) + ' named character records and ' + fmt(vehicleRows) + ' named vehicle records). They are not all-time totals for this track.';
   return '<div class="player-profile-toolbar"><button class="secondary-button" type="button" data-action="track-profile-back">← BACK TO ' + backLabel + '</button><span class="subnote">TRACK DOSSIER · COURSE ID ' + fmt(profile.courseId) + '</span></div>' +
     '<section class="panel track-profile-hero"><div><div class="detail-kicker">RETRO WFC TRACK HISTORY</div><h2>' + esc(courseDisplayName(profile.trackName, profile.courseId)) + '</h2><div class="player-profile-subline">' + esc(subtitle) + '</div></div><div class="track-profile-total"><span>RACES RECORDED</span><strong>' + fmt(profile.totalCount) + '</strong><small>' + selectedRangeLabel() + '</small></div></section>' +
     (profile.error ? '<div class="notice">' + esc(profile.error) + '</div>' : "") +
@@ -1377,12 +1384,12 @@ function renderTrackProfile() {
       '<div class="stat-pill"><b>' + fmt(participants.length) + '</b><span>PARTICIPANT RECORDS IN SAMPLE</span></div>' +
       '<div class="stat-pill"><b>' + fmt(cc150) + '</b><span>150CC RACES IN SAMPLE</span></div>' +
       '<div class="stat-pill"><b>' + fmt(cc200) + '</b><span>200CC RACES IN SAMPLE</span></div>' +
-    '</div><div class="track-profile-sample-note">' + esc(breakdownNote) + '</div></section>' +
+    '</div><div class="track-profile-sample-note"><strong>PAGE-SAMPLE BREAKDOWN — NOT FULL-ARCHIVE USAGE</strong><span>' + esc(breakdownNote) + '</span></div></section>' +
     '<section class="player-profile-section"><div class="dashboard-grid">' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Race activity by day</strong><small>Visible history page · UTC dates</small></div></div><div class="panel-body">' + barChart(activity, "dayName", "raceCount") + '</div></section>' +
-      rankPanel("Most-used characters", "Participant appearances in the current page sample", ranked(characters), "") +
-      rankPanel("Most-used vehicles", "Participant appearances in the current page sample", ranked(vehicles), "") +
-      rankPanel("Most race wins", "First-place finishes in the current page sample", ranked(winners), " WINS") +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Race activity by day · page sample</strong><small>' + fmt(sample.length) + ' loaded race records · UTC dates</small></div></div><div class="panel-body">' + barChart(activity, "dayName", "raceCount") + '</div></section>' +
+      rankPanel("Character usage · page sample", fmt(characterRows) + ' named character rows; share is of this page only', ranked(characters), "", characterRows, "named character rows") +
+      rankPanel("Vehicle usage · page sample", fmt(vehicleRows) + ' named vehicle rows; share is of this page only', ranked(vehicles), "", vehicleRows, "named vehicle rows") +
+      rankPanel("Race wins · page sample", 'First-place finishes in ' + fmt(sample.length) + ' loaded races', ranked(winners), " WINS", sample.length, "sample races") +
     '</div></section>' +
     '<section class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Recorded race history</strong><small>' + subtitle + ' · page ' + profile.currentPage + ' of ' + Math.max(1, profile.totalPages) + ' · 50 per page</small></div><span class="panel-kicker">RACE ARCHIVE</span></div>' +
       '<div class="table-wrap"><table class="data-table"><thead><tr><th>DATE</th><th>RACE</th><th>ENGINE</th><th>RACERS</th><th>WINNER</th><th>MODE</th><th>ROOM</th></tr></thead><tbody>' +
