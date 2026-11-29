@@ -34,6 +34,8 @@ jobs:
           test -f styles.css
           test -f favicon.svg
           test -f networks.css
+          test -f wiimmfi-snapshot.json
+          test -f .github/workflows/wiimmfi-stats.yml
           grep -q 'data-page="rooms" data-network="retro"' index.html
           grep -q 'data-page="rooms" data-network="wiimmfi"' index.html
           grep -q 'data-page="rooms" data-network="wiilink"' index.html
