@@ -8,6 +8,9 @@ const state = {
   roomStats: null,
   roomAnalytics: [],
   globalStats: null,
+  leaderboardStats: null,
+  trackCatalog: [],
+  trackCategoryFilter: "all",
   races: [],
   racePage: 1,
   raceTotal: 0,
@@ -255,6 +258,22 @@ function renderPlayers() {
   const f = state.leaderboardFilters;
   return '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>VR leaderboard</strong><small>Individual player ratings and 24-hour movement · select a racer for their full record</small></div><span class="panel-kicker">' + fmt(state.leaderboardTotal) + ' PLAYERS</span></div><div class="panel-body"><form id="playerFilterForm" class="toolbar"><input id="playerSearch" class="searchbar" placeholder="Search player name or friend code…" value="' + esc(f.search) + '"><select id="playerSort" class="filter-control"><option value="vr">Sort: VR</option><option value="rank">Sort: rank</option><option value="name">Sort: name</option><option value="vrgain24">Sort: 24h VR gain</option><option value="vrgain7">Sort: 7d VR gain</option><option value="lastSeen">Sort: last seen</option></select><select id="playerVehicle" class="filter-control"><option value="">All vehicles</option><option value="kart"' + (f.vehicleFilter === "kart" ? " selected" : "") + '>Kart</option><option value="bike"' + (f.vehicleFilter === "bike" ? " selected" : "") + '>Bike</option></select><select id="playerActive" class="filter-control"><option value="">Any activity</option><option value="1">Active in 1 day</option><option value="7">Active in 7 days</option><option value="30">Active in 30 days</option></select><button class="primary-button" type="submit">FILTER ↗</button></form></div><div class="table-wrap"><table class="data-table"><thead><tr><th>RANK</th><th>PLAYER</th><th>FRIEND CODE</th><th>VR</th><th>24H CHANGE</th><th>LAST SEEN</th><th>WATCHLIST</th></tr></thead><tbody>' + leaderboardRows(state.leaderboard) + '</tbody></table></div><div class="table-actions"><span class="subnote">Your saved racers stay in this browser only.</span><div class="pagination"><button data-action="player-page" data-page="' + Math.max(1, state.leaderboardPage - 1) + '"' + (state.leaderboardPage <= 1 ? " disabled" : "") + '>‹</button><span>PAGE ' + state.leaderboardPage + ' / ' + Math.max(1, state.leaderboardPages) + '</span><button data-action="player-page" data-page="' + Math.min(state.leaderboardPages, state.leaderboardPage + 1) + '"' + (state.leaderboardPage >= state.leaderboardPages ? " disabled" : "") + '>›</button></div></div></section>';
 }
+function trackCategoryForCourse(courseId) {
+  const found = safeList(state.trackCatalog).find(track => Number(track.courseId) === Number(courseId));
+  const category = String(found && found.category || "").toLowerCase();
+  if (category.includes("retro")) return "retro";
+  if (category.includes("custom")) return "custom";
+  return "other";
+}
+function trackCategoryFilterMarkup() {
+  const options = [["all", "ALL"], ["retro", "RETRO"], ["custom", "CUSTOM"]];
+  return '<div class="track-category-filter" role="group" aria-label="Filter most played tracks">' +
+    options.map(([value, label]) => '<button type="button" class="track-category-button' +
+      (state.trackCategoryFilter === value ? ' active' : '') +
+      '" data-action="track-category" data-category="' + value + '" aria-pressed="' +
+      (state.trackCategoryFilter === value ? 'true' : 'false') + '">' + label + '</button>').join("") +
+    '</div>';
+}
 function metaList(items, mode) {
   const list = safeList(items);
   if (!list.length) return '<div class="empty-state">NO DATA</div>';
@@ -269,8 +288,24 @@ function renderMeta() {
   const detailSummary = state.detailedAnalytics
     ? "Showing all " + fmt(availableRows) + " returned rows across " + availableDatasets + " stats datasets"
     : "Showing compact top rankings · " + fmt(availableRows) + " rows available across " + availableDatasets + " datasets";
+  const trackRows = safeList(g.allPlayedTracks).map(t => ({
+    name: courseDisplayName(t.name || t.trackName, t.courseId),
+    raceCount: t.raceCount,
+    courseId: t.courseId,
+    category: trackCategoryForCourse(t.courseId)
+  }));
+  const categoryRows = trackRows.filter(t => state.trackCategoryFilter === "all" || t.category === state.trackCategoryFilter);
+  const trackCounts = {
+    all: trackRows.length,
+    retro: trackRows.filter(t => t.category === "retro").length,
+    custom: trackRows.filter(t => t.category === "custom").length,
+    other: trackRows.filter(t => t.category === "other").length
+  };
+  const trackFilterNote = state.trackCategoryFilter === "all"
+    ? fmt(trackCounts.other) + " tracks are not categorized in the official time-trial catalogue and remain included in All."
+    : fmt(trackCounts.other) + " uncategorized tracks are excluded until the official catalogue identifies them.";
   const detailControl = '<div class="detail-mode-banner"><div><strong>ANALYTICS DISPLAY</strong><small>' + detailSummary + '</small></div><button class="detail-mode-toggle detail-mode-inline' + (state.detailedAnalytics ? " enabled" : "") + '" data-action="toggle-detail" type="button" aria-pressed="' + (state.detailedAnalytics ? "true" : "false") + '">' + (state.detailedAnalytics ? "DETAIL: ALL" : "DETAIL: TOP") + '</button></div>';
-  return detailControl + '<div class="meta-grid"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character usage</strong><small>Most selected racers</small></div><span class="panel-kicker">PICK RATE</span></div><div class="panel-body">' + metaList(g.topCharacters) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle usage</strong><small>Karts and bikes by exact vehicle</small></div><span class="panel-kicker">PICK RATE</span></div><div class="panel-body">' + metaList(g.topVehicles) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character + vehicle meta</strong><small>Exact combo frequency</small></div><span class="panel-kicker">COMBOS</span></div><div class="panel-body">' + metaList(g.topCombos) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Most played tracks</strong><small>All tracks with recorded race results</small></div><span class="panel-kicker">TRACKS</span></div><div class="panel-body">' + metaList(safeList(g.allPlayedTracks).map(t => ({ name: courseDisplayName(t.name || t.trackName, t.courseId), raceCount: t.raceCount })), "track") + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Combo win rates</strong><small>Successful setups by wins per race</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topCombosByWinRate) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Player activity</strong><small>Most active racers in the archive</small></div><span class="panel-kicker">RACE COUNT</span></div><div class="panel-body">' + rankList(g.mostActivePlayers, "name", "raceCount", " RACES") + '</div></section></div><div class="section-spacer"></div><section class="panel"><div class="panel-head"><div class="panel-title"><strong>When the grid gets busy</strong><small>Recorded race results by time of day</small></div><span class="panel-kicker">HOURLY ACTIVITY · UTC</span></div><div class="panel-body">' + barChart(safeList(g.racesByHour).map(item => ({ hour: String(item.hour).padStart(2, "0") + ":00", count: item.raceCount })), "hour", "count") + '</div></section>';
+  return detailControl + '<div class="meta-grid"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character usage</strong><small>Most selected racers</small></div><span class="panel-kicker">PICK RATE</span></div><div class="panel-body">' + metaList(g.topCharacters) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle usage</strong><small>Karts and bikes by exact vehicle</small></div><span class="panel-kicker">PICK RATE</span></div><div class="panel-body">' + metaList(g.topVehicles) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character + vehicle meta</strong><small>Exact combo frequency</small></div><span class="panel-kicker">COMBOS</span></div><div class="panel-body">' + metaList(g.topCombos) + '</div></section><section class="panel track-meta-panel"><div class="panel-head"><div class="panel-title"><strong>Most played tracks</strong><small>' + fmt(categoryRows.length) + ' tracks · sorted by race count · ' + fmt(trackCounts.retro) + ' Retro / ' + fmt(trackCounts.custom) + ' Custom</small></div><span class="panel-kicker">TRACKS</span></div><div class="panel-body">' + trackCategoryFilterMarkup() + '<div class="track-category-note">' + esc(trackFilterNote) + '</div>' + metaList(categoryRows, "track") + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Combo win rates</strong><small>Successful setups by wins per race</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topCombosByWinRate) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Player activity</strong><small>Most active racers in the archive</small></div><span class="panel-kicker">RACE COUNT</span></div><div class="panel-body">' + rankList(g.mostActivePlayers, "name", "raceCount", " RACES") + '</div></section></div><div class="section-spacer"></div><section class="panel"><div class="panel-head"><div class="panel-title"><strong>When the grid gets busy</strong><small>Recorded race results by time of day</small></div><span class="panel-kicker">HOURLY ACTIVITY · UTC</span></div><div class="panel-body">' + barChart(safeList(g.racesByHour).map(item => ({ hour: String(item.hour).padStart(2, "0") + ":00", count: item.raceCount })), "hour", "count") + '</div></section>';
 }
 function rateList(items) {
   if (!safeList(items).length) return '<div class="empty-state">NO WIN-RATE DATA</div>';
@@ -315,7 +350,9 @@ async function initialLoad() {
     api("/roomstatus/analytics"),
     api("/racestats/global"),
     api("/racestats/races?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 12)),
-    api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false")
+    api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false"),
+    api("/timetrial/tracks"),
+    api("/leaderboard/stats")
   ];
   const results = await Promise.allSettled(paths);
   state.errors = [];
@@ -329,6 +366,8 @@ async function initialLoad() {
   assign(3, value => { state.globalStats = value; }, "global race statistics");
   assign(4, value => { const page = normalizePage(value); state.races = page.items; state.raceTotal = page.totalCount; }, "race archive");
   assign(5, value => { const page = normalizePage({ items: value && value.players, totalCount: value && value.totalCount, totalPages: value && value.totalPages, currentPage: value && value.currentPage }); state.leaderboard = page.items; state.leaderboardTotal = page.totalCount; state.leaderboardPages = page.totalPages; }, "VR leaderboard");
+  assign(6, value => { state.trackCatalog = safeList(value); }, "track catalogue");
+  assign(7, value => { state.leaderboardStats = value; }, "leaderboard statistics");
   state.loading = false;
   updateMetrics();
   updateTimestamp();
@@ -521,6 +560,11 @@ document.addEventListener("click", event => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
   const action = button.dataset.action;
+  if (action === "track-category") {
+    state.trackCategoryFilter = ["all", "retro", "custom"].includes(button.dataset.category) ? button.dataset.category : "all";
+    if (state.view === "meta") renderView();
+    return;
+  }
   if (action === "toggle-detail") {
     state.detailedAnalytics = !state.detailedAnalytics;
     try { localStorage.setItem("rrstats-detailed-analytics", state.detailedAnalytics ? "true" : "false"); } catch (_) {}
