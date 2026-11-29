@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "2026-11-29T08:11:42.959Z",
+  "collector": "GitHub Actions",
+  "discoveryOnly": true,
+  "sources": {
+    "mkwrs": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://mkwrs.com/data/mkw_wrs.csv",
+      "contentType": "text/csv",
+      "error": null,
+      "bytes": 1272043
+    },
+    "mkwlbs": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://mkwlbs.com/leaderboards",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "bytes": 235075
+    },
+    "chadsoftOriginal": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://chadsoft.co.uk/time-trials/original-track-leaderboards.html",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "bytes": 40779
+    },
+    "chadsoftCtgp": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://chadsoft.co.uk/time-trials/ctgp-leaderboards.html",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "bytes": 144081
+    },
+    "mkwPlayers": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://www.mariokart64.com/mkw/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "bytes": 12102
+    }
+  }
+}
