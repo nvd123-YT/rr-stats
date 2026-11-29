@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T08:01:00.594Z",
+  "fetchedAt": "2026-11-29T08:01:28.756Z",
   "collector": "GitHub Actions",
   "instances": {
     "ninjawfc": {
@@ -23,7 +23,7 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
@@ -52,6 +52,9 @@
       }
     }
   },
+  "statusPortals": {
+    "ikwfc": "http://thf-mods.com:91/status/"
+  },
   "dawnofthed": {
     "api": {
       "stats": {
@@ -70,6 +73,14 @@
       }
     },
     "probes": {
+      "ikwfcStatusPortal": {
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html",
+        "finalUrl": "http://thf-mods.com:91/status/",
+        "body": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Room Browser - MWFC</title>\n    <link rel=\"icon\" href=\"../assets/logo.png\" type=\"image/png\">\n    <meta content=\"Room Browser - MWFC\" property=\"og:title\" />\n    <meta content=\"Browse Active Rooms on MWFC\" property=\"og:description\" />\n    <meta content=\"https://mwfc.gh0stp4wz.xyz/status/\" property=\"og:url\" />\n    <meta content=\"../assets/logo.png\" property=\"og:image\" />\n    <meta content=\"#d351b0\" data-react-helmet=\"true\" name=\"theme-color\" />\n    <link rel=\"stylesheet\" href=\"../assets/style.css\">\n    <link rel=\"stylesheet\" href=\"https://www.chadsoft.co.uk/css/ctmkf.css\">\n    <link rel=\"preconnect\" href=\"https://fonts.googleapis.com\">\n    <link rel=\"preconnect\" href=\"https://fonts.gstatic.com\" crossorigin>\n    <link href=\"https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Rubik:wght@300;400;500;600;700&display=swap\" rel=\"stylesheet\">\n</head>\n<body>\n    <div class=\"navigation\">\n        <a href=\"../\">Home</a>\n        <a class=\"active\" href=\"./\">Room Browser</a>\n        <a href=\"../tos/\">Terms of Service</a>\n        <a href=\"../privacy/\">Privacy Policy</a>\n    </div>\n    <div class=\"header-bg\"></div>\n\n    <header class=\"header statuspage-header\">\n        <div class=\"header-left\">\n            <div class=\"header-top\">\n                <img src=\"../assets/logo.png\" alt=\"MWFC Logo\" class=\"header-logo\" style=\"height: 40px;\">\n                <h1>Room Browser</h1>\n            </div>\n            <div class=\"header-bottom\">\n                <span class=\"header-subtitle\">Browse Active Rooms on MWFC</span>\n            </div>\n        </div>\n\n        <div class=\"status\" id=\"status\">\n            <div class=\"status-indicator\"></div>\n            <span class=\"status-text\" id=\"statusText\">Connecting...</span>\n            <span class=\"last-update\" id=\"lastUpdate\"></span>\n        </div>\n        \n        <div class=\"header-right\">\n            <button class=\"refresh-btn\" id=\"refreshBtn\" onclick=\"manualRefresh()\">\n                Refetch Room Data\n            </button>\n        </div>\n    </header>\n\n    <main class=\"main-content\">\n\n        <div class=\"filter-controls\">\n            <div class=\"filter-row\">\n                <div class=\"filter-group\">\n                    <label for=\"modpack-filter\" class=\"filter-label\">Filter by Modpack:</label>\n                    <select id=\"modpack-filter\" class=\"filter-select\" onchange=\"onModpackChange()\">\n                        <option value=\"all\">All Modpacks</option>\n                        <!-- Options will be populated dynamically -->\n                    </select>\n                </div>\n                <div class=\"filter-group\" id=\"gamemode-filter-group\" style=\"display: none;\">\n                    <label for=\"gamemode-filter\" class=\"filter-label\">Filter by Gamemode:</label>\n                    <select id=\"gamemode-filter\" class=\"filter-select\" onchange=\"filterRooms()\">\n                        <option value=\"all\">All Gamemodes</option>\n                        <!-- Options will be populated dynamically -->\n                    </select>\n                </div>\n                <div class=\"friend-rooms-toggle\" id=\"friend-rooms-toggle-container\">\n                    <label class=\"toggle-switch\">\n                        <input type=\"checkbox\" id=\"friendRoomsToggle\" onchange=\"toggleFriendRooms()\" checked>\n                        <span class=\"toggle-slider\"></span>\n                    </label>\n                    <span class=\"toggle-label\">Show Friend Rooms</span>\n                </div>\n            </div>\n        </div>\n\n        <div class=\"rooms-wrapper\">\n            <div class=\"rooms-container\" id=\"roomsContainer\">\n                <div class=\"no-rooms\">Loading rooms...</div>\n            </div>\n        </div>\n    </main>\n\n    <!-- Connection Map Modal -->\n    <div class=\"connection-modal\" id=\"connectionModal\">\n        <div class=\"connection-modal-content\">\n            <div class=\"connection-modal-header\">\n                <div class=\"connection-modal-title\">\n                    🔌 Connection Map\n                </div>\n                <button class=\"connection-modal-close\" onclick=\"closeConnectionModal()\">×</button>\n            </div>\n            <div id=\"connectionMapContent\">\n                <!-- Connection map content will be inserted here -->\n            </div>\n        </div>\n    </div>\n     <div class=\"footer\">\n        <p>&copy; 2021—2026 MushroomWFC. All rights reserved.</p>\n    </div>\n    <script src=\"https://unpkg.com/twemoji@14.0.2/dist/twemoji.min.js\" integrity=\"sha384-ICOlZarapRIX6UjKPcWKEpubjg7lGADN7Y9fYP4DU9zm0aPFhgnP5ef+XFaPyKv+\" crossorigin=\"anonymous\"></script>\n    <script type=\"module\" src=\"assets/js/app.js\"></script>\n</body>\n</html>\n",
+        "error": null
+      },
       "nintendowifi": {
         "ok": false,
         "status": null,
@@ -123,7 +134,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -131,7 +142,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -435,7 +446,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://zwei.moe:9001/",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
         "error": null
       },
       "wfzweiPort9001Stats": {
@@ -443,7 +454,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://zwei.moe:9001/stats",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
         "error": null
       },
       "wfzweiIp9001Root": {
@@ -451,7 +462,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://172.104.88.237:9001/",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
         "error": null
       },
       "wfzweiIp9001Stats": {
@@ -459,7 +470,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://172.104.88.237:9001/stats",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
         "error": null
       },
       "wfzweiAltIp9001Root": {
@@ -676,7 +687,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -684,7 +695,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -735,11 +746,8 @@
       "status": 200,
       "contentType": "text/html",
       "finalUrl": "http://zwei.moe:9001/",
-      "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
+      "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:01:20.962060</i><br>\n    </html>",
       "error": null
     }
-  },
-  "statusPortals": {
-    "ikwfc": "http://thf-mods.com:91/status/"
   }
 }
