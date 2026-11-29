@@ -463,14 +463,14 @@ function updateMetrics() {
   // smaller set of unique players who appear in race-result history.
   const totalProfiles = state.leaderboardStats && state.leaderboardStats.totalPlayers != null
     ? state.leaderboardStats.totalPlayers
-    : state.leaderboardTotal;
+    : null;
   $("#metricPlayersTracked").textContent = totalProfiles == null ? "—" : fmt(totalProfiles);
   $("#metricPlayersFoot").textContent = state.roomStats && state.roomStats.lastUpdated ? "Snapshot " + ago(state.roomStats.lastUpdated) : "Live room snapshot";
   $("#metricRoomsFoot").textContent = state.roomStats ? fmt(state.roomStats.publicRooms || 0) + " public · " + fmt(state.roomStats.privateRooms || 0) + " private" : "Public + private rooms";
   $("#metricRacesFoot").textContent = global.trackedSince ? "Tracked since " + shortDate(global.trackedSince) : state.raceArchiveLoaded ? "Race archive · selected range" : "RWFC race-result archive";
   $("#metricPlayersTrackedFoot").textContent = state.leaderboardStats && state.leaderboardStats.lastUpdated
     ? "RWFC leaderboard · updated " + ago(state.leaderboardStats.lastUpdated)
-    : "Total profiles in the RWFC leaderboard";
+    : "Loading total non-banned RWFC profiles";
 }
 function barChart(items, labelKey, valueKey) {
   if (!items.length) return '<div class="empty-state">NO ACTIVITY DATA AVAILABLE</div>';
