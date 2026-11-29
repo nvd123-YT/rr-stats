@@ -643,7 +643,7 @@
     if (!statsPayload && groupOk) {
       const parsed = parseGroupOnlySnapshot(groupPayload, name, stats.error || "The public /stats endpoint did not return data.", fetchedAt);
       if (!parsed) return null;
-      parsed.url = key === "ikwfc" ? "https://ikwfc.xyz/" : "https://www.ninjawfc.com/";
+      parsed.url = key === "ikwfc" ? "https://mkwiiki.org/wiki/Insane_Kart_Wii" : "https://github.com/ImZeraora/NinjaWFC";
       const age = fetchedAt ? Date.now() - new Date(fetchedAt).getTime() : Infinity;
       if (age > INSTANCE_SNAPSHOT_MAX_AGE_MS) {
         parsed.status = "partial";
@@ -696,7 +696,32 @@
       snapshotError = String(error && error.message || error);
     }
 
-    // Query the public endpoints directly on every one-minute page refresh.
+    // The documented NinjaWFC host currently presents a Netgear router TLS
+    // certificate (CN www.routerlogin.net), not a NinjaWFC certificate. Never
+    // fetch player data from that unrelated device or downgrade to HTTP.
+    // Continue showing a valid server-collected snapshot if one exists.
+    if (key === "ninjawfc") {
+      if (snapshotParsed) {
+        networkState[key] = Object.assign({}, snapshotParsed, {
+          url: "https://github.com/ImZeraora/NinjaWFC",
+          detail: snapshotParsed.detail + " · Live endpoint currently fails certificate identity validation; displaying the last verified collector snapshot."
+        });
+      } else {
+        networkState[key] = Object.assign({}, networkState[key], {
+          status: "unavailable",
+          onlinePlayers: null, activePlayers: null,
+          onlineSessions: null, activeSessions: null,
+          rooms: null, roomGroups: [],
+          error: "The public source repository references nas.ninjawfc.com, but that host currently presents a Netgear router certificate (www.routerlogin.net), not a NinjaWFC certificate. The HTTP port is unavailable. Waiting for the server hostname/certificate to be corrected.",
+          detail: "NinjaWFC room/player data is not fetched from an unverified router endpoint.",
+          updatedAt: new Date().toISOString(),
+          url: "https://github.com/ImZeraora/NinjaWFC"
+        });
+      }
+      return;
+    }
+
+    // Query the IKWFC endpoint directly on each one-minute page refresh.
     // The GitHub Actions snapshot is a fallback for browser/CORS/TLS failures,
     // not a reason to suppress a fresh live request.
     let directError = null;
