@@ -232,7 +232,22 @@ function roomCard(room, index) {
   if (race.cc) tags.push('<span class="tag">' + fmt(race.cc) + ' CC</span>');
   const playerRows = players.slice().sort((a, b) => (Number(b.vr) || 0) - (Number(a.vr) || 0)).map(player => {
     const isHost = String(room.host || "") === String(player.pid || player.friendCode || player.name || "");
-    return '<div class="room-player"><span class="room-player-name">' + esc(player.name || "Unknown") + (isHost || player.isOpenHost ? '<span class="room-host">' + (player.isOpenHost ? "OPEN HOST" : "HOST") + '</span>' : "") + '</span><span class="room-player-vr">' + (player.vr == null ? "—" : fmt(player.vr) + " VR") + '</span><span class="room-player-br">' + (player.br == null ? "" : fmt(player.br) + " BR") + '</span></div>';
+    const mii = player.mii && player.friendCode
+      ? '<img class="room-player-mii" loading="lazy" alt="" src="' + esc(apiPath("/roomstatus/mii/" + encodeURIComponent(player.friendCode))) + '">'
+      : "";
+    const details = [
+      player.friendCode || "",
+      player.countryName || player.countryAlpha2 || "",
+      player.slotId ? "SLOT " + player.slotId : "",
+      Array.isArray(player.connectionMap) && player.connectionMap.length ? "LINK " + player.connectionMap.join("") : "",
+      player.mii && player.mii.name ? "MII " + player.mii.name : "",
+      player.isSuspended ? "SUSPENDED" : ""
+    ].filter(Boolean).join(" · ");
+    return '<div class="room-player"><span class="room-player-name">' + mii + esc(player.name || "Unknown") +
+      (isHost || player.isOpenHost ? '<span class="room-host">' + (player.isOpenHost ? "OPEN HOST" : "HOST") + '</span>' : "") +
+      (details ? '<div class="subnote room-player-details">' + esc(details) + '</div>' : '') +
+      '</span><span class="room-player-vr">' + (player.vr == null ? "—" : fmt(player.vr) + " VR") +
+      '</span><span class="room-player-br">' + (player.br == null ? "" : fmt(player.br) + " BR") + '</span></div>';
   }).join("");
   return '<article class="room-card"><div class="room-card-top"><div><div class="room-id">' + esc(id) + '</div><div class="room-type">' + esc(room.type || room.roomType || "ROOM") + ' · ' + (room.created ? "OPENED " + ago(room.created) : "ACTIVE") + '</div></div><div class="room-count">' + players.length + ' / 12</div></div><div class="room-track">' + esc(track) + '</div><div class="room-tags">' + tags.join("") + (room.averageVR != null ? '<span class="tag">' + fmt(Math.round(room.averageVR)) + ' AVG VR</span>' : "") + '</div><details class="room-players"><summary class="subnote">VIEW PLAYERS / ' + players.length + '</summary>' + (playerRows || '<div class="subnote">No player detail available.</div>') + '</details></article>';
 }
