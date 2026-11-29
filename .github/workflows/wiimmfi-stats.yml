@@ -222,7 +222,12 @@ jobs:
               ['vanzakartStatsHttp', 'http://sitodaking.it/api/stats?game=vanzakart'],
               ['vanzakartGroupsHttp', 'http://sitodaking.it/api/groups?game=vanzakart'],
               ['vanzakartStatsHttps', 'https://sitodaking.it/api/stats?game=vanzakart'],
-              ['vanzakartGroupsHttps', 'https://sitodaking.it/api/groups?game=vanzakart']
+              ['vanzakartGroupsHttps', 'https://sitodaking.it/api/groups?game=vanzakart'],
+              ['wfzweiRoot', 'https://zwei.moe/'],
+              ['wfzweiStatsHttps', 'https://zwei.moe/stats'],
+              ['wfzweiStatsHttp', 'http://zwei.moe/stats'],
+              ['wfzweiApiStats', 'https://zwei.moe/api/stats?game=mariokartwii'],
+              ['wfzweiApiGroups', 'https://zwei.moe/api/groups?game=mariokartwii']
             ];
             const portalPaths = [
               ['apiStats', 'http://172.8.199.18/api/stats?game=mariokartwii'],
@@ -297,6 +302,7 @@ jobs:
               },
               newwfcProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('newwfc'))),
               vanzakartProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('vanzakart'))),
+              wfzweiProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('wfzwei'))),
               publicStatsPageProbes: pageSummary,
               dawnofthedPortalAsset: portalAsset,
               dawnofthedPortalPaths: Object.fromEntries(Object.entries(portalPathsResult).map(([key, value]) => [key, {
