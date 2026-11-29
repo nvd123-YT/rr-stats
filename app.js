@@ -282,7 +282,7 @@ function metaList(items, mode) {
 }
 function renderMeta() {
   const g = state.globalStats || {};
-  const datasets = [g.topCharacters, g.topVehicles, g.topCombos, g.allPlayedTracks, g.topCombosByWinRate, g.mostActivePlayers, g.topCharactersByWinRate, g.topVehiclesByWinRate];
+  const datasets = [g.topCharacters, g.topVehicles, g.topCombos, g.allPlayedTracks, g.topCombosByWinRate, g.mostActivePlayers, g.topCharactersByWinRate, g.topVehiclesByWinRate, g.topCharactersByWinCount, g.topVehiclesByWinCount, g.topCombosByWinCount];
   const availableRows = datasets.reduce((sum, items) => sum + safeList(items).length, 0);
   const availableDatasets = datasets.filter(items => safeList(items).length).length;
   const detailSummary = state.detailedAnalytics
