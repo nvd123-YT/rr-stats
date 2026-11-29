@@ -43,6 +43,8 @@ jobs:
           grep -Fq '$$(".nav-tab").forEach' app.js
           grep -q 'function renderRaceProfile' app.js
           grep -q 'function renderTrackProfile' app.js
+          grep -q 'PAGE-SAMPLE BREAKDOWN — NOT FULL-ARCHIVE USAGE' app.js
+          grep -q 'named character rows' app.js
           grep -q 'function loadTrackProfilePage' app.js
           grep -q 'data-action="open-track-record"' app.js
           grep -q 'data-action="track-race-page"' app.js
