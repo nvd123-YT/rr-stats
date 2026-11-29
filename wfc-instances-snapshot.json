@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T06:46:22.936Z",
+  "fetchedAt": "2026-11-29T06:49:02.197Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -8,7 +8,7 @@
         "ok": false,
         "status": null,
         "body": "",
-        "error": "https://ikwfc.xyz/api/stats?game=mariokartwii: fetch failed · code=ENOTFOUND · host=ikwfc.xyz · cause=getaddrinfo ENOTFOUND ikwfc.xyz | https://api.allorigins.win/raw?url=https%3A%2F%2Fikwfc.xyz%2Fapi%2Fstats%3Fgame%3Dmariokartwii: HTTP 408: Oops... Request Timeout. | https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fikwfc.xyz%2Fapi%2Fstats%3Fgame%3Dmariokartwii: This operation was aborted",
+        "error": "https://ikwfc.xyz/api/stats?game=mariokartwii: fetch failed · code=ENOTFOUND · host=ikwfc.xyz · cause=getaddrinfo ENOTFOUND ikwfc.xyz | https://api.allorigins.win/raw?url=https%3A%2F%2Fikwfc.xyz%2Fapi%2Fstats%3Fgame%3Dmariokartwii: HTTP 520: {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-520/\",\"title\":\"Error 520: Web server is returni | https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fikwfc.xyz%2Fapi%2Fstats%3Fgame%3Dmariokartwii: This operation was aborted",
         "url": "https://ikwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
