@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "1970-01-01T00:00:00.000Z",
+  "fetchedAt": "2026-11-29T04:57:29.917Z",
   "collector": "GitHub Actions",
   "json": {
     "ok": false,
-    "status": null,
+    "status": 503,
     "body": "",
-    "error": "Waiting for first collector run"
+    "error": "HTTP 503: <html>\n<body>\n<img src=\"/Wiimmfi-light.png\" width=100px/>\n\n<p>Wiimmfi is currently not available due to a server fault.</p>\n\n<p>Update 2026-11-27 14:15 UTC: The"
   },
   "text": {
     "ok": false,
-    "status": null,
+    "status": 403,
     "body": "",
-    "error": "Waiting for first collector run"
+    "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA"
   }
 }
