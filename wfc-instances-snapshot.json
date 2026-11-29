@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T06:52:28.760Z",
+  "fetchedAt": "2026-11-29T06:53:21.026Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -8,14 +8,14 @@
         "ok": false,
         "status": null,
         "body": "",
-        "error": "https://ikwfc.xyz/api/stats?game=mariokartwii: fetch failed · code=ENOTFOUND · host=ikwfc.xyz · cause=getaddrinfo ENOTFOUND ikwfc.xyz | https://api.allorigins.win/raw?url=https%3A%2F%2Fikwfc.xyz%2Fapi%2Fstats%3Fgame%3Dmariokartwii: HTTP 502: {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\" | https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fikwfc.xyz%2Fapi%2Fstats%3Fgame%3Dmariokartwii: This operation was aborted",
+        "error": "https://ikwfc.xyz/api/stats?game=mariokartwii: fetch failed · code=ENOTFOUND · host=ikwfc.xyz · cause=getaddrinfo ENOTFOUND ikwfc.xyz",
         "url": "https://ikwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": false,
         "status": null,
         "body": "",
-        "error": "https://ikwfc.xyz/api/groups?game=mariokartwii: fetch failed · code=ENOTFOUND · host=ikwfc.xyz · cause=getaddrinfo ENOTFOUND ikwfc.xyz | https://api.allorigins.win/raw?url=https%3A%2F%2Fikwfc.xyz%2Fapi%2Fgroups%3Fgame%3Dmariokartwii: This operation was aborted | https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fikwfc.xyz%2Fapi%2Fgroups%3Fgame%3Dmariokartwii: This operation was aborted",
+        "error": "https://ikwfc.xyz/api/groups?game=mariokartwii: fetch failed · code=ENOTFOUND · host=ikwfc.xyz · cause=getaddrinfo ENOTFOUND ikwfc.xyz",
         "url": "https://ikwfc.xyz/api/groups?game=mariokartwii"
       }
     },
@@ -24,14 +24,14 @@
         "ok": false,
         "status": null,
         "body": "",
-        "error": "https://nas.ninjawfc.com/api/stats?game=mariokartwii: fetch failed · code=DEPTH_ZERO_SELF_SIGNED_CERT · cause=self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca | https://api.allorigins.win/raw?url=https%3A%2F%2Fnas.ninjawfc.com%2Fapi%2Fstats%3Fgame%3Dmariokartwii: HTTP 502: {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\" | https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fnas.ninjawfc.com%2Fapi%2Fstats%3Fgame%3Dmariokartwii: This operation was aborted | http://nas.ninjawfc.com/api/stats?game=mariokartwii: fetch failed · code=ECONNREFUSED · cause=connect ECONNREFUSED 143.109.109.123:80 | https://api.allorigins.win/raw?url=http%3A%2F%2Fnas.ninjawfc.com%2Fapi%2Fstats%3Fgame%3Dmariokartwii: This operation was aborted | https://api.codetabs.com/v1/proxy?quest=http%3A%2F%2Fnas.ninjawfc.com%2Fapi%2Fstats%3Fgame%3Dmariokartwii: This operation was aborted",
+        "error": "https://nas.ninjawfc.com/api/stats?game=mariokartwii: fetch failed · code=DEPTH_ZERO_SELF_SIGNED_CERT · cause=self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
         "url": "https://nas.ninjawfc.com/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": false,
         "status": null,
         "body": "",
-        "error": "https://nas.ninjawfc.com/api/groups?game=mariokartwii: fetch failed · code=DEPTH_ZERO_SELF_SIGNED_CERT · cause=self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca | https://api.allorigins.win/raw?url=https%3A%2F%2Fnas.ninjawfc.com%2Fapi%2Fgroups%3Fgame%3Dmariokartwii: HTTP 502: {\"type\":\"https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-502/\",\"title\":\"Error 502: Bad gateway\",\"status\" | https://api.codetabs.com/v1/proxy?quest=https%3A%2F%2Fnas.ninjawfc.com%2Fapi%2Fgroups%3Fgame%3Dmariokartwii: This operation was aborted | http://nas.ninjawfc.com/api/groups?game=mariokartwii: fetch failed · code=ECONNREFUSED · cause=connect ECONNREFUSED 143.109.109.123:80 | https://api.allorigins.win/raw?url=http%3A%2F%2Fnas.ninjawfc.com%2Fapi%2Fgroups%3Fgame%3Dmariokartwii: This operation was aborted | https://api.codetabs.com/v1/proxy?quest=http%3A%2F%2Fnas.ninjawfc.com%2Fapi%2Fgroups%3Fgame%3Dmariokartwii: This operation was aborted",
+        "error": "https://nas.ninjawfc.com/api/groups?game=mariokartwii: fetch failed · code=DEPTH_ZERO_SELF_SIGNED_CERT · cause=self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
         "url": "https://nas.ninjawfc.com/api/groups?game=mariokartwii"
       }
     }
