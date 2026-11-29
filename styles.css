@@ -598,3 +598,18 @@ body{
 .track-profile-total strong{display:block;margin:4px 0;color:#a9c5ff;font:850 clamp(28px,5vw,42px) var(--sans)}
 .track-profile-sample-note{margin:-3px 0 14px;color:#91a6c5;font:10px var(--mono);line-height:1.55}
 @media(max-width:700px){.track-profile-hero{align-items:flex-start;flex-direction:column;padding:17px}.track-profile-total{text-align:left;border-left:0;border-top:1px solid rgba(143,169,214,.2);padding:12px 0 0;width:100%}}
+
+
+/* Make the track dossier's sample-only scope impossible to confuse with its archive total. */
+.track-profile-sample-note{
+  display:flex;flex-direction:column;gap:6px;
+  margin:0 0 14px;padding:12px 14px;
+  border:1px solid rgba(143,169,214,.24);
+  border-radius:10px;background:rgba(12,23,41,.72);
+  color:#aabbd5;font:10px var(--mono);line-height:1.65;
+}
+.track-profile-sample-note strong{
+  color:#c5d6f4;font-weight:800;letter-spacing:.7px;
+}
+.track-profile-sample-note span{overflow-wrap:anywhere}
+.track-profile-hero .track-profile-total small{max-width:170px;margin-left:auto;line-height:1.5}
