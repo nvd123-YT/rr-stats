@@ -227,7 +227,13 @@ jobs:
               ['wfzweiStatsHttps', 'https://zwei.moe/stats'],
               ['wfzweiStatsHttp', 'http://zwei.moe/stats'],
               ['wfzweiApiStats', 'https://zwei.moe/api/stats?game=mariokartwii'],
-              ['wfzweiApiGroups', 'https://zwei.moe/api/groups?game=mariokartwii']
+              ['wfzweiApiGroups', 'https://zwei.moe/api/groups?game=mariokartwii'],
+              ['wfzweiPort9001Root', 'http://zwei.moe:9001/'],
+              ['wfzweiPort9001Stats', 'http://zwei.moe:9001/stats'],
+              ['wfzweiIp9001Root', 'http://172.104.88.237:9001/'],
+              ['wfzweiIp9001Stats', 'http://172.104.88.237:9001/stats'],
+              ['wfzweiAltIp9001Root', 'http://104.131.93.87:9001/'],
+              ['wfzweiAltIp9001Stats', 'http://104.131.93.87:9001/stats']
             ];
             const portalPaths = [
               ['apiStats', 'http://172.8.199.18/api/stats?game=mariokartwii'],
