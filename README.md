@@ -36,7 +36,7 @@ IKWFC and NinjaWFC are listed as separate providers because public room API path
 
 Cosmos WFC is documented as a WiiLink-powered replacement used by Aurora. Until a dedicated Cosmos API host or independent instance is verified, it is deliberately not added as an additional provider, because doing so could double-count WiiLink players. ForgeNet WFC is not yet linked to a verifiable public Mario Kart Wii status endpoint; a name-only provider would not produce trustworthy statistics.
 
-The dashboard refreshes its same-origin network snapshot every 60 seconds while open. The GitHub Actions collector runs every 5 minutes because GitHub's scheduled workflow service does not support a shorter interval.
+While the dashboard is open, its network panel makes a fresh live request every 60 seconds for WiiLink, IKWFC and NinjaWFC, and falls back to the latest same-origin collector snapshot when a browser request fails. The server-side collector runs automatically every 5 minutes because GitHub Actions does not support a shorter scheduled interval. When the page is closed, only that five-minute server-side schedule continues.
 
 ## Data sources
 
