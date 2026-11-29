@@ -41,7 +41,11 @@
       ["RACES TRACKED", g.totalRacesTracked],
       ["UNIQUE RACERS", g.uniquePlayersCount],
       ["TRACKED SINCE", g.trackedSince ? shortDate(g.trackedSince) : "—"],
+      ["CURRENT PLAYERS", rooms.totalPlayers],
+      ["CURRENT ROOMS", rooms.totalRooms],
       ["LEADERBOARD PROFILES", players.totalPlayers],
+      ["LEADERBOARD UPDATED", players.lastUpdated ? ago(players.lastUpdated) : null],
+      ["ROOM SNAPSHOT UPDATED", rooms.lastUpdated ? ago(rooms.lastUpdated) : null],
       ["SUSPICIOUS PROFILES", players.suspiciousPlayers],
       ["ALL-TIME POPULATION PEAK", rooms.peakPlayersAllTime],
       ["TODAY'S POPULATION PEAK", rooms.peakPlayersToday],
@@ -51,7 +55,7 @@
       ["BETA VR MULTIPLIER", state.vrMultipliers && state.vrMultipliers.beta == null ? null : state.vrMultipliers.beta + "×"]
     ];
     const summaryHtml = '<section class="panel meta-archive-panel"><div class="panel-head"><div class="panel-title"><strong>RWFC archive and live snapshot</strong><small>Lifetime race archive alongside current room statistics and leaderboard coverage</small></div><span class="panel-kicker">SOURCE DATA</span></div><div class="panel-body"><div class="meta-archive-grid">' +
-      summary.map(([label, value]) => '<div class="meta-archive-stat"><span>' + esc(label) + '</span><b>' + (value == null ? "—" : label === "TRACKED SINCE" || label.includes("MULTIPLIER") ? esc(value) : fmt(value)) + '</b></div>').join("") +
+      summary.map(([label, value]) => '<div class="meta-archive-stat"><span>' + esc(label) + '</span><b>' + (value == null ? "—" : label === "TRACKED SINCE" || label.includes("UPDATED") || label.includes("MULTIPLIER") ? esc(value) : fmt(value)) + '</b></div>').join("") +
       '</div></div></section>';
     const counts = '<div class="section-spacer"></div><div class="lower-grid">' +
       '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character wins</strong><small>Sorted by total first-place finishes</small></div><span class="panel-kicker">WIN COUNT</span></div><div class="panel-body">' + winCountList(g.topCharactersByWinCount) + '</div></section>' +
@@ -138,12 +142,14 @@
   function ttRecordRows() {
     const records = new Map(safeList(state.ttWorldRecords).map(record => [Number(record.trackId), record.activeWorldRecord || null]));
     const tracks = ttVisibleTracks();
-    if (!tracks.length) return '<tr><td colspan="5" class="muted">No tracks were returned for this category.</td></tr>';
+    if (!tracks.length) return '<tr><td colspan="7" class="muted">No tracks were returned for this category.</td></tr>';
     return tracks.map(track => {
       const record = records.get(Number(track.id));
       return '<tr>' +
         '<td><button class="player-link" data-action="tt-track" data-id="' + fmt(track.id) + '">' + esc(track.name) + '</button> <span class="tag">' + esc(track.category) + '</span></td>' +
+        '<td class="mono">' + fmt(track.courseId) + '</td>' +
         '<td class="mono">' + fmt(track.laps) + '</td>' +
+        '<td>' + (track.supportsGlitch ? '<span class="tag">SUPPORTED</span>' : '<span class="muted">NO</span>') + '</td>' +
         '<td class="mono lime">' + (record ? ttTime(record.finishTimeDisplay) : '<span class="muted">NO RECORD</span>') + '</td>' +
         '<td>' + (record ? esc(record.playerName) : "—") + '</td>' +
         '<td class="mono muted">' + (record ? shortDate(record.dateSet) : "—") + '</td>' +
@@ -209,7 +215,7 @@
         '</form>' +
       '</div></section>' +
       '<div class="section-spacer"></div>' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Track world records</strong><small>Current fastest recorded submissions for every track in the selected category</small></div><span class="panel-kicker">' + esc(filters.cc) + 'CC</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>TRACK / CATEGORY</th><th>LAPS</th><th>WORLD RECORD</th><th>PLAYER</th><th>SET</th></tr></thead><tbody>' + ttRecordRows() + '</tbody></table></div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Track world records</strong><small>Current fastest recorded submissions for every track in the selected category</small></div><span class="panel-kicker">' + esc(filters.cc) + 'CC</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>TRACK / CATEGORY</th><th>COURSE ID</th><th>LAPS</th><th>GLITCH SUPPORT</th><th>WORLD RECORD</th><th>PLAYER</th><th>SET</th></tr></thead><tbody>' + ttRecordRows() + '</tbody></table></div></section>' +
       '<div class="section-spacer"></div>' +
       '<div class="dashboard-grid">' +
         '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>' + esc(trackTitle) + ' // ' + ttModeLabel + '</strong><small>' + (leaderboard ? fmt(leaderboard.totalSubmissions) + ' submitted times' : 'Choose a track above to load the leaderboard') + '</small></div><div class="toolbar">' + (selected ? '<button class="quiet-button" data-action="tt-history" data-id="' + fmt(selected.id) + '">WR HISTORY ↗</button>' : '') + '<button class="quiet-button" data-action="tt-export">EXPORT CSV ↓</button></div></div>' +
