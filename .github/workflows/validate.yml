@@ -44,7 +44,7 @@ jobs:
           ! grep -q 'api.allorigins.win' .github/workflows/wiimmfi-stats.yml
           ! grep -q 'probeHosts' .github/workflows/wiimmfi-stats.yml
           grep -q 'function parseGroupOnlySnapshot' networks.js
-          grep -q 'Query the public endpoints directly on every one-minute page refresh' networks.js
+          grep -q 'Query the IKWFC endpoint directly on each one-minute page refresh' networks.js
           grep -q 'data-page="rooms" data-network="retro"' index.html
           grep -q 'data-page="rooms" data-network="wiimmfi"' index.html
           grep -q 'data-page="rooms" data-network="wiilink"' index.html
