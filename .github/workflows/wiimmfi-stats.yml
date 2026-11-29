@@ -121,21 +121,63 @@ jobs:
             ]);
             return { stats, groups };
           }
+          async function getPublicStatsPage(url) {
+            const controller = new AbortController();
+            const timeout = setTimeout(() => controller.abort(), 10000);
+            try {
+              const response = await fetch(url, {
+                signal: controller.signal,
+                redirect: 'follow',
+                headers: {
+                  'User-Agent': 'rr-stats-public-network-probe/1.0 (+https://github.com/nvd123-YT/rr-stats)',
+                  'Accept': 'text/html, text/plain;q=0.9, */*;q=0.8'
+                }
+              });
+              const body = await response.text();
+              return {
+                ok: response.ok,
+                status: response.status,
+                contentType: response.headers.get('content-type') || '',
+                finalUrl: response.url,
+                body: response.ok ? body.slice(0, 30000) : '',
+                error: response.ok ? null : 'HTTP ' + response.status + (body ? ': ' + body.slice(0, 180) : '')
+              };
+            } catch (error) {
+              const cause = error && error.cause;
+              return {
+                ok: false, status: null, contentType: '', finalUrl: url, body: '',
+                error: [
+                  String(error && error.message || error),
+                  cause && cause.code ? 'code=' + cause.code : '',
+                  cause && cause.address ? 'address=' + cause.address : '',
+                  cause && cause.port ? 'port=' + cause.port : '',
+                  cause && cause.message ? 'cause=' + cause.message : ''
+                ].filter(Boolean).join(' · ')
+              };
+            } finally {
+              clearTimeout(timeout);
+            }
+          }
 
           (async () => {
-            const [ikwfc, ninjawfc] = await Promise.all([
+            const [ikwfc, ninjawfc, dawnofthedStatsPage] = await Promise.all([
               collect(['https://ikwfc.xyz/api']),
               // The public NinjaWFC project currently references nas.ninjawfc.com,
               // but the host resolves to a Netgear router certificate rather than
               // a NinjaWFC TLS identity. Keep the verified HTTPS check only; do
               // not downgrade to HTTP or bypass certificate validation.
-              collect(['https://nas.ninjawfc.com/api'])
+              collect(['https://nas.ninjawfc.com/api']),
+              // The Dawnofthed WFC site links its current-player stats page at this
+              // explicit HTTP URL. Collect only the public page; parsing is kept in
+              // the site client after its live markup has been inspected.
+              getPublicStatsPage('http://172.8.199.18:9001/')
             ]);
             const snapshot = {
               schemaVersion: 1,
               fetchedAt: new Date().toISOString(),
               collector: 'GitHub Actions',
-              instances: { ikwfc, ninjawfc }
+              instances: { ikwfc, ninjawfc },
+              dawnofthed: { statsPage: dawnofthedStatsPage }
             };
             fs.writeFileSync('wfc-instances-snapshot.json', JSON.stringify(snapshot, null, 2) + '\n');
             console.log(JSON.stringify({
@@ -147,6 +189,17 @@ jobs:
               ninjawfc: {
                 stats: { ok: ninjawfc.stats.ok, status: ninjawfc.stats.status, bytes: ninjawfc.stats.body.length, url: ninjawfc.stats.url, error: ninjawfc.stats.error },
                 groups: { ok: ninjawfc.groups.ok, status: ninjawfc.groups.status, bytes: ninjawfc.groups.body.length, url: ninjawfc.groups.url, error: ninjawfc.groups.error }
+              },
+              dawnofthed: {
+                statsPage: {
+                  ok: dawnofthedStatsPage.ok,
+                  status: dawnofthedStatsPage.status,
+                  contentType: dawnofthedStatsPage.contentType,
+                  finalUrl: dawnofthedStatsPage.finalUrl,
+                  bytes: dawnofthedStatsPage.body.length,
+                  preview: dawnofthedStatsPage.body.slice(0, 1600),
+                  error: dawnofthedStatsPage.error
+                }
               }
             }, null, 2));
           })().catch(error => { console.error(error); process.exit(1); });
