@@ -1453,7 +1453,11 @@ async function retryTrackAnalyticsPages(profile, requestId) {
 }
 async function retryTrackProfileAnalytics() {
   const profile = state.trackProfile;
-  if (!profile || !profile.analytics || !profile.analytics.failedPages.length) return;
+  if (!profile || !profile.analytics) return;
+  if (!profile.analytics.failedPages.length) {
+    await loadTrackProfilePage(1, undefined, true);
+    return;
+  }
   const requestId = ++state.trackAnalyticsRequestId;
   profile.analyticsRequestId = requestId;
   profile.analytics.status = "loading";
@@ -1574,9 +1578,9 @@ function renderTrackProfile() {
     : analytics.status === "complete"
       ? '<section class="track-profile-scan-status complete"><div class="track-profile-scan-head"><strong>FULL-HISTORY SCAN COMPLETE</strong><span>100%</span></div><div class="track-profile-scan-meter"><i style="width:100%"></i></div><span>' + esc(scanDetail) + ' · All character, vehicle, racer, winner, engine-class and activity totals below use the complete matching history.</span></section>'
       : analytics.status === "partial"
-        ? '<section class="track-profile-scan-status partial"><div class="track-profile-scan-head"><strong>FULL-HISTORY SCAN INCOMPLETE</strong><span>' + pagePercent + '%</span></div><div class="track-profile-scan-meter"><i style="width:' + pagePercent + '%"></i></div><span>' + esc(scanDetail) + ' · ' + fmt(analytics.failedPages.length) + ' pages failed or the returned race count did not match. These totals are partial, not final.</span>' + (analytics.failedPages.length ? '<button class="secondary-button track-scan-retry" type="button" data-action="track-scan-retry">RETRY MISSING PAGES</button>' : '') + '</section>'
+        ? '<section class="track-profile-scan-status partial"><div class="track-profile-scan-head"><strong>FULL-HISTORY SCAN INCOMPLETE</strong><span>' + pagePercent + '%</span></div><div class="track-profile-scan-meter"><i style="width:' + pagePercent + '%"></i></div><span>' + esc(scanDetail) + ' · ' + fmt(analytics.failedPages.length) + ' pages failed or the returned race count did not match. These totals are partial, not final.</span>' + '<button class="secondary-button track-scan-retry" type="button" data-action="track-scan-retry">' + (analytics.failedPages.length ? "RETRY MISSING PAGES" : "RESCAN FULL HISTORY") + '</button>' + '</section>'
         : analytics.status === "error"
-          ? '<section class="track-profile-scan-status partial"><strong>TRACK ANALYTICS COULD NOT LOAD</strong><span>' + esc(scanDetail) + '</span></section>'
+          ? '<section class="track-profile-scan-status partial"><strong>TRACK ANALYTICS COULD NOT LOAD</strong><span>' + esc(scanDetail) + '</span><button class="secondary-button track-scan-retry" type="button" data-action="track-scan-retry">RETRY TRACK SCAN</button></section>'
           : "";
   const scanFailureNote = analytics.failedPages && analytics.failedPages.length
     ? '<div class="track-profile-scan-failures">Failed pages: ' + esc(analytics.failedPages.map(item => item.page).join(", ")) + '</div>'
