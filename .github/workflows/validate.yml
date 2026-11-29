@@ -59,6 +59,11 @@ jobs:
           grep -q 'async function refreshCosmosWfc' networks.js
           grep -q 'https://api.cosmos-wfc.com/api' .github/workflows/wiimmfi-stats.yml
           grep -q 'data-network="cosmoswfc"' index.html
+          grep -q 'data-network="altwfc"' index.html
+          grep -q 'function parseAltWfcSnapshot' networks.js
+          grep -q 'async function refreshAltWfc' networks.js
+          grep -q 'http://zwei.moe:9001/' networks.js
+          grep -q 'altwfc: {' .github/workflows/wiimmfi-stats.yml
           grep -q 'Query the IKWFC endpoint directly on each one-minute page refresh' networks.js
           grep -q 'data-page="rooms" data-network="retro"' index.html
           grep -q 'data-page="rooms" data-network="wiimmfi"' index.html
