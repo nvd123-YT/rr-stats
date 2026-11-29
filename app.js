@@ -33,6 +33,7 @@ const state = {
   raceProfileRequestId: 0,
   trackProfile: null,
   trackProfileRequestId: 0,
+  trackAnalyticsRequestId: 0,
   playerProfile: null,
   playerProfileRequestId: 0,
   favorites: loadFavorites(),
@@ -106,7 +107,7 @@ function updateTimeRangeControls() {
   } else if (state.view === "race-profile") {
     hint.textContent = "Full finishing order and participant details from the RWFC race archive.";
   } else if (state.view === "track-profile") {
-    hint.textContent = selectedRangeLabel() + " · race history and sampled track analytics.";
+    hint.textContent = selectedRangeLabel() + " · full-history track analytics and paginated race history.";
   } else if (state.view === "players") {
     hint.textContent = selectedRangeLabel() + " · profile history follows this range; leaderboard ratings are current.";
   } else {
@@ -142,7 +143,7 @@ async function applySelectedTimeRange(nextRange) {
   }
 
   if (state.view === "track-profile" && state.trackProfile) {
-    await loadTrackProfilePage(1);
+    await loadTrackProfilePage(1, undefined, true);
     if (requestId !== state.timeRangeRequestId) return;
     if (toolbar) toolbar.setAttribute("aria-busy", "false");
     updateTimeRangeControls();
@@ -1275,34 +1276,180 @@ function renderRaceProfile() {
 function trackProfileQuery(profile, page) {
   const query = new URLSearchParams();
   query.set("courseId", String(profile.courseId));
-  const days = selectedDays();
-  if (days) {
-    const to = new Date();
-    const from = new Date(to.getTime() - days * 86400000);
-    query.set("from", from.toISOString());
-    query.set("to", to.toISOString());
-  }
+  if (profile.from) query.set("from", profile.from);
+  if (profile.to) query.set("to", profile.to);
   query.set("page", String(page || 1));
   query.set("pageSize", "50");
   return query.toString();
 }
+function resetTrackProfileRange(profile) {
+  profile.range = state.timeRange;
+  const days = selectedDays();
+  const to = new Date();
+  const from = days ? new Date(to.getTime() - days * 86400000) : null;
+  profile.from = from ? from.toISOString() : "";
+  profile.to = days ? to.toISOString() : "";
+}
+function createTrackAnalytics(totalPages, totalCount) {
+  return {
+    status: "loading",
+    totalPages: Math.max(1, Number(totalPages) || 1),
+    totalCount: Math.max(0, Number(totalCount) || 0),
+    pagesLoaded: 0,
+    racesProcessed: 0,
+    participantRows: 0,
+    namedCharacterRows: 0,
+    namedVehicleRows: 0,
+    racers: new Set(),
+    characters: new Map(),
+    vehicles: new Map(),
+    winners: new Map(),
+    daily: new Map(),
+    cc150: 0,
+    cc200: 0,
+    failedPages: [],
+    startedAt: Date.now(),
+    completedAt: null
+  };
+}
+function addTrackAnalyticsRaces(analytics, races) {
+  safeList(races).forEach(race => {
+    analytics.racesProcessed++;
+    const participants = safeList(race.participants);
+    analytics.participantRows += participants.length;
+    participants.forEach(player => {
+      const identity = player.profileId || player.friendCode || player.name;
+      if (identity) analytics.racers.add(String(identity).toLowerCase());
+      if (player.characterName) {
+        analytics.namedCharacterRows++;
+        analytics.characters.set(player.characterName, (analytics.characters.get(player.characterName) || 0) + 1);
+      }
+      if (player.vehicleName) {
+        analytics.namedVehicleRows++;
+        analytics.vehicles.set(player.vehicleName, (analytics.vehicles.get(player.vehicleName) || 0) + 1);
+      }
+    });
+    if (Number(race.engineClassId) === 2) analytics.cc150++;
+    if (Number(race.engineClassId) === 1) analytics.cc200++;
+    const winner = participants.find(player => Number(player.finishPos) === 1);
+    if (winner) {
+      const winnerKey = String(winner.profileId || winner.friendCode || winner.name || "unknown").toLowerCase();
+      let winnerEntry = analytics.winners.get(winnerKey);
+      if (!winnerEntry) {
+        winnerEntry = {
+          name: winner.name || winner.friendCode || "Unknown racer",
+          pid: winner.profileId || "",
+          friendCode: winner.friendCode || "",
+          count: 0
+        };
+        analytics.winners.set(winnerKey, winnerEntry);
+      }
+      winnerEntry.count++;
+    }
+    if (race.timestamp) {
+      const date = new Date(race.timestamp);
+      if (!Number.isNaN(date.getTime())) {
+        const day = date.toISOString().slice(0, 10);
+        analytics.daily.set(day, (analytics.daily.get(day) || 0) + 1);
+      }
+    }
+  });
+}
+function trackAnalyticsIsCurrent(profile, requestId) {
+  return state.trackProfile === profile && state.trackAnalyticsRequestId === requestId;
+}
+function renderTrackAnalyticsProgress(profile) {
+  if (state.view === "track-profile" && state.trackProfile === profile) renderView();
+}
+async function fetchTrackAnalyticsPage(profile, page) {
+  const path = "/racestats/races?" + trackProfileQuery(profile, page);
+  try {
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try {
+        const response = await api(path);
+        return normalizePage(response);
+      } catch (error) {
+        if (attempt === 1) throw error;
+        await new Promise(resolve => setTimeout(resolve, 350));
+      }
+    }
+    throw new Error("Unable to load race archive page " + page);
+  } finally {
+    // The full scan can touch hundreds of pages. Do not retain every response
+    // in the short-lived API cache after its aggregates have been calculated.
+    apiResponseCache.delete("json:" + path);
+  }
+}
+async function scanTrackProfileHistory(profile, requestId, firstPage) {
+  if (!trackAnalyticsIsCurrent(profile, requestId)) return;
+  const analytics = profile.analytics = createTrackAnalytics(profile.totalPages, profile.totalCount);
+  addTrackAnalyticsRaces(analytics, firstPage);
+  analytics.pagesLoaded = 1;
+  renderTrackAnalyticsProgress(profile);
+
+  const concurrency = 4;
+  for (let first = 2; first <= analytics.totalPages; first += concurrency) {
+    if (!trackAnalyticsIsCurrent(profile, requestId)) return;
+    const pageNumbers = [];
+    for (let page = first; page < first + concurrency && page <= analytics.totalPages; page++) {
+      pageNumbers.push(page);
+    }
+    const results = await Promise.all(pageNumbers.map(async page => {
+      try {
+        return { page, result: await fetchTrackAnalyticsPage(profile, page), error: null };
+      } catch (error) {
+        return { page, result: null, error: String(error && error.message || error) };
+      }
+    }));
+    if (!trackAnalyticsIsCurrent(profile, requestId)) return;
+    results.sort((a, b) => a.page - b.page).forEach(item => {
+      if (item.result) {
+        addTrackAnalyticsRaces(analytics, item.result.items);
+        analytics.pagesLoaded++;
+      } else {
+        analytics.failedPages.push({ page: item.page, error: item.error });
+      }
+    });
+    renderTrackAnalyticsProgress(profile);
+  }
+
+  if (!trackAnalyticsIsCurrent(profile, requestId)) return;
+  analytics.completedAt = Date.now();
+  analytics.status = analytics.failedPages.length === 0 && analytics.pagesLoaded === analytics.totalPages &&
+    analytics.racesProcessed === analytics.totalCount ? "complete" : "partial";
+  renderTrackAnalyticsProgress(profile);
+}
 async function openTrackProfile(courseId, trackName, returnView) {
   const numericCourseId = Number(courseId);
   if (!Number.isFinite(numericCourseId)) return;
-  const requestId = ++state.trackProfileRequestId;
-  state.trackProfile = {
+  ++state.trackAnalyticsRequestId;
+  const profile = state.trackProfile = {
     courseId: numericCourseId, trackName: trackName || courseDisplayName(null, numericCourseId),
     returnView: returnView || state.view || "meta", loading: true, error: "",
-    races: [], totalCount: 0, currentPage: 1, totalPages: 1, currentPageSize: 50
+    races: [], totalCount: 0, currentPage: 1, totalPages: 1, currentPageSize: 50,
+    from: "", to: "", range: state.timeRange, analytics: null, analyticsRequestId: 0
   };
+  resetTrackProfileRange(profile);
   setView("track-profile");
-  await loadTrackProfilePage(1, requestId);
+  await loadTrackProfilePage(1, ++state.trackProfileRequestId, true);
 }
-async function loadTrackProfilePage(page, suppliedRequestId) {
+async function loadTrackProfilePage(page, suppliedRequestId, restartAnalytics) {
   const profile = state.trackProfile;
   if (!profile) return;
   const requestId = suppliedRequestId || ++state.trackProfileRequestId;
   const targetPage = Math.max(1, Number(page) || 1);
+  let analyticsRequestId = 0;
+  if (restartAnalytics) {
+    resetTrackProfileRange(profile);
+    analyticsRequestId = ++state.trackAnalyticsRequestId;
+    profile.analyticsRequestId = analyticsRequestId;
+    profile.analytics = {
+      status: "loading", totalPages: 1, totalCount: 0, pagesLoaded: 0,
+      racesProcessed: 0, participantRows: 0, namedCharacterRows: 0, namedVehicleRows: 0,
+      racers: new Set(), characters: new Map(), vehicles: new Map(), winners: new Map(),
+      daily: new Map(), cc150: 0, cc200: 0, failedPages: [], startedAt: Date.now(), completedAt: null
+    };
+  }
   profile.loading = true;
   profile.error = "";
   if (state.view === "track-profile") renderView();
@@ -1313,9 +1460,18 @@ async function loadTrackProfilePage(page, suppliedRequestId) {
     profile.races = result.items; profile.totalCount = result.totalCount;
     profile.currentPage = result.currentPage; profile.totalPages = result.totalPages;
     profile.currentPageSize = 50;
+    if (restartAnalytics && trackAnalyticsIsCurrent(profile, analyticsRequestId)) {
+      profile.analytics = createTrackAnalytics(result.totalPages, result.totalCount);
+      void scanTrackProfileHistory(profile, analyticsRequestId, result.items);
+    }
   } catch (error) {
     if (state.trackProfile !== profile || state.trackProfileRequestId !== requestId) return;
     profile.error = String(error && error.message || error);
+    if (restartAnalytics && trackAnalyticsIsCurrent(profile, analyticsRequestId)) {
+      profile.analytics.status = "error";
+      profile.analytics.completedAt = Date.now();
+      profile.analytics.error = profile.error;
+    }
   } finally {
     if (state.trackProfile === profile && state.trackProfileRequestId === requestId) {
       profile.loading = false;
@@ -1327,42 +1483,31 @@ function renderTrackProfile() {
   const profile = state.trackProfile;
   if (!profile) return '<div class="empty-state">Select a track from Meta to open its track dossier.</div>';
   const sample = safeList(profile.races);
-  const participants = sample.flatMap(race => safeList(race.participants));
-  const racers = new Set(), characters = new Map(), vehicles = new Map(), winners = new Map(), daily = new Map();
-  let cc150 = 0, cc200 = 0, characterRows = 0, vehicleRows = 0;
-  participants.forEach(player => {
-    const key = player.profileId || player.friendCode || player.name;
-    if (key) racers.add(String(key));
-    if (player.characterName) {
-      characterRows++;
-      characters.set(player.characterName, (characters.get(player.characterName) || 0) + 1);
-    }
-    if (player.vehicleName) {
-      vehicleRows++;
-      vehicles.set(player.vehicleName, (vehicles.get(player.vehicleName) || 0) + 1);
-    }
-  });
-  sample.forEach(race => {
-    if (Number(race.engineClassId) === 2) cc150++;
-    if (Number(race.engineClassId) === 1) cc200++;
-    const winner = safeList(race.participants).find(player => Number(player.finishPos) === 1);
-    if (winner && winner.name) winners.set(winner.name, (winners.get(winner.name) || 0) + 1);
-    if (race.timestamp) {
-      const date = new Date(race.timestamp);
-      if (!Number.isNaN(date.getTime())) {
-        const day = date.toISOString().slice(0, 10);
-        daily.set(day, (daily.get(day) || 0) + 1);
-      }
-    }
-  });
+  const analytics = profile.analytics || createTrackAnalytics(profile.totalPages, profile.totalCount);
+  const complete = analytics.status === "complete";
+  const finished = analytics.status === "partial";
+  const loadingScan = analytics.status === "loading";
+  const statsScope = complete ? "FULL TRACK HISTORY" : finished ? "INCOMPLETE FULL-HISTORY SCAN" : "SCAN IN PROGRESS";
+  const statsRaces = analytics.racesProcessed || 0;
+  const pagePercent = analytics.totalPages > 0 ? Math.min(100, Math.round(analytics.pagesLoaded / analytics.totalPages * 100)) : 0;
+  const rangeDenomLabel = complete ? "full-history named character records" : "named character records scanned so far";
+  const vehicleDenomLabel = complete ? "full-history named vehicle records" : "named vehicle records scanned so far";
+  const winsDenomLabel = complete ? "all races in this track history" : "races scanned so far";
   const ranked = map => Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
-  const rankPanel = (title, subtitle, entries, suffix, denominator, denominatorLabel) =>
+  const winnerEntries = Array.from(analytics.winners.values())
+    .sort((a, b) => b.count - a.count).slice(0, 8)
+    .map(winner => [winner.name, winner.count, winner]);
+  const rankPanel = (title, subtitle, entries, suffix, denominator, denominatorLabel, linkEntries) =>
     '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>' + esc(title) + '</strong><small>' + esc(subtitle) + '</small></div></div><div class="panel-body">' +
-    (entries.length ? '<div class="rank-list">' + entries.map(([name, count], index) => {
+    (entries.length ? '<div class="rank-list">' + entries.map((entry, index) => {
+      const name = entry[0], count = entry[1], extra = entry[2];
       const share = Number(denominator) > 0 ? (Number(count) / Number(denominator) * 100).toFixed(1) + '% of ' + denominatorLabel : "";
-      return '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") + '</span><span class="rank-name">' + esc(name) + '</span><span class="rank-value">' + fmt(count) + (suffix || "") + (share ? '<div class="subnote">' + esc(share) + '</div>' : "") + '</span></div>';
-    }).join("") + '</div>' : '<div class="empty-state">NO SAMPLE DATA RETURNED</div>') + '</div></section>';
-  const activity = Array.from(daily.entries()).sort((a, b) => a[0].localeCompare(b[0]))
+      const nameMarkup = linkEntries && extra
+        ? playerButton({ pid: extra.pid, friendCode: extra.friendCode, name })
+        : esc(name);
+      return '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") + '</span><span class="rank-name">' + nameMarkup + '</span><span class="rank-value">' + fmt(count) + (suffix || "") + (share ? '<div class="subnote">' + esc(share) + '</div>' : "") + '</span></div>';
+    }).join("") + '</div>' : '<div class="empty-state">NO HISTORY DATA RETURNED</div>') + '</div></section>';
+  const activity = Array.from(analytics.daily.entries()).sort((a, b) => a[0].localeCompare(b[0]))
     .map(([day, raceCount]) => ({ dayName: day, raceCount }));
   const historyRows = sample.map(race => {
     const winner = safeList(race.participants).find(player => Number(player.finishPos) === 1);
@@ -1373,28 +1518,43 @@ function renderTrackProfile() {
   }).join("");
   const backLabel = profile.returnView === "player-profile" ? "PLAYER PROFILE" : profile.returnView === "race-profile" ? "RACE PROFILE" : "META";
   const subtitle = selectedRangeLabel() + " · " + fmt(profile.totalCount) + " matching races";
-  const breakdownNote = 'The ' + fmt(profile.totalCount) + ' figure is the full matching race archive. Character and vehicle counts below use only page ' + fmt(profile.currentPage) + ' (' + fmt(sample.length) + ' races, ' + fmt(characterRows) + ' named character records and ' + fmt(vehicleRows) + ' named vehicle records). They are not all-time totals for this track.';
+  const scanDetail = analytics.status === "error"
+    ? "The first archive page could not be loaded. " + (analytics.error || profile.error || "")
+    : fmt(analytics.pagesLoaded) + " / " + fmt(analytics.totalPages) + " pages · " + fmt(analytics.racesProcessed) + " / " + fmt(profile.totalCount) + " races processed";
+  const scanStatus = analytics.status === "loading"
+    ? '<section class="track-profile-scan-status"><div class="track-profile-scan-head"><strong>SCANNING EVERY TRACK RACE</strong><span>' + pagePercent + '%</span></div><div class="track-profile-scan-meter"><i style="width:' + pagePercent + '%"></i></div><span>' + esc(scanDetail) + ' · Four requests at a time; this can take a little while for large archives.</span></section>'
+    : analytics.status === "complete"
+      ? '<section class="track-profile-scan-status complete"><div class="track-profile-scan-head"><strong>FULL-HISTORY SCAN COMPLETE</strong><span>100%</span></div><div class="track-profile-scan-meter"><i style="width:100%"></i></div><span>' + esc(scanDetail) + ' · All character, vehicle, racer, winner, engine-class and activity totals below use the complete matching history.</span></section>'
+      : analytics.status === "partial"
+        ? '<section class="track-profile-scan-status partial"><div class="track-profile-scan-head"><strong>FULL-HISTORY SCAN INCOMPLETE</strong><span>' + pagePercent + '%</span></div><div class="track-profile-scan-meter"><i style="width:' + pagePercent + '%"></i></div><span>' + esc(scanDetail) + ' · ' + fmt(analytics.failedPages.length) + ' pages failed or the returned race count did not match. These totals are partial, not final.</span></section>'
+        : analytics.status === "error"
+          ? '<section class="track-profile-scan-status partial"><strong>TRACK ANALYTICS COULD NOT LOAD</strong><span>' + esc(scanDetail) + '</span></section>'
+          : "";
+  const scanFailureNote = analytics.failedPages && analytics.failedPages.length
+    ? '<div class="track-profile-scan-failures">Failed pages: ' + esc(analytics.failedPages.map(item => item.page).join(", ")) + '</div>'
+    : "";
+  const rankScope = complete ? "full history" : "scanned records so far";
   return '<div class="player-profile-toolbar"><button class="secondary-button" type="button" data-action="track-profile-back">← BACK TO ' + backLabel + '</button><span class="subnote">TRACK DOSSIER · COURSE ID ' + fmt(profile.courseId) + '</span></div>' +
     '<section class="panel track-profile-hero"><div><div class="detail-kicker">RETRO WFC TRACK HISTORY</div><h2>' + esc(courseDisplayName(profile.trackName, profile.courseId)) + '</h2><div class="player-profile-subline">' + esc(subtitle) + '</div></div><div class="track-profile-total"><span>RACES RECORDED</span><strong>' + fmt(profile.totalCount) + '</strong><small>' + selectedRangeLabel() + '</small></div></section>' +
     (profile.error ? '<div class="notice">' + esc(profile.error) + '</div>' : "") +
     (profile.loading ? '<section class="panel"><div class="loading-state"><span class="loader"></span> Loading track race history…</div></section>' : "") +
+    scanStatus + scanFailureNote +
     '<section class="player-profile-section"><div class="stat-pills">' +
-      '<div class="stat-pill"><b>' + fmt(profile.totalCount) + '</b><span>' + esc(selectedRangeLabel()) + ' RACES</span></div>' +
-      '<div class="stat-pill"><b>' + fmt(racers.size) + '</b><span>UNIQUE RACERS IN PAGE SAMPLE</span></div>' +
-      '<div class="stat-pill"><b>' + fmt(participants.length) + '</b><span>PARTICIPANT RECORDS IN SAMPLE</span></div>' +
-      '<div class="stat-pill"><b>' + fmt(cc150) + '</b><span>150CC RACES IN SAMPLE</span></div>' +
-      '<div class="stat-pill"><b>' + fmt(cc200) + '</b><span>200CC RACES IN SAMPLE</span></div>' +
-    '</div><div class="track-profile-sample-note"><strong>PAGE-SAMPLE BREAKDOWN — NOT FULL-ARCHIVE USAGE</strong><span>' + esc(breakdownNote) + '</span></div></section>' +
+      '<div class="stat-pill"><b>' + fmt(analytics.racers.size) + '</b><span>UNIQUE RACERS · ' + esc(complete ? "FULL HISTORY" : "SCANNED SO FAR") + '</span></div>' +
+      '<div class="stat-pill"><b>' + fmt(analytics.participantRows) + '</b><span>PARTICIPANT RECORDS · ' + esc(complete ? "FULL HISTORY" : "SCANNED SO FAR") + '</span></div>' +
+      '<div class="stat-pill"><b>' + fmt(analytics.cc150) + '</b><span>150CC RACES · ' + esc(complete ? "FULL HISTORY" : "SCANNED SO FAR") + '</span></div>' +
+      '<div class="stat-pill"><b>' + fmt(analytics.cc200) + '</b><span>200CC RACES · ' + esc(complete ? "FULL HISTORY" : "SCANNED SO FAR") + '</span></div>' +
+    '</div><div class="track-profile-scan-caption"><strong>' + statsScope + '</strong><span>' + fmt(statsRaces) + ' race records processed out of ' + fmt(profile.totalCount) + ' matching races. Counts below are ' + esc(complete ? "computed across the full archive." : "provisional until the scan completes.") + '</span></div></section>' +
     '<section class="player-profile-section"><div class="dashboard-grid">' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Race activity by day · page sample</strong><small>' + fmt(sample.length) + ' loaded race records · UTC dates</small></div></div><div class="panel-body">' + barChart(activity, "dayName", "raceCount") + '</div></section>' +
-      rankPanel("Character usage · page sample", fmt(characterRows) + ' named character rows; share is of this page only', ranked(characters), "", characterRows, "named character rows") +
-      rankPanel("Vehicle usage · page sample", fmt(vehicleRows) + ' named vehicle rows; share is of this page only', ranked(vehicles), "", vehicleRows, "named vehicle rows") +
-      rankPanel("Race wins · page sample", 'First-place finishes in ' + fmt(sample.length) + ' loaded races', ranked(winners), " WINS", sample.length, "sample races") +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Race activity by day · ' + esc(complete ? "full archive" : "scan so far") + '</strong><small>' + fmt(statsRaces) + ' loaded race records · UTC dates</small></div></div><div class="panel-body">' + barChart(activity, "dayName", "raceCount") + '</div></section>' +
+      rankPanel("Character usage · " + (complete ? "full history" : "scan so far"), fmt(analytics.namedCharacterRows) + ' named character rows; share is of ' + rankScope, ranked(analytics.characters), "", analytics.namedCharacterRows, rangeDenomLabel) +
+      rankPanel("Vehicle usage · " + (complete ? "full history" : "scan so far"), fmt(analytics.namedVehicleRows) + ' named vehicle rows; share is of ' + rankScope, ranked(analytics.vehicles), "", analytics.namedVehicleRows, vehicleDenomLabel) +
+      rankPanel("Race wins · " + (complete ? "full history" : "scan so far"), 'First-place finishes in ' + fmt(statsRaces) + ' processed races', winnerEntries, " WINS", statsRaces, winsDenomLabel, true) +
     '</div></section>' +
     '<section class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Recorded race history</strong><small>' + subtitle + ' · page ' + profile.currentPage + ' of ' + Math.max(1, profile.totalPages) + ' · 50 per page</small></div><span class="panel-kicker">RACE ARCHIVE</span></div>' +
       '<div class="table-wrap"><table class="data-table"><thead><tr><th>DATE</th><th>RACE</th><th>ENGINE</th><th>RACERS</th><th>WINNER</th><th>MODE</th><th>ROOM</th></tr></thead><tbody>' +
       (historyRows || '<tr><td colspan="7" class="muted">No races were returned for this track and time range.</td></tr>') +
-      '</tbody></table></div><div class="table-actions"><span class="subnote">Showing ' + fmt(sample.length) + ' of ' + fmt(profile.totalCount) + ' matching races</span><div class="pagination">' +
+      '</tbody></table></div><div class="table-actions"><span class="subnote">Showing ' + fmt(sample.length) + ' of ' + fmt(profile.totalCount) + ' matching races on this history page</span><div class="pagination">' +
       '<button type="button" data-action="track-race-page" data-page="' + Math.max(1, profile.currentPage - 1) + '"' + (profile.currentPage <= 1 || profile.loading ? " disabled" : "") + '>‹</button>' +
       '<span>PAGE ' + profile.currentPage + ' / ' + Math.max(1, profile.totalPages) + '</span>' +
       '<button type="button" data-action="track-race-page" data-page="' + Math.min(profile.totalPages, profile.currentPage + 1) + '"' + (profile.currentPage >= profile.totalPages || profile.loading ? " disabled" : "") + '>›</button>' +
