@@ -399,3 +399,92 @@ body{
   color:#bbd0ff;background:rgba(111,156,233,.12);
   border:1px solid rgba(134,173,255,.28);font:10px var(--mono)
 }
+
+
+/* Full-page player dossier */
+.player-profile-toolbar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin:0 0 14px;
+}
+.player-profile-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  padding:22px 24px;margin-bottom:14px;
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(98,215,232,.12),transparent 42%),
+    linear-gradient(135deg,rgba(27,44,72,.98),rgba(14,24,42,.98));
+}
+.player-profile-identity{display:flex;align-items:center;gap:18px;min-width:0}
+.player-profile-mii{
+  width:88px;height:88px;flex:0 0 88px;object-fit:cover;
+  border-radius:18px;background:#172943;border:1px solid rgba(134,173,255,.3);
+  box-shadow:0 9px 28px rgba(0,0,0,.2);
+}
+.player-profile-mii-empty{
+  display:grid;place-items:center;color:#a9c5ff;font:800 27px var(--display);
+}
+.player-profile-identity h2{
+  margin:5px 0 7px;font:800 clamp(24px,4vw,36px) var(--sans);
+  letter-spacing:-1.2px;color:#edf4ff;overflow-wrap:anywhere;
+}
+.player-profile-subline{
+  color:#91a6c5;font:10px var(--mono);line-height:1.7;overflow-wrap:anywhere;
+}
+.player-profile-hero-vr{
+  flex:0 0 auto;text-align:right;padding-left:18px;border-left:1px solid rgba(143,169,214,.2);
+}
+.player-profile-hero-vr span,.player-profile-hero-vr small{
+  display:block;color:#91a6c5;font:9px var(--mono);letter-spacing:.7px;
+}
+.player-profile-hero-vr strong{
+  display:block;margin:4px 0;color:#a9c5ff;font:850 clamp(28px,5vw,42px) var(--sans);
+  letter-spacing:-1.5px;
+}
+.player-profile-hero-vr small{font-size:10px}
+.player-profile-nav{
+  position:sticky;top:0;z-index:5;display:flex;gap:7px;flex-wrap:wrap;
+  padding:10px;margin:0 0 16px;border:1px solid rgba(117,151,207,.2);
+  border-radius:12px;background:rgba(8,15,27,.94);backdrop-filter:blur(12px);
+}
+.player-profile-nav a{
+  color:#9bbcff;text-decoration:none;padding:8px 11px;border-radius:8px;
+  font:700 9px var(--mono);letter-spacing:.55px;
+  background:rgba(111,156,233,.08);border:1px solid transparent;
+}
+.player-profile-nav a:hover{color:#e5efff;border-color:#789fe4;background:rgba(111,156,233,.17)}
+.player-profile-section{scroll-margin-top:80px;margin-bottom:16px}
+.player-profile-section>.panel{margin-bottom:14px}
+.player-profile-section .dashboard-grid{margin-bottom:14px}
+.player-profile-vr-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:14px;
+}
+.player-profile-vr-summary>div{
+  min-width:0;padding:12px;background:#0c1729;border:1px solid rgba(143,169,214,.14);border-radius:9px;
+}
+.player-profile-vr-summary span{display:block;color:#91a6c5;font:9px var(--mono);letter-spacing:.55px}
+.player-profile-vr-summary b{display:block;margin-top:6px;color:#e5efff;font:750 18px var(--sans);overflow-wrap:anywhere}
+.player-profile-vr-chart{
+  height:128px;display:flex;align-items:flex-end;gap:2px;padding:10px 6px;margin:8px 0 14px;
+  border:1px solid rgba(143,169,214,.13);border-radius:9px;
+  background:linear-gradient(180deg,rgba(98,215,232,.04),rgba(14,24,42,.45));
+  overflow:hidden;
+}
+.player-profile-vr-chart i{
+  flex:1 1 0;min-width:2px;max-width:12px;height:3px;border-radius:3px 3px 0 0;
+  background:linear-gradient(0deg,#4773bb,#70ddec);opacity:.9;
+}
+.player-profile-section .stat-pills{margin-bottom:14px}
+.player-profile-section .data-table{min-width:760px}
+.player-profile-section .table-actions{padding:12px 15px}
+.player-profile-toolbar .secondary-button,.player-profile-toolbar .quiet-button{white-space:nowrap}
+.player-profile-section .panel-head{gap:12px}
+.player-profile-section .panel-body{min-width:0}
+@media(max-width:700px){
+  .player-profile-hero{align-items:flex-start;flex-direction:column;padding:17px}
+  .player-profile-identity{gap:12px}
+  .player-profile-mii{width:64px;height:64px;flex-basis:64px;border-radius:13px}
+  .player-profile-hero-vr{text-align:left;border-left:0;border-top:1px solid rgba(143,169,214,.2);padding:12px 0 0;width:100%}
+  .player-profile-nav{position:static}
+  .player-profile-vr-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .player-profile-toolbar{align-items:stretch}
+  .player-profile-toolbar button{flex:1 1 auto}
+}
