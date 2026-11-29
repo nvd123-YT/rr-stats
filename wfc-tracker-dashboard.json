@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-29T08:32:36.120Z",
+  "fetchedAt": "2026-11-29T08:34:11.245Z",
   "dashboardUrl": "https://compounds-power-temperature-monitors.trycloudflare.com/d/add765l/kart-game-tracker",
   "responses": {
     "dashboardApi": {
@@ -770,5 +770,301 @@
         "datasource"
       ]
     }
-  ]
+  ],
+  "datasourceDescriptors": [
+    {
+      "id": 8,
+      "name": "influxdb-1",
+      "uid": "bg3tavknki9dsb",
+      "type": "influxdb",
+      "url": "http://localhost:8086",
+      "access": "proxy",
+      "database": "",
+      "isDefault": false,
+      "jsonData": {
+        "httpMode": "POST",
+        "organization": "gay sex inc",
+        "pdcInjected": false,
+        "timeInterval": "10",
+        "version": "Flux"
+      }
+    },
+    {
+      "id": 4,
+      "name": "yesoreyeram-infinity-datasource",
+      "uid": "eg3ptkj41iozkf",
+      "type": "yesoreyeram-infinity-datasource",
+      "url": "__IGNORE_URL__",
+      "access": "proxy",
+      "database": "",
+      "isDefault": false,
+      "jsonData": {
+        "global_queries": [],
+        "pdcInjected": false,
+        "timeoutInSeconds": 15
+      }
+    }
+  ],
+  "liveMeasurementData": {
+    "ok": true,
+    "status": 200,
+    "error": null,
+    "series": {
+      "gaywfc_players": {
+        "label": "WolfLink",
+        "state": "populated",
+        "error": null,
+        "frames": [
+          {
+            "name": "gaywfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "active",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "http://jensen-whose.tun.ply.gg:2161/api/stats"
+                },
+                "values": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "gaywfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "online",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "http://jensen-whose.tun.ply.gg:2161/api/stats"
+                },
+                "values": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "limitlinkwfc_players": {
+        "label": "LimitLink WFC",
+        "state": "populated",
+        "error": null,
+        "frames": [
+          {
+            "name": "limitlinkwfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "active",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "http://wfc.blazico.nl/api/stats"
+                },
+                "values": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "limitlinkwfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "online",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "http://wfc.blazico.nl/api/stats"
+                },
+                "values": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "vanzawfc_players": {
+        "label": "VanzaWFC",
+        "state": "populated",
+        "error": null,
+        "frames": [
+          {
+            "name": "vanzawfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "active",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "https://api.vanzakart.net/api/stats"
+                },
+                "values": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "vanzawfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "online",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "https://api.vanzakart.net/api/stats"
+                },
+                "values": [
+                  0
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "obliteratewfc_players": {
+        "label": "OBLITERATE WFC",
+        "state": "populated",
+        "error": null,
+        "frames": [
+          {
+            "name": "obliteratewfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "active",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "http://a45c44cd.nip.io/api/stats"
+                },
+                "values": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "name": "obliteratewfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "online",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "http://a45c44cd.nip.io/api/stats"
+                },
+                "values": [
+                  3
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "ikwfc_players": {
+        "label": "MushroomWFC / IKWFC",
+        "state": "populated",
+        "error": null,
+        "frames": [
+          {
+            "name": "ikwfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "active",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "http://mk.thf-mods.com/api/stats"
+                },
+                "values": [
+                  0
+                ]
+              }
+            ]
+          },
+          {
+            "name": "ikwfc_players",
+            "fields": [
+              {
+                "name": "Time",
+                "labels": null,
+                "values": [
+                  1795941240000
+                ]
+              },
+              {
+                "name": "online",
+                "labels": {
+                  "host": "ps4arch",
+                  "url": "http://mk.thf-mods.com/api/stats"
+                },
+                "values": [
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
 }
