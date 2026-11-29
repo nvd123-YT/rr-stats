@@ -26,6 +26,7 @@ jobs:
         run: |
           node --check app-fixes.js
           node --check scripts/probe-external-tt.mjs
+          node --check scripts/inspect-wfc-tracker.mjs
           grep -q 'external-tt-data.json' app-fixes.js
           grep -q 'ttExternalSource' app-fixes.js
           grep -q 'Community time-trial leaderboards' app-fixes.js

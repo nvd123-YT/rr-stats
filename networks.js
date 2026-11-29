@@ -952,7 +952,7 @@
         throw new Error(directError);
       }
       parsed.updatedAt = new Date().toISOString();
-      parsed.url = key === "ikwfc" ? IKWFC_STATUS_URL : key === "newwfc" ? "https://newwfc.xyz/mkw/" : "http://www.ninjawfc.com/stats.html";
+      parsed.url = key === "ikwfc" ? IKWFC_STATUS_URL : key === "newwfc" ? "https://newwfc.xyz/mkw/" : baseUrl;
       networkState[key] = parsed;
       return;
     } catch (error) {
