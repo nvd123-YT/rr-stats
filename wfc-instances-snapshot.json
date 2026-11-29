@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T07:04:54.909Z",
+  "fetchedAt": "2026-11-29T07:05:56.253Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -141,6 +141,99 @@
         "finalUrl": "https://dawnofthedwfc.de:9001/",
         "body": "",
         "error": "fetch failed · code=ENOTFOUND · cause=getaddrinfo ENOTFOUND dawnofthedwfc.de"
+      }
+    },
+    "portalAsset": {
+      "ok": true,
+      "status": 200,
+      "contentType": "application/javascript",
+      "finalUrl": "http://172.8.199.18/assets/index-CbQIbWK6.js",
+      "bytes": 12000,
+      "error": null,
+      "strings": [
+        "./room-tile-DtbjrCT7.js",
+        "),l(!1)},[e]);let m=e?M(e.room)===",
+        ",{room_id:e.room.id,identifier:N(e.player),reason:a.trim(),blacklist_open_host:m&&s});c.success(",
+        ",e?j(e.player):",
+        ",children:e?.room.id}),",
+        ",e?M(e.room):",
+        "&&!!n.pid&&!!n.rights?.private_room_kick&&M(e)===",
+        ")!==String(n.pid)&&!!N(t)}function bt(e,t,n){let r=fe(n);return!!n&&!!e.id&&oe(e,n)&&!(t.pid&&r.has(String(t.pid)))&&!!N(t)}function xt({stats:e}){let t=Object.entries(e).filter(([e])=>e!==",
+        ").map(([e,t])=>({game:e,...t})).sort((e,t)=>t.online-e.online).slice(0,5),n=Math.max(1,...t.map(e=>e.online));return t.length?(0,z.jsx)(",
+        ",children:[e.online,",
+        "})]})]}),(0,z.jsx)(gt,{value:e.online/n*100,className:"
+      ],
+      "contexts": [
+        {
+          "token": "/api",
+          "excerpt": "1),[f,p]=(0,R.useState)(!1);(0,R.useEffect)(()=>{o(``),l(!1)},[e]);let m=e?M(e.room)===`private`:!1;async function g(i){if(i.preventDefault(),e&&a.trim()){p(!0);try{let i=await r(`/api/panel/my/kick`,{room_id:e.room.id,identifier:N(e.player),reason:a.trim(),blacklist_open_host:m&&s});c.success(`Kick sent to ${j(e.player)}`,{description:i?.open_host_block?`Open Host blacklist updated.`:void 0}),n(),t()}catch(e){c.error(b(e))}finally{p(!1)}}}return(0,z.jsx)(u,{open:!!e,onOpenChange:e=>!e&&t(),chil"
+        }
+      ]
+    },
+    "portalPaths": {
+      "apiStats": {
+        "ok": true,
+        "status": 200,
+        "contentType": "application/json",
+        "finalUrl": "http://172.8.199.18/api/stats?game=mariokartwii",
+        "body": "{\"global\":{\"online\":1,\"active\":1,\"groups\":1},\"mariokartwii\":{\"online\":1,\"active\":1,\"groups\":1}}",
+        "error": null
+      },
+      "apiGroups": {
+        "ok": true,
+        "status": 200,
+        "contentType": "application/json",
+        "finalUrl": "http://172.8.199.18/api/groups?game=mariokartwii",
+        "body": "[{\"id\":\"CNNJGY\",\"game\":\"mariokartwii\",\"created\":\"2026-11-29T07:03:46.394526Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"1000000050\",\"name\":\"no name\",\"state\":\"waiting_for_course_selection\",\"conn_map\":\"\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4820-3633-7202\",\"ev\":\"5026\",\"eb\":\"5000\"}}}]",
+        "error": null
+      },
+      "apiStatus": {
+        "ok": false,
+        "status": 404,
+        "contentType": "text/html",
+        "finalUrl": "http://172.8.199.18/api/status",
+        "body": "",
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
+      },
+      "apiOnline": {
+        "ok": false,
+        "status": 404,
+        "contentType": "text/html",
+        "finalUrl": "http://172.8.199.18/api/online",
+        "body": "",
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
+      },
+      "apiRooms": {
+        "ok": false,
+        "status": 404,
+        "contentType": "text/html",
+        "finalUrl": "http://172.8.199.18/api/rooms",
+        "body": "",
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
+      },
+      "status": {
+        "ok": false,
+        "status": 404,
+        "contentType": "text/html",
+        "finalUrl": "http://172.8.199.18/status",
+        "body": "",
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
+      },
+      "stats": {
+        "ok": false,
+        "status": 404,
+        "contentType": "text/html",
+        "finalUrl": "http://172.8.199.18/stats",
+        "body": "",
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
+      },
+      "health": {
+        "ok": false,
+        "status": 404,
+        "contentType": "text/html",
+        "finalUrl": "http://172.8.199.18/health",
+        "body": "",
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
       }
     }
   }
