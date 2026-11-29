@@ -43,8 +43,13 @@ jobs:
           grep -Fq '$$(".nav-tab").forEach' app.js
           grep -q 'function renderRaceProfile' app.js
           grep -q 'function renderTrackProfile' app.js
-          grep -q 'PAGE-SAMPLE BREAKDOWN — NOT FULL-ARCHIVE USAGE' app.js
-          grep -q 'named character rows' app.js
+          grep -q 'async function scanTrackProfileHistory' app.js
+          grep -q 'function createTrackAnalytics' app.js
+          grep -q 'const concurrency = 4' app.js
+          grep -q 'FULL-HISTORY SCAN COMPLETE' app.js
+          grep -q 'RETRY MISSING PAGES' app.js
+          grep -q 'data-action="track-scan-retry"' app.js
+          grep -q 'track-profile-scan-meter' styles.css
           grep -q 'function loadTrackProfilePage' app.js
           grep -q 'data-action="open-track-record"' app.js
           grep -q 'data-action="track-race-page"' app.js
