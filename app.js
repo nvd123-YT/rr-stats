@@ -29,6 +29,8 @@ const state = {
   leaderboardFilters: { search: "", sortBy: "rank", ascending: true, activeDays: "", vehicleFilter: "" },
   selectedPlayer: null,
   selectedRace: null,
+  raceProfile: null,
+  raceProfileRequestId: 0,
   playerProfile: null,
   favorites: loadFavorites(),
   detailedAnalytics: (() => { try { return localStorage.getItem("rrstats-detailed-analytics") === "true"; } catch (_) { return false; } })(),
@@ -98,6 +100,8 @@ function updateTimeRangeControls() {
     hint.textContent = "This source displays live or lifetime records; its feed does not support historical range filtering.";
   } else if (state.view === "player-profile") {
     hint.textContent = selectedRangeLabel() + " · player races, performance and VR history; online bests and badges remain lifetime.";
+  } else if (state.view === "race-profile") {
+    hint.textContent = "Full finishing order and participant details from the RWFC race archive.";
   } else if (state.view === "players") {
     hint.textContent = selectedRangeLabel() + " · profile history follows this range; leaderboard ratings are current.";
   } else {
@@ -132,7 +136,7 @@ async function applySelectedTimeRange(nextRange) {
     return;
   }
 
-  if (state.view === "players" || state.view === "networks" || state.view === "time-trials") {
+  if (state.view === "players" || state.view === "race-profile" || state.view === "networks" || state.view === "time-trials") {
     if (toolbar) toolbar.setAttribute("aria-busy", "false");
     updateTimeRangeControls();
     return;
@@ -424,9 +428,22 @@ function roomCard(room, index) {
   }).join("");
   return '<article class="room-card"><div class="room-card-top"><div><div class="room-id">' + esc(id) + '</div><div class="room-type">' + esc(room.type || room.roomType || "ROOM") + ' · ' + (room.created ? "OPENED " + ago(room.created) : "ACTIVE") + '</div></div><div class="room-count">' + players.length + ' / 12</div></div><div class="room-track">' + esc(track) + '</div><div class="room-tags">' + tags.join("") + (room.averageVR != null ? '<span class="tag">' + fmt(Math.round(room.averageVR)) + ' AVG VR</span>' : "") + '</div><details class="room-players"><summary class="subnote">VIEW PLAYERS / ' + players.length + '</summary>' + (playerRows || '<div class="subnote">No player detail available.</div>') + '</details></article>';
 }
+function raceDetailButton(race, label) {
+  const value = race || {};
+  return '<button class="race-link" type="button" data-action="open-race-record"' +
+    ' data-room-id="' + esc(value.roomId || "") + '"' +
+    ' data-race-number="' + esc(value.raceNumber == null ? "" : value.raceNumber) + '"' +
+    ' data-timestamp="' + esc(value.timestamp || "") + '"' +
+    ' data-course-id="' + esc(value.courseId == null ? "" : value.courseId) + '"' +
+    ' data-engine-class-id="' + esc(value.engineClassId == null ? "" : value.engineClassId) + '"' +
+    ' data-track-name="' + esc(value.trackName || "") + '"' +
+    ' data-game-mode="' + esc(value.gameMode || "") + '"' +
+    ' data-is-public="' + esc(value.isPublic == null ? "" : value.isPublic) + '">' +
+    esc(label) + '</button>';
+}
 function raceRow(race, index) {
   const participants = safeList(race.participants);
-  return '<tr><td class="mono muted">' + dateTime(race.timestamp) + '</td><td><button class="race-link" data-action="open-race" data-index="' + index + '">' + esc(courseDisplayName(race.trackName, race.courseId)) + '</button></td><td class="mono">' + esc(race.roomId || "—") + ' <span class="muted">#' + fmt(race.raceNumber) + '</span></td><td class="mono">' + engineClassLabel(race.engineClassId) + '</td><td>' + participants.length + '</td><td class="muted">' + esc(race.gameMode || "—") + '</td></tr>';
+  return '<tr><td class="mono muted">' + dateTime(race.timestamp) + '</td><td>' + raceDetailButton(race, courseDisplayName(race.trackName, race.courseId)) + '</td><td class="mono">' + esc(race.roomId || "—") + ' · ' + raceDetailButton(race, "RACE #" + fmt(race.raceNumber)) + '</td><td class="mono">' + engineClassLabel(race.engineClassId) + '</td><td>' + participants.length + '</td><td class="muted">' + esc(race.gameMode || "—") + '</td></tr>';
 }
 function raceTable(items, emptyMessage) {
   if (!items.length) return '<div class="empty-state">' + esc(emptyMessage || "NO RACE RESULTS FOUND") + '</div>';
@@ -465,7 +482,7 @@ function renderRooms() {
 function renderRaces() {
   const f = state.raceFilters;
   const trackOptions = analyticsItems(state.globalStats && state.globalStats.allPlayedTracks, 100).map(track => '<option value="' + esc(track.courseId) + '"' + (String(f.courseId || "") === String(track.courseId) ? " selected" : "") + '>' + esc(courseDisplayName(track.name || track.trackName, track.courseId)) + '</option>').join("");
-  return '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Race archive</strong><small>Search ' + selectedRangeLabel().toLowerCase() + ' race results · ${state.detailedAnalytics ? "50" : "25"} races per page</small></div><button class="quiet-button" data-action="export-races">EXPORT CURRENT PAGE ↓</button></div><div class="panel-body"><form id="raceFilterForm"><div class="filter-grid"><div class="filter-field"><label for="raceRoom">ROOM ID</label><input class="filter-control" id="raceRoom" name="roomId" placeholder="e.g. YRAVOQ" value="' + esc(f.roomId || "") + '"></div><div class="filter-field"><label for="raceFc">PLAYER FRIEND CODE</label><input class="filter-control" id="raceFc" name="friendCode" placeholder="0000-0000-0000" value="' + esc(f.friendCode || "") + '"></div><div class="filter-field"><label for="raceTrack">TRACK</label><select class="filter-control" id="raceTrack" name="courseId"><option value="">All tracks</option>' + trackOptions + '</select></div><div class="filter-field"><label for="raceCc">ENGINE CLASS</label><select class="filter-control" id="raceCc" name="engineClassId"><option value="">All classes</option><option value="2"' + (String(f.engineClassId || "") === "2" ? " selected" : "") + '>150cc</option><option value="1"' + (String(f.engineClassId || "") === "1" ? " selected" : "") + '>200cc</option></select></div><div class="filter-field"><label for="raceFrom">FROM DATE</label><input class="filter-control" type="date" id="raceFrom" name="from" value="' + esc(f.from || "") + '"></div><div class="filter-field"><label for="raceTo">TO DATE</label><input class="filter-control" type="date" id="raceTo" name="to" value="' + esc(f.to || "") + '"></div><div class="filter-actions"><button class="secondary-button" type="reset">CLEAR</button><button class="primary-button" type="submit">SEARCH RACES ↗</button></div></div></form></div><div id="raceResults">' + raceTable(state.races, "LOADING RACE RESULTS") + '</div><div class="table-actions"><span class="subnote">' + fmt(state.raceTotal) + ' matching race records</span><div class="pagination"><button data-action="race-page" data-page="' + Math.max(1, state.racePage - 1) + '"' + (state.racePage <= 1 ? " disabled" : "") + '>‹</button><span>PAGE ' + state.racePage + ' / ' + Math.max(1, state.racePages) + '</span><button data-action="race-page" data-page="' + Math.min(state.racePages, state.racePage + 1) + '"' + (state.racePage >= state.racePages ? " disabled" : "") + '>›</button></div></div></section>';
+  return '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Race archive</strong><small>Search ' + selectedRangeLabel().toLowerCase() + ' race results · ' + (state.detailedAnalytics ? "50" : "25") + ' races per page</small></div><button class="quiet-button" data-action="export-races">EXPORT CURRENT PAGE ↓</button></div><div class="panel-body"><form id="raceFilterForm"><div class="filter-grid"><div class="filter-field"><label for="raceRoom">ROOM ID</label><input class="filter-control" id="raceRoom" name="roomId" placeholder="e.g. YRAVOQ" value="' + esc(f.roomId || "") + '"></div><div class="filter-field"><label for="raceFc">PLAYER FRIEND CODE</label><input class="filter-control" id="raceFc" name="friendCode" placeholder="0000-0000-0000" value="' + esc(f.friendCode || "") + '"></div><div class="filter-field"><label for="raceTrack">TRACK</label><select class="filter-control" id="raceTrack" name="courseId"><option value="">All tracks</option>' + trackOptions + '</select></div><div class="filter-field"><label for="raceCc">ENGINE CLASS</label><select class="filter-control" id="raceCc" name="engineClassId"><option value="">All classes</option><option value="2"' + (String(f.engineClassId || "") === "2" ? " selected" : "") + '>150cc</option><option value="1"' + (String(f.engineClassId || "") === "1" ? " selected" : "") + '>200cc</option></select></div><div class="filter-field"><label for="raceFrom">FROM DATE</label><input class="filter-control" type="date" id="raceFrom" name="from" value="' + esc(f.from || "") + '"></div><div class="filter-field"><label for="raceTo">TO DATE</label><input class="filter-control" type="date" id="raceTo" name="to" value="' + esc(f.to || "") + '"></div><div class="filter-actions"><button class="secondary-button" type="reset">CLEAR</button><button class="primary-button" type="submit">SEARCH RACES ↗</button></div></div></form></div><div id="raceResults">' + raceTable(state.races, "LOADING RACE RESULTS") + '</div><div class="table-actions"><span class="subnote">' + fmt(state.raceTotal) + ' matching race records</span><div class="pagination"><button data-action="race-page" data-page="' + Math.max(1, state.racePage - 1) + '"' + (state.racePage <= 1 ? " disabled" : "") + '>‹</button><span>PAGE ' + state.racePage + ' / ' + Math.max(1, state.racePages) + '</span><button data-action="race-page" data-page="' + Math.min(state.racePages, state.racePage + 1) + '"' + (state.racePage >= state.racePages ? " disabled" : "") + '>›</button></div></div></section>';
 }
 function renderPlayers() {
   const f = state.leaderboardFilters;
@@ -526,9 +543,10 @@ function rateList(items) {
 }
 function setView(view) {
   state.view = view;
-  $$(".nav-tab").forEach(button => button.classList.toggle("active", button.dataset.view === (view === "player-profile" ? "players" : view)));
+  $(".nav-tab").forEach(button => button.classList.toggle("active", button.dataset.view === (view === "player-profile" ? "players" : view === "race-profile" ? "races" : view)));
   const headings = {
     overview: ["GLOBAL NETWORK // LIVE INTELLIGENCE", "The grid, <em>right now.</em>", "Combined live Mario Kart Wii population, plus deep Retro WFC race and player analytics."],
+    "race-profile": ["RETRO WFC // RACE DOSSIER", "One race, <em>every result.</em>", "Full finishing order, player profiles, character and vehicle setups, and race metadata."],
     rooms: ["RETRO WFC // ROOM SCANNER", "Find your <em>next room.</em>", "Live Retro WFC rooms, player VR / BR, room status and current course."],
     races: ["RETRO WFC // RACE LOGS", "Every race, <em>on record.</em>", "Search Retro WFC results by room, player, track, engine class or date."],
     players: ["RETRO WFC // VR RANKINGS", "Know the <em>competition.</em>", "Browse Retro WFC player VR, recent movement and full player histories."],
@@ -550,6 +568,7 @@ function renderView() {
   else if (state.view === "races") root.innerHTML = renderRaces();
   else if (state.view === "players") root.innerHTML = renderPlayers();
   else if (state.view === "player-profile") root.innerHTML = renderPlayerProfile();
+  else if (state.view === "race-profile") root.innerHTML = renderRaceProfile();
   else if (state.view === "meta") root.innerHTML = renderMeta();
   else if (state.view === "networks") {
     root.innerHTML = window.rrNetworkStats && typeof window.rrNetworkStats.render === "function"
@@ -1014,14 +1033,14 @@ function renderPlayerProfile() {
 
   const raceRows = races.map(race =>
     '<tr><td>' + dateTime(race.timestamp) +
-    '</td><td>' + esc(courseDisplayName(race.trackName, race.courseId)) +
-    '</td><td class="mono">' + (race.finishPos == null ? "—" : "#" + fmt(race.finishPos)) +
+    '</td><td>' + raceDetailButton(race, courseDisplayName(race.trackName, race.courseId)) +
+    '</td><td class="mono">' + (race.finishPos == null ? "—" : Number(race.finishPos) === 0 ? "DNF" : "#" + fmt(race.finishPos)) +
     '</td><td>' + esc(race.characterName || "—") +
     '</td><td>' + esc(race.vehicleName || "—") +
     '</td><td class="mono">' + esc(race.finishTimeDisplay || "—") +
     '</td><td class="mono">' + fmt(race.playerCount) +
-    '</td><td><span class="mono">' + esc(race.roomId || "—") + '</span> <span class="muted">#' + fmt(race.raceNumber) +
-    '</span></td><td>' + esc(race.gameMode || "—") + '</td></tr>'
+    '</td><td>' + raceDetailButton(race, "RACE #" + fmt(race.raceNumber)) +
+    '</td><td>' + esc(race.gameMode || "—") + '</td></tr>'
   ).join("");
 
   const onlineBestRows = profile.onlineBests.map(best =>
@@ -1139,28 +1158,173 @@ function renderPlayerProfile() {
       '</tbody></table></div></section></section>';
 }
 
+function renderRaceProfile() {
+  const dossier = state.raceProfile;
+  if (!dossier) return '<div class="empty-state">Select a race to open its full dossier.</div>';
+  if (dossier.loading) return '<section class="panel"><div class="loading-state"><span class="loader"></span> Loading the complete race result and participant details…</div></section>';
+  const race = dossier.race || {};
+  const participants = safeList(race.participants).slice().sort((a, b) => {
+    const ap = Number(a.finishPos) || 0, bp = Number(b.finishPos) || 0;
+    if (ap === 0 && bp !== 0) return 1;
+    if (bp === 0 && ap !== 0) return -1;
+    return ap - bp;
+  });
+  const winner = participants.find(player => Number(player.finishPos) === 1);
+  const winnerName = winner
+    ? playerButton({ pid: winner.profileId, friendCode: winner.friendCode, name: winner.name || winner.friendCode || "Unknown racer" })
+    : "—";
+  const winnerTime = winner && winner.finishTimeDisplay ? winner.finishTimeDisplay : "—";
+  const rows = participants.map(player => {
+    const pid = player.profileId || player.pid || player.playerId || "";
+    const friendCode = player.friendCode || player.fc || "";
+    const name = player.name || player.displayName || friendCode || "Unknown racer";
+    const playerName = pid || friendCode ? playerButton({ pid, friendCode, name }) : esc(name);
+    const finish = Number(player.finishPos) === 0 ? '<span class="muted">DNF</span>' : "#" + fmt(player.finishPos);
+    return '<tr><td class="mono lime">' + finish + '</td><td>' + playerName +
+      '</td><td class="mono">' + esc(friendCode || "—") +
+      '</td><td>' + esc(player.characterName || "—") +
+      '</td><td>' + esc(player.vehicleName || "—") +
+      '</td><td class="mono">' + esc(player.finishTimeDisplay || "—") +
+      '</td><td class="mono">' + fmt(player.framesIn1st) + '</td></tr>';
+  }).join("");
+  const publicLabel = race.isPublic == null ? "NOT REPORTED" : race.isPublic ? "PUBLIC" : "PRIVATE";
+  const mode = race.gameMode || "—";
+  const backView = dossier.returnView || "races";
+  const backLabel = backView === "player-profile" ? "PLAYER PROFILE" :
+    backView === "overview" ? "OVERVIEW" :
+    backView === "meta" ? "META" :
+    backView === "rooms" ? "ROOMS" : "RACES";
+  const raceNumber = race.raceNumber == null ? "—" : fmt(race.raceNumber);
+  const participantCount = participants.length || (race.playerCount == null ? 0 : Number(race.playerCount));
+  return '<div class="player-profile-toolbar"><button class="secondary-button" type="button" data-action="race-profile-back">← BACK TO ' + backLabel + '</button><span class="subnote">RWFC HISTORICAL RACE RESULT</span></div>' +
+    '<section class="panel race-profile-hero"><div class="race-profile-identity"><div class="detail-kicker">RACE DOSSIER // ROOM ' + esc(race.roomId || "—") + '</div>' +
+      '<h2>' + esc(courseDisplayName(race.trackName, race.courseId)) + '</h2>' +
+      '<div class="player-profile-subline">' + dateTime(race.timestamp) + ' · ROOM ' + esc(race.roomId || "—") + ' · RACE #' + raceNumber + '</div>' +
+      '<div class="player-profile-subline">' + engineClassLabel(race.engineClassId) + ' · ' + esc(mode) + ' · ' + publicLabel + '</div>' +
+    '</div><div class="race-profile-winner"><span>RACE WINNER</span><strong>' + winnerName + '</strong><small>' + esc(winnerTime) + '</small></div></section>' +
+    '<nav class="player-profile-nav race-profile-nav"><a href="#race-overview">OVERVIEW</a><a href="#race-results">FINISHING ORDER</a><a href="#race-metadata">RACE DATA</a></nav>' +
+    (dossier.error ? '<div class="notice">' + esc(dossier.error) + '</div>' : "") +
+    '<section id="race-overview" class="player-profile-section"><div class="stat-pills">' +
+      '<div class="stat-pill"><b>' + fmt(participantCount) + '</b><span>PARTICIPANTS</span></div>' +
+      '<div class="stat-pill"><b>' + engineClassLabel(race.engineClassId) + '</b><span>ENGINE CLASS</span></div>' +
+      '<div class="stat-pill"><b>#' + raceNumber + '</b><span>RACE NUMBER</span></div>' +
+      '<div class="stat-pill"><b>' + publicLabel + '</b><span>ROOM VISIBILITY</span></div>' +
+      '<div class="stat-pill"><b>' + fmt(race.courseId) + '</b><span>COURSE ID</span></div>' +
+    '</div></section>' +
+    '<section id="race-results" class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Complete finishing order</strong><small>' + fmt(participants.length) + ' returned participant records · finishers first, DNFs last</small></div><span class="panel-kicker">RACE RESULTS</span></div>' +
+      '<div class="table-wrap"><table class="data-table"><thead><tr><th>PLACE</th><th>PLAYER PROFILE</th><th>FRIEND CODE</th><th>CHARACTER</th><th>VEHICLE</th><th>FINISH TIME</th><th>FRAMES IN 1ST</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="7" class="muted">No participant detail was returned for this race.</td></tr>') +
+      '</tbody></table></div></section></section>' +
+    '<section id="race-metadata" class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Race metadata</strong><small>Values shown only when supplied by the public RWFC result archive</small></div><span class="panel-kicker">SOURCE DATA</span></div><div class="panel-body"><div class="player-profile-vr-summary">' +
+      '<div><span>DATE / TIME</span><b>' + dateTime(race.timestamp) + '</b></div>' +
+      '<div><span>ROOM ID</span><b>' + esc(race.roomId || "—") + '</b></div>' +
+      '<div><span>RACE NUMBER</span><b>' + raceNumber + '</b></div>' +
+      '<div><span>TRACK</span><b>' + esc(courseDisplayName(race.trackName, race.courseId)) + '</b></div>' +
+      '<div><span>ENGINE CLASS</span><b>' + engineClassLabel(race.engineClassId) + '</b></div>' +
+      '<div><span>GAME MODE</span><b>' + esc(mode) + '</b></div>' +
+      '<div><span>ROOM VISIBILITY</span><b>' + publicLabel + '</b></div>' +
+      '<div><span>PARTICIPANT RECORDS</span><b>' + fmt(participants.length) + '</b></div>' +
+    '</div></div></section></section>';
+}
+
 function historyArray(data) {
   if (Array.isArray(data)) return data;
   if (!data || typeof data !== "object") return [];
   return safeList(data.history || data.items || data.entries || data.points || data.data);
 }
+function buildRaceProfileQuery(race, includeTime) {
+  const query = new URLSearchParams();
+  if (race.roomId) query.set("roomId", String(race.roomId));
+  if (race.raceNumber != null && race.raceNumber !== "") query.set("raceNumber", String(race.raceNumber));
+  if (race.courseId != null && race.courseId !== "") query.set("courseId", String(race.courseId));
+  if (race.engineClassId != null && race.engineClassId !== "") query.set("engineClassId", String(race.engineClassId));
+  const timestamp = race.timestamp ? new Date(race.timestamp).getTime() : NaN;
+  if (includeTime && Number.isFinite(timestamp)) {
+    query.set("from", new Date(timestamp - 10 * 60 * 1000).toISOString());
+    query.set("to", new Date(timestamp + 10 * 60 * 1000).toISOString());
+  }
+  query.set("page", "1");
+  query.set("pageSize", "50");
+  return query.toString();
+}
+
+function closestRaceMatch(items, seed) {
+  const candidates = safeList(items).filter(item =>
+    String(item.roomId || "") === String(seed.roomId || "") &&
+    Number(item.raceNumber) === Number(seed.raceNumber) &&
+    (seed.courseId == null || Number(item.courseId) === Number(seed.courseId)) &&
+    (seed.engineClassId == null || Number(item.engineClassId) === Number(seed.engineClassId))
+  );
+  const targetTime = seed.timestamp ? new Date(seed.timestamp).getTime() : NaN;
+  candidates.sort((a, b) => {
+    const at = a.timestamp ? new Date(a.timestamp).getTime() : NaN;
+    const bt = b.timestamp ? new Date(b.timestamp).getTime() : NaN;
+    const ad = Number.isFinite(targetTime) && Number.isFinite(at) ? Math.abs(at - targetTime) : 0;
+    const bd = Number.isFinite(targetTime) && Number.isFinite(bt) ? Math.abs(bt - targetTime) : 0;
+    return ad - bd;
+  });
+  return candidates[0] || null;
+}
+
+async function openRaceRecord(race, returnView) {
+  if (!race) return;
+  const seed = Object.assign({}, race, { participants: safeList(race.participants) });
+  const backTo = returnView || state.view || "races";
+  const requestId = ++state.raceProfileRequestId;
+  const dossier = state.raceProfile = { race: seed, loading: true, error: "", returnView: backTo };
+  state.selectedRace = seed;
+  setView("race-profile");
+  if (!seed.roomId || seed.raceNumber == null || seed.raceNumber === "") {
+    dossier.loading = false;
+    dossier.error = "This race row is missing its room ID or race number, so the full participant record cannot be looked up.";
+    renderView();
+    return;
+  }
+  try {
+    let response = await api("/racestats/races?" + buildRaceProfileQuery(seed, true));
+    let match = closestRaceMatch(getItems(response), seed);
+    if (!match) {
+      response = await api("/racestats/races?" + buildRaceProfileQuery(seed, false));
+      match = closestRaceMatch(getItems(response), seed);
+    }
+    if (requestId !== state.raceProfileRequestId) return;
+    if (match) {
+      dossier.race = match;
+      state.selectedRace = match;
+    } else if (!seed.participants.length) {
+      dossier.error = "The RWFC archive did not return a matching full race record. The player-only summary is shown where available.";
+    } else {
+      dossier.error = "The full archive lookup did not match this row; showing the participant data already included in the race list.";
+    }
+  } catch (error) {
+    if (requestId !== state.raceProfileRequestId) return;
+    dossier.error = seed.participants.length
+      ? "The full archive lookup failed; showing the participant data already included in this race result."
+      : "Could not load the full race record: " + String(error && error.message || error);
+  }
+  if (requestId !== state.raceProfileRequestId) return;
+  dossier.loading = false;
+  renderView();
+}
+
+function raceFromButton(button) {
+  const data = button.dataset;
+  return {
+    roomId: data.roomId || "",
+    raceNumber: data.raceNumber === "" ? null : Number(data.raceNumber),
+    timestamp: data.timestamp || "",
+    courseId: data.courseId === "" ? null : Number(data.courseId),
+    engineClassId: data.engineClassId === "" ? null : Number(data.engineClassId),
+    trackName: data.trackName || "",
+    gameMode: data.gameMode || "",
+    isPublic: data.isPublic === "" ? null : data.isPublic === "true",
+    participants: []
+  };
+}
+
 function openRace(index) {
   const race = state.races[index];
-  if (!race) return;
-  state.selectedRace = race;
-  $("#detailOverlay").hidden = false;
-  document.body.style.overflow = "hidden";
-  const participants = safeList(race.participants).slice().sort((a, b) => Number(a.finishPos) - Number(b.finishPos));
-  const rows = participants.map(player => {
-    const pid = player.profileId || player.pid || player.playerId || "";
-    const friendCode = player.friendCode || player.fc || "";
-    const playerName = player.name || player.displayName || friendCode || "Unknown player";
-    const name = pid || friendCode || playerName !== "Unknown player"
-      ? playerButton({ pid, friendCode, name: playerName })
-      : esc(playerName);
-    return '<tr><td class="mono lime">#' + fmt(player.finishPos) + '</td><td>' + name + '</td><td class="mono">' + esc(player.friendCode || "—") + '</td><td>' + esc(player.characterName || "—") + '</td><td>' + esc(player.vehicleName || "—") + '</td><td class="mono">' + esc(player.finishTimeDisplay || "—") + '</td><td class="mono">' + fmt(player.framesIn1st) + '</td></tr>';
-  }).join("");
-  $("#detailContent").innerHTML = '<div class="detail-head"><div class="detail-kicker">RACE RECORD // ' + esc(race.roomId || "") + '</div><div class="detail-name" id="detailTitle">' + esc(courseDisplayName(race.trackName, race.courseId)) + '</div><div class="detail-sub">' + dateTime(race.timestamp) + ' · ROOM ' + esc(race.roomId || "—") + ' · RACE #' + fmt(race.raceNumber) + '</div></div><div class="stat-pills"><div class="stat-pill"><b>' + participants.length + '</b><span>PARTICIPANTS</span></div><div class="stat-pill"><b>' + engineClassLabel(race.engineClassId) + '</b><span>ENGINE CLASS</span></div><div class="stat-pill"><b>' + fmt(race.courseId) + '</b><span>COURSE ID</span></div><div class="stat-pill"><b>' + esc(race.gameMode || "—") + '</b><span>MODE</span></div></div><section class="detail-section"><h3>Finishing order + character combos</h3><div class="table-wrap"><table class="data-table"><thead><tr><th>PLACE</th><th>PLAYER</th><th>FRIEND CODE</th><th>CHARACTER</th><th>VEHICLE</th><th>TIME</th><th>FRAMES IN 1ST</th></tr></thead><tbody>' + (rows || '<tr><td colspan="7">No participant detail returned.</td></tr>') + '</tbody></table></div></section><section class="detail-section"><h3>Race metadata</h3><div class="subnote">Public room: ' + (race.isPublic == null ? "not reported" : race.isPublic ? "yes" : "no") + ' · Exact finish positions and setup names are provided by the RWFC race-result archive.</div></section>';
+  if (race) openRaceRecord(race, state.view);
 }
 function closeOverlay() {
   $("#detailOverlay").hidden = true;
@@ -1226,7 +1390,11 @@ document.addEventListener("click", event => {
   } else if (action === "player-profile-export") exportPlayerRaceHistory();
   else if (action === "player-profile-export-vr") exportPlayerVRHistory();
   else if (action === "player-race-page") loadPlayerProfileRacePage(Number(button.dataset.page));
-  else if (action === "player-vr-page") {
+  else if (action === "open-race-record") openRaceRecord(raceFromButton(button), state.view);
+  else if (action === "race-profile-back") {
+    const target = state.raceProfile && state.raceProfile.returnView || "races";
+    setView(target);
+  } else if (action === "player-vr-page") {
     if (state.playerProfile) {
       state.playerProfile.vrHistoryPage = Number(button.dataset.page) || 1;
       renderView();
