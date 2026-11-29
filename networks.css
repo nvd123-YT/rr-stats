@@ -32,7 +32,7 @@
 .network-detail{min-height:43px;font-size:10px;color:#91a2ae;line-height:1.55;margin:0 0 12px}
 .network-capabilities{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
 .network-capability{padding:5px 7px;border:1px solid #2f414e;border-radius:4px;font:8px var(--mono);color:#9fb0bb}
-.network-capability.good{border-color:rgba(200,255,77,.22);color:#c8e69b}
+.network-capability.good{border-color:rgba(134,173,255,.22);color:#a9c5ff}
 .network-capability.limited{color:#94a0a9}
 .network-external{display:inline-block;margin-top:16px;padding-top:11px;border-top:1px solid rgba(130,154,171,.13);font:9px var(--mono);letter-spacing:.7px;color:var(--lime)}
 .network-notes{margin-bottom:15px}
