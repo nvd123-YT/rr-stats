@@ -750,7 +750,7 @@
         throw new Error(directError);
       }
       parsed.updatedAt = new Date().toISOString();
-      parsed.url = key === "ikwfc" ? "https://ikwfc.xyz/" : "https://github.com/ImZeraora/NinjaWFC";
+      parsed.url = key === "ikwfc" ? "https://mkwiiki.org/wiki/Insane_Kart_Wii" : "https://github.com/ImZeraora/NinjaWFC";
       networkState[key] = parsed;
       return;
     } catch (error) {
