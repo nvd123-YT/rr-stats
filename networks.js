@@ -17,6 +17,7 @@
     ninjawfc: { name: "NinjaWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking public NinjaWFC groups and stats", updatedAt: null, url: "http://www.ninjawfc.com/stats.html" },
     dawnofthed: { name: "Dawnofthed WFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the public Dawnofthed WFC API snapshot", updatedAt: null, url: "https://dawnofthednetwork.wordpress.com/" },
     newwfc: { name: "NewWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the NewWFC public MKWii API", updatedAt: null, url: "https://newwfc.xyz/mkw/" },
+    cosmoswfc: { name: "Cosmos WFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the Cosmos WFC public API snapshot", updatedAt: null, url: "https://cosmos-wfc.com/" },
     lastAttempt: null,
     busy: false
   };
@@ -750,6 +751,135 @@
     return parsed;
   }
 
+  function parseCosmosWfcSnapshot(snapshot) {
+    const item = snapshot && snapshot.instances && snapshot.instances.cosmoswfc;
+    if (!item) return null;
+    const stats = item.stats || {};
+    const groups = item.groups || {};
+    const fetchedAt = snapshot.fetchedAt || null;
+    let statsPayload = null, groupPayload = [], groupOk = false;
+    if (stats.ok && stats.body) {
+      try { statsPayload = JSON.parse(stats.body); } catch (_) {}
+    }
+    if (groups.ok && groups.body) {
+      try {
+        const value = JSON.parse(groups.body);
+        if (Array.isArray(value)) { groupPayload = value; groupOk = true; }
+      } catch (_) {}
+    }
+    if (!statsPayload || !statsPayload.global || typeof statsPayload.global !== "object") {
+      return {
+        name: "Cosmos WFC", status: "unavailable",
+        onlinePlayers: null, activePlayers: null,
+        onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [],
+        error: stats.error || "Cosmos WFC did not return a valid public global stats object.",
+        detail: "The Cosmos WFC public stats response could not be validated.",
+        updatedAt: fetchedAt, url: "https://cosmos-wfc.com/"
+      };
+    }
+
+    const gameKey = Object.keys(statsPayload).find(key => key.toLowerCase() === "mariokartwii");
+    let parsed = gameKey
+      ? parseWiiLinkSnapshot(statsPayload, groupOk ? groupPayload : [], groupOk)
+      : null;
+
+    if (!parsed && !gameKey && groupOk && groupPayload.length > 0) {
+      parsed = parseGroupOnlySnapshot(
+        groupPayload, "Cosmos WFC",
+        "The API returned no MKWii-specific stats bucket; displaying only its game-filtered room roster.",
+        fetchedAt
+      );
+      if (parsed) parsed.rooms = groupPayload.length;
+    }
+
+    if (!parsed && !gameKey && groupOk && groupPayload.length === 0) {
+      const global = statsPayload.global;
+      const globalOnline = number(global.online);
+      const globalActive = number(global.active);
+      const globalGroups = number(global.groups);
+      if (globalOnline === 0 && globalActive === 0 && globalGroups === 0) {
+        parsed = parseGroupOnlySnapshot([], "Cosmos WFC", null, fetchedAt);
+        if (parsed) {
+          parsed.onlinePlayers = 0;
+          parsed.activePlayers = 0;
+          parsed.onlineSessions = 0;
+          parsed.activeSessions = 0;
+          parsed.rooms = 0;
+          parsed.status = "live";
+          parsed.error = null;
+          parsed.detail = "Cosmos WFC's public API returned zero global sessions and no Mario Kart Wii groups. Its current MKWii population is therefore safely reported as zero.";
+        }
+      }
+    }
+
+    if (!parsed) {
+      return {
+        name: "Cosmos WFC", status: "unavailable",
+        onlinePlayers: null, activePlayers: null,
+        onlineSessions: null, activeSessions: null,
+        rooms: groupOk ? groupPayload.length : null,
+        roomGroups: [],
+        error: !gameKey
+          ? "Cosmos WFC returned only all-game totals, so nonzero global activity cannot be attributed to Mario Kart Wii."
+          : "Cosmos WFC returned an unrecognized Mario Kart Wii stats schema.",
+        detail: "Cosmos WFC is reachable, but the API did not provide a count that can safely be attributed to Mario Kart Wii.",
+        updatedAt: fetchedAt, url: "https://cosmos-wfc.com/"
+      };
+    }
+
+    if (gameKey) {
+      addWfcBreakdowns(
+        parsed, "Cosmos WFC",
+        groupOk ? null : (groups.error || "The public Cosmos group roster feed is unavailable.")
+      );
+      parsed.detail = "Public Cosmos WFC Mario Kart Wii stats and active room/player records.";
+    } else {
+      addWfcBreakdowns(parsed, "Cosmos WFC", parsed.error || null);
+    }
+
+    parsed.name = "Cosmos WFC";
+    parsed.url = "https://cosmos-wfc.com/";
+    parsed.updatedAt = fetchedAt;
+    parsed.sourceUpdatedAt = fetchedAt;
+    const age = fetchedAt ? Date.now() - new Date(fetchedAt).getTime() : Infinity;
+    if (!Number.isFinite(age) || age > INSTANCE_SNAPSHOT_MAX_AGE_MS) {
+      parsed.status = "partial";
+      parsed.error = [parsed.error, "Last server-collected snapshot is stale (" +
+        (Number.isFinite(age) ? Math.round(age / 60000) + " minutes old" : "timestamp missing") + ")."].filter(Boolean).join(" · ");
+    }
+    return parsed;
+  }
+
+  async function refreshCosmosWfc() {
+    try {
+      const snapshot = await fetchInstanceSnapshot();
+      const parsed = parseCosmosWfcSnapshot(snapshot);
+      if (parsed) {
+        networkState.cosmoswfc = parsed;
+        return;
+      }
+      const item = snapshot && snapshot.instances && snapshot.instances.cosmoswfc;
+      const statsError = item && item.stats && item.stats.error;
+      const groupsError = item && item.groups && item.groups.error;
+      networkState.cosmoswfc = Object.assign({}, networkState.cosmoswfc, {
+        status: "unavailable",
+        onlinePlayers: null, activePlayers: null,
+        onlineSessions: null, activeSessions: null,
+        rooms: null, roomGroups: [],
+        error: [statsError, groupsError].filter(Boolean).join(" · ") || "No valid Cosmos WFC snapshot has been published yet.",
+        detail: "Waiting for the collector to read https://api.cosmos-wfc.com/api.",
+        updatedAt: snapshot && snapshot.fetchedAt || null
+      });
+    } catch (error) {
+      networkState.cosmoswfc = Object.assign({}, networkState.cosmoswfc, {
+        status: "unavailable",
+        error: String(error && error.message || error),
+        detail: "The same-origin Cosmos WFC server snapshot could not be loaded.",
+        updatedAt: new Date().toISOString()
+      });
+    }
+  }
+
   async function refreshDawnofthed() {
     try {
       const snapshot = await fetchInstanceSnapshot();
@@ -1056,7 +1186,8 @@
       Object.assign({}, networkState.ikwfc, { key: "ikwfc", url: "https://ikwfc.xyz/" }),
       Object.assign({}, networkState.ninjawfc, { key: "ninjawfc", url: "http://www.ninjawfc.com/stats.html" }),
       Object.assign({}, networkState.dawnofthed, { key: "dawnofthed", url: "https://dawnofthednetwork.wordpress.com/" }),
-      Object.assign({}, networkState.newwfc, { key: "newwfc", url: "https://newwfc.xyz/mkw/" })
+      Object.assign({}, networkState.newwfc, { key: "newwfc", url: "https://newwfc.xyz/mkw/" }),
+      Object.assign({}, networkState.cosmoswfc, { key: "cosmoswfc", url: "https://cosmos-wfc.com/" })
     ];
   }
 
@@ -1108,7 +1239,7 @@
       substats = '<div class="network-substats"><div><b>' + fmt(provider.activePlayers) + '</b><span>ACTIVE PLAYER SLOTS</span></div><div><b>' + fmt(provider.onlineSessions) + '</b><span>ONLINE CONSOLES</span></div></div>';
     }
     return '<article class="network-card">' +
-      '<div class="network-card-head"><div><div class="network-name">' + esc(provider.name) + '</div><div class="network-source">' + esc(provider.key === "retro" ? "RETRO REWIND / RETRO WFC" : provider.key === "wiimmfi" ? "WIIMMFI PROJECT" : provider.key === "wiilink" ? "WIILINK TEAM" : provider.key === "ikwfc" ? "INSANE KART WFC" : provider.key === "ninjawfc" ? "NINJAWFC" : provider.key === "dawnofthed" ? "DAWNOFTHED WFC" : "NEWWFC") + '</div></div>' + statusLabel(provider) + '</div>' +
+      '<div class="network-card-head"><div><div class="network-name">' + esc(provider.name) + '</div><div class="network-source">' + esc(provider.key === "retro" ? "RETRO REWIND / RETRO WFC" : provider.key === "wiimmfi" ? "WIIMMFI PROJECT" : provider.key === "wiilink" ? "WIILINK TEAM" : provider.key === "ikwfc" ? "INSANE KART WFC" : provider.key === "ninjawfc" ? "NINJAWFC" : provider.key === "dawnofthed" ? "DAWNOFTHED WFC" : provider.key === "newwfc" ? "NEWWFC" : "COSMOS WFC") + '</div></div>' + statusLabel(provider) + '</div>' +
       '<div class="network-numbers"><div><span>MKWII PLAYERS ONLINE</span><b>' + fmt(provider.onlinePlayers) + '</b></div><div><span>ACTIVE ROOMS</span><b>' + fmt(provider.rooms) + '</b></div></div>' +
       substats +
       '<p class="network-detail">' + esc(provider.detail || "") + '</p>' +
@@ -1188,7 +1319,7 @@
         '</tbody></table></div></section>'
       : '<section><div class="panel-title"><strong>WiiLink WFC</strong><small>Live activity detail</small></div><div class="empty-state">WiiLink live room details are currently unavailable. ' + esc(wiilink.error || "") + '</div></section>';
 
-    const instanceSections = ["ikwfc", "ninjawfc", "dawnofthed", "newwfc"].map(key => {
+    const instanceSections = ["ikwfc", "ninjawfc", "dawnofthed", "newwfc", "cosmoswfc"].map(key => {
       const provider = networkState[key];
       const rows = (provider.roomGroups || []).map(room => {
         const race = room.race || {};
@@ -1217,7 +1348,7 @@
   let activeSectionPage = null;
 
   function networkPageShell(section, network, body) {
-    const names = { retro: "RETRO WFC", wiimmfi: "WIIMMFI", wiilink: "WIILINK WFC", ikwfc: "IKWFC", ninjawfc: "NINJAWFC", dawnofthed: "DAWNOFTHED WFC", newwfc: "NEWWFC" };
+    const names = { retro: "RETRO WFC", wiimmfi: "WIIMMFI", wiilink: "WIILINK WFC", ikwfc: "IKWFC", ninjawfc: "NINJAWFC", dawnofthed: "DAWNOFTHED WFC", newwfc: "NEWWFC", cosmoswfc: "COSMOS WFC" };
     const heading = networkSectionTitles[section] || ["NETWORK DATA", "Live network telemetry."];
     return '<div class="network-section-heading"><div><div class="network-eyebrow">' +
       esc(names[network] || network.toUpperCase()) + ' // ' + esc(heading[0]) +
@@ -1572,7 +1703,7 @@
       if (section === "races") return renderWiiLinkRacesPage();
       if (section === "meta") return renderWiiLinkMetaPage();
     }
-    if (network === "ikwfc" || network === "ninjawfc" || network === "dawnofthed" || network === "newwfc") {
+    if (network === "ikwfc" || network === "ninjawfc" || network === "dawnofthed" || network === "newwfc" || network === "cosmoswfc") {
       return renderWfcInstanceSection(section, network);
     }
     return networkUnavailable("No public " + (network === "wiimmfi" ? "Wiimmfi" : "WiiLink") + " time-trial feed",
@@ -1692,6 +1823,7 @@
       '<div class="coverage-row"><b>NinjaWFC</b><p>Public room-list endpoint identified in the source repository, but its configured host currently presents an unrelated Netgear router TLS certificate. RR Stats will not bypass certificate verification or send requests to that router.</p></div>' +
       '<div class="coverage-row"><b>Dawnofthed WFC</b><p>Live public MKWii stats and groups are now collected from its status API at the operator-published server address. The feed provides current counts, active room IDs, room types, creation times, player names, friend codes, VS / Battle ELO and connection diagnostics. It does not provide a persistent historical race archive.</p></div>' +
       '<div class="coverage-row"><b>NewWFC</b><p>Integrated from its working HTTPS public API at newwfc.xyz. The collector reads MKWii-specific stats and active groups, while the dashboard shows current rooms, visible player rosters and available VS / Battle ELO. Its public API has no verified historical race-result archive.</p></div>' +
+      '<div class="coverage-row"><b>Cosmos WFC</b><p>Separate Cosmos instance confirmed by the Aurora source domain setting. Its public API is reachable at api.cosmos-wfc.com; when a Mario Kart Wii stats bucket is present, its counts and room/player records are shown. If only all-game totals are returned, RR Stats does not attribute nonzero activity to MKWii. With all-game totals and the MKWii group feed both at zero, the dashboard reports zero safely.</p></div>' +
       '<div class="coverage-row"><b>Cosmos WFC</b><p>Confirmed as a WiiLink WFC-powered service used by Aurora, but a public status/API hostname has not yet been verified. It is not connected until its endpoint can be distinguished from Aurora distribution/download hosting.</p></div>' +
       '<div class="coverage-row"><b>ForgeNet WFC</b><p>A public Mario Kart Wii statistics or room-feed endpoint has not yet been verified. It remains unintegrated rather than guessed from unrelated ForgeNet projects.</p></div>' +
       '<div class="coverage-row"><b>Other/private WFC services</b><p>Private servers and other revival projects can be added when they provide a verifiable Mario Kart Wii-specific status feed. Generic all-game counts and unverified mirrors are intentionally excluded.</p></div>' +
@@ -1751,7 +1883,8 @@
       refreshWfcInstance("ikwfc", "IKWFC", IKWFC_API),
       refreshWfcInstance("ninjawfc", "NinjaWFC", NINJAWFC_API),
       refreshDawnofthed(),
-      refreshWfcInstance("newwfc", "NewWFC", "https://newwfc.xyz/api")
+      refreshWfcInstance("newwfc", "NewWFC", "https://newwfc.xyz/api"),
+      refreshCosmosWfc()
     ]);
     networkState.busy = false;
     if (typeof window.updateMetrics === "function") window.updateMetrics();
