@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": null,
+  "fetchedAt": "2026-11-29T06:44:59.533Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -8,13 +8,15 @@
         "ok": false,
         "status": null,
         "body": "",
-        "error": "Awaiting initial collector run"
+        "error": "https://ikwfc.xyz/api/stats?game=mariokartwii: fetch failed",
+        "url": "https://ikwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": false,
         "status": null,
         "body": "",
-        "error": "Awaiting initial collector run"
+        "error": "https://ikwfc.xyz/api/groups?game=mariokartwii: fetch failed",
+        "url": "https://ikwfc.xyz/api/groups?game=mariokartwii"
       }
     },
     "ninjawfc": {
@@ -22,13 +24,15 @@
         "ok": false,
         "status": null,
         "body": "",
-        "error": "Awaiting initial collector run"
+        "error": "https://nas.ninjawfc.com/api/stats?game=mariokartwii: fetch failed | http://nas.ninjawfc.com/api/stats?game=mariokartwii: fetch failed",
+        "url": "https://nas.ninjawfc.com/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": false,
         "status": null,
         "body": "",
-        "error": "Awaiting initial collector run"
+        "error": "https://nas.ninjawfc.com/api/groups?game=mariokartwii: fetch failed | http://nas.ninjawfc.com/api/groups?game=mariokartwii: fetch failed",
+        "url": "https://nas.ninjawfc.com/api/groups?game=mariokartwii"
       }
     }
   }
