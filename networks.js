@@ -14,7 +14,7 @@
     wiimmfi: { name: "Wiimmfi", onlinePlayers: null, rooms: null, players: [], roomGroups: [], status: "waiting", detail: "Waiting for the public Mario Kart Wii status feed", updatedAt: null },
     wiilink: { name: "WiiLink WFC", onlinePlayers: null, activePlayers: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the public Mario Kart Wii API", updatedAt: null },
     ikwfc: { name: "IKWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking public IKWFC groups and stats", updatedAt: null, url: "https://ikwfc.xyz/" },
-    ninjawfc: { name: "NinjaWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking public NinjaWFC groups and stats", updatedAt: null, url: "https://github.com/ImZeraora/NinjaWFC" },
+    ninjawfc: { name: "NinjaWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking public NinjaWFC groups and stats", updatedAt: null, url: "http://www.ninjawfc.com/stats.html" },
     dawnofthed: { name: "Dawnofthed WFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the public Dawnofthed WFC API snapshot", updatedAt: null, url: "https://dawnofthednetwork.wordpress.com/" },
     newwfc: { name: "NewWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the NewWFC public MKWii API", updatedAt: null, url: "https://newwfc.xyz/mkw/" },
     lastAttempt: null,
@@ -506,8 +506,8 @@
       suspended: rooms.filter(room => room.suspended).length,
       withRace: rooms.filter(room => room.race && Number(room.race.num || 0) > 0).length,
       withHost: rooms.filter(room => !!room.host).length,
-      versus: rooms.filter(room => String(room.region).toLowerCase() === "vs").length,
-      battle: rooms.filter(room => String(room.region).toLowerCase() === "bt").length
+      versus: rooms.filter(room => String(room.region || "").toLowerCase().startsWith("vs")).length,
+      battle: rooms.filter(room => String(room.region || "").toLowerCase().startsWith("bt")).length
     };
     parsed.playerBreakdown = {
       rosterEntries: players.length,
@@ -586,8 +586,8 @@
       suspended: rooms.filter(room => room.suspended).length,
       withRace: rooms.filter(room => room.race && Number(room.race.num || 0) > 0).length,
       withHost: rooms.filter(room => !!room.host).length,
-      versus: rooms.filter(room => String(room.region).toLowerCase() === "vs").length,
-      battle: rooms.filter(room => String(room.region).toLowerCase() === "bt").length
+      versus: rooms.filter(room => String(room.region || "").toLowerCase().startsWith("vs")).length,
+      battle: rooms.filter(room => String(room.region || "").toLowerCase().startsWith("bt")).length
     };
     parsed.playerBreakdown = {
       rosterEntries: players.length,
@@ -645,7 +645,7 @@
     if (!statsPayload && groupOk) {
       const parsed = parseGroupOnlySnapshot(groupPayload, name, stats.error || "The public /stats endpoint did not return data.", fetchedAt);
       if (!parsed) return null;
-      parsed.url = key === "ikwfc" ? "https://mkwiiki.org/wiki/Insane_Kart_Wii" : key === "newwfc" ? "https://newwfc.xyz/mkw/" : "https://github.com/ImZeraora/NinjaWFC";
+      parsed.url = key === "ikwfc" ? "https://mkwiiki.org/wiki/Insane_Kart_Wii" : key === "newwfc" ? "https://newwfc.xyz/mkw/" : "http://www.ninjawfc.com/stats.html";
       const age = fetchedAt ? Date.now() - new Date(fetchedAt).getTime() : Infinity;
       if (age > INSTANCE_SNAPSHOT_MAX_AGE_MS) {
         parsed.status = "partial";
@@ -800,7 +800,7 @@
     if (key === "ninjawfc") {
       if (snapshotParsed) {
         networkState[key] = Object.assign({}, snapshotParsed, {
-          url: "https://github.com/ImZeraora/NinjaWFC",
+          url: "http://www.ninjawfc.com/stats.html",
           detail: snapshotParsed.detail + " · Live endpoint currently fails certificate identity validation; displaying the last verified collector snapshot."
         });
       } else {
@@ -809,10 +809,10 @@
           onlinePlayers: null, activePlayers: null,
           onlineSessions: null, activeSessions: null,
           rooms: null, roomGroups: [],
-          error: "The public source repository references nas.ninjawfc.com, but that host currently presents a Netgear router certificate (www.routerlogin.net), not a NinjaWFC certificate. The HTTP port is unavailable. Waiting for the server hostname/certificate to be corrected.",
-          detail: "NinjaWFC room/player data is not fetched from an unverified router endpoint.",
+          error: "The public stats page at www.ninjawfc.com still requests nas.ninjawfc.com. The NAS host currently presents a Netgear router certificate (www.routerlogin.net), not a NinjaWFC certificate, and its HTTP port refuses connections. The official website is reachable over HTTP, but its HTTPS certificate is also misconfigured. Waiting for the operator to restore the API hostname/certificate.",
+          detail: "The official NinjaWFC stats page is linked, but its underlying room API is unavailable; no data is fetched from an unverified router endpoint.",
           updatedAt: new Date().toISOString(),
-          url: "https://github.com/ImZeraora/NinjaWFC"
+          url: "http://www.ninjawfc.com/stats.html"
         });
       }
       return;
@@ -847,7 +847,7 @@
         throw new Error(directError);
       }
       parsed.updatedAt = new Date().toISOString();
-      parsed.url = key === "ikwfc" ? "https://mkwiiki.org/wiki/Insane_Kart_Wii" : key === "newwfc" ? "https://newwfc.xyz/mkw/" : "https://github.com/ImZeraora/NinjaWFC";
+      parsed.url = key === "ikwfc" ? "https://mkwiiki.org/wiki/Insane_Kart_Wii" : key === "newwfc" ? "https://newwfc.xyz/mkw/" : "http://www.ninjawfc.com/stats.html";
       networkState[key] = parsed;
       return;
     } catch (error) {
@@ -1054,7 +1054,7 @@
       Object.assign({}, networkState.wiimmfi, { key: "wiimmfi", url: WIIMMFI_PAGE }),
       Object.assign({}, networkState.wiilink, { key: "wiilink", url: WIILINK_URL }),
       Object.assign({}, networkState.ikwfc, { key: "ikwfc", url: "https://ikwfc.xyz/" }),
-      Object.assign({}, networkState.ninjawfc, { key: "ninjawfc", url: "https://github.com/ImZeraora/NinjaWFC" }),
+      Object.assign({}, networkState.ninjawfc, { key: "ninjawfc", url: "http://www.ninjawfc.com/stats.html" }),
       Object.assign({}, networkState.dawnofthed, { key: "dawnofthed", url: "https://dawnofthednetwork.wordpress.com/" }),
       Object.assign({}, networkState.newwfc, { key: "newwfc", url: "https://newwfc.xyz/mkw/" })
     ];
