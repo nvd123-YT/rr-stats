@@ -19,6 +19,7 @@ const state = {
   races: [],
   racePage: 1,
   raceTotal: 0,
+  raceArchiveLoaded: false,
   racePages: 1,
   raceFilters: {},
   leaderboard: [],
@@ -86,7 +87,7 @@ function buildPlayerRaceQuery(page, pageSize) {
   return query.toString();
 }
 function updateTimeRangeControls() {
-  $(".time-range-button").forEach(button => {
+  $$(".time-range-button").forEach(button => {
     const active = button.dataset.range === state.timeRange;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", active ? "true" : "false");
@@ -106,8 +107,7 @@ function updateTimeRangeControls() {
 
 async function applySelectedTimeRange(nextRange) {
   const allowed = ["7d", "30d", "90d", "all"];
-  if (!allowed.includes(nextRange)) return;
-  if (nextRange === state.timeRange) return;
+  if (!allowed.includes(nextRange) || nextRange === state.timeRange) return;
 
   state.timeRange = nextRange;
   const requestId = ++state.timeRangeRequestId;
@@ -118,14 +118,14 @@ async function applySelectedTimeRange(nextRange) {
 
   const toolbar = $(".time-range-toolbar");
   if (toolbar) toolbar.setAttribute("aria-busy", "true");
-  $(".time-range-button").forEach(button => { button.disabled = false; });
+  $$(".time-range-button").forEach(button => { button.disabled = false; });
   updateTimeRangeControls();
   const hint = $("#timeRangeHint");
   if (hint) hint.textContent = "Loading " + selectedRangeLabel().toLowerCase() + " statistics…";
 
   if (state.view === "player-profile" && state.playerProfile) {
     const profile = state.playerProfile;
-    await openPlayer(profile.pid, profile.friendCode);
+    await openPlayer(profile.pid, profile.friendCode, profile.playerName);
     if (requestId !== state.timeRangeRequestId) return;
     if (toolbar) toolbar.setAttribute("aria-busy", "false");
     updateTimeRangeControls();
@@ -138,41 +138,41 @@ async function applySelectedTimeRange(nextRange) {
     return;
   }
 
-  const results = await Promise.allSettled([
-    api("/racestats/global" + selectedDaysSuffix()),
-    api("/roomstatus/analytics" + selectedDaysSuffix()),
-    api("/racestats/races?" + buildRaceArchiveQuery(1, state.detailedAnalytics ? 50 : 25))
+  const failures = [];
+  const loadFeed = async (label, load, apply) => {
+    try {
+      const value = await load();
+      if (requestId !== state.timeRangeRequestId || nextRange !== state.timeRange) return;
+      apply(value);
+    } catch (error) {
+      if (requestId !== state.timeRangeRequestId || nextRange !== state.timeRange) return;
+      failures.push(label + (error && error.message ? " (" + error.message.slice(0, 90) + ")" : ""));
+    }
+    if (requestId === state.timeRangeRequestId && nextRange === state.timeRange) {
+      updateMetrics();
+      renderView();
+    }
+  };
+
+  await Promise.all([
+    loadFeed("global Meta", () => api("/racestats/global" + selectedDaysSuffix()), value => { state.globalStats = value; }),
+    loadFeed("population history", () => api("/roomstatus/analytics" + selectedDaysSuffix()), value => { state.roomAnalytics = safeList(value); }),
+    loadFeed("race archive", () => api("/racestats/races?" + buildRaceArchiveQuery(1, state.detailedAnalytics ? 50 : 25)), value => {
+      const page = normalizePage(value);
+      state.races = page.items;
+      state.raceTotal = page.totalCount;
+      state.raceArchiveLoaded = true;
+      state.racePage = page.currentPage;
+      state.racePages = page.totalPages;
+    })
   ]);
 
-  // Ignore an older click or a background refresh if the user has since chosen another range.
   if (requestId !== state.timeRangeRequestId || nextRange !== state.timeRange) return;
-
-  const labels = ["global Meta", "population history", "race archive"];
-  const failures = [];
-  if (results[0].status === "fulfilled") state.globalStats = results[0].value;
-  else { state.globalStats = null; failures.push(labels[0]); }
-  if (results[1].status === "fulfilled") state.roomAnalytics = safeList(results[1].value);
-  else { state.roomAnalytics = []; failures.push(labels[1]); }
-  if (results[2].status === "fulfilled") {
-    const page = normalizePage(results[2].value);
-    state.races = page.items;
-    state.raceTotal = page.totalCount;
-    state.racePage = page.currentPage;
-    state.racePages = page.totalPages;
-  } else {
-    state.races = [];
-    state.raceTotal = 0;
-    state.racePage = 1;
-    state.racePages = 1;
-    failures.push(labels[2]);
-  }
-
-  updateMetrics();
-  renderView();
+  state.loading = false;
   if (toolbar) toolbar.setAttribute("aria-busy", "false");
   updateTimeRangeControls();
   if (hint) hint.textContent = failures.length
-    ? selectedRangeLabel() + " selected, but these feeds failed: " + failures.join(", ") + ". Old results were cleared so a different range is not shown as current."
+    ? selectedRangeLabel() + " selected; feeds still unavailable: " + failures.join("; ") + ". Other feeds can load independently."
     : selectedRangeLabel() + " loaded successfully.";
   updateTimestamp();
 }
@@ -352,13 +352,16 @@ function updateMetrics() {
       : state.rooms.reduce((sum, room) => sum + roomPlayers(room).length, 0);
   const totalRooms = state.roomStats && state.roomStats.totalRooms != null ? state.roomStats.totalRooms : state.rooms.length;
   const global = state.globalStats || {};
+  const recordedRaceCount = global.totalRacesTracked != null
+    ? global.totalRacesTracked
+    : state.raceArchiveLoaded ? state.raceTotal : null;
   $("#metricPlayers").textContent = totalPlayers == null ? "—" : fmt(totalPlayers);
   $("#metricRooms").textContent = totalRooms == null ? "—" : fmt(totalRooms);
-  $("#metricRaces").textContent = global.totalRacesTracked == null ? "—" : fmt(global.totalRacesTracked);
+  $("#metricRaces").textContent = recordedRaceCount == null ? "—" : fmt(recordedRaceCount);
   $("#metricPlayersTracked").textContent = global.uniquePlayersCount == null ? "—" : fmt(global.uniquePlayersCount);
   $("#metricPlayersFoot").textContent = state.roomStats && state.roomStats.lastUpdated ? "Snapshot " + ago(state.roomStats.lastUpdated) : "Live room snapshot";
   $("#metricRoomsFoot").textContent = state.roomStats ? fmt(state.roomStats.publicRooms || 0) + " public · " + fmt(state.roomStats.privateRooms || 0) + " private" : "Public + private rooms";
-  $("#metricRacesFoot").textContent = global.trackedSince ? "Tracked since " + shortDate(global.trackedSince) : "RWFC race-result archive";
+  $("#metricRacesFoot").textContent = global.trackedSince ? "Tracked since " + shortDate(global.trackedSince) : state.raceArchiveLoaded ? "Race archive · selected range" : "RWFC race-result archive";
   $("#metricPlayersTrackedFoot").textContent = global.trackedSince ? "Tracked since " + shortDate(global.trackedSince) : "Unique recorded racers";
 }
 function barChart(items, labelKey, valueKey) {
@@ -423,7 +426,12 @@ function raceTable(items, emptyMessage) {
   return '<div class="table-wrap"><table class="data-table"><thead><tr><th>WHEN</th><th>TRACK</th><th>ROOM / RACE</th><th>ENGINE</th><th>RACERS</th><th>MODE</th></tr></thead><tbody>' + items.map((race, index) => raceRow(race, index)).join("") + '</tbody></table></div>';
 }
 function playerButton(player) {
-  return '<button class="player-link" data-action="open-player" data-pid="' + esc(player.pid) + '" data-fc="' + esc(player.friendCode) + '">' + esc(player.name || "Unknown racer") + '</button>';
+  const pid = player && (player.pid || player.playerId || player.id) || "";
+  const friendCode = player && (player.friendCode || player.fc || player.friend_code) || "";
+  const name = player && (player.name || player.playerName || player.displayName) || "Unknown racer";
+  return '<button class="player-link" type="button" data-action="open-player" data-pid="' + esc(pid) +
+    '" data-fc="' + esc(friendCode) + '" data-name="' + esc(name) + '" aria-label="Open player profile for ' + esc(name) + '">' +
+    esc(name) + '</button>';
 }
 function leaderboardRows(players) {
   if (!players.length) return '<tr><td colspan="7" class="muted">No players match this search.</td></tr>';
@@ -561,6 +569,7 @@ async function initialLoad() {
       const page = normalizePage(value);
       state.races = page.items;
       state.raceTotal = page.totalCount;
+      state.raceArchiveLoaded = true;
       state.racePage = page.currentPage;
       state.racePages = page.totalPages;
     } },
@@ -632,6 +641,7 @@ async function refreshOverviewCollections() {
     const page = normalizePage(results[0].value);
     state.races = page.items;
     state.raceTotal = page.totalCount;
+    state.raceArchiveLoaded = true;
     state.racePage = page.currentPage;
     state.racePages = page.totalPages;
   }
@@ -675,6 +685,7 @@ async function refreshSlow() {
     const page = normalizePage(results[2].value);
     state.races = page.items;
     state.raceTotal = page.totalCount;
+    state.raceArchiveLoaded = true;
     state.racePage = page.currentPage;
     state.racePages = page.totalPages;
   }
@@ -737,13 +748,14 @@ async function loadLeaderboard(page) {
     $("#viewContent").innerHTML = '<div class="panel"><div class="empty-state">LEADERBOARD QUERY FAILED · ' + esc(error.message) + '</div></div>';
   }
 }
-async function openPlayer(pid, friendCode) {
+async function openPlayer(pid, friendCode, playerName) {
   const returnView = state.view === "player-profile"
     ? (state.playerProfile && state.playerProfile.returnView || "players")
     : state.view;
   state.playerProfile = {
     pid: pid || "",
     friendCode: friendCode || "",
+    playerName: playerName || "",
     returnView,
     loading: true,
     player: null,
@@ -765,6 +777,31 @@ async function openPlayer(pid, friendCode) {
 
   const profile = state.playerProfile;
   let player = null;
+  if (!profile.pid && !profile.friendCode && profile.playerName) {
+    try {
+      const query = new URLSearchParams({ search: profile.playerName, page: "1", pageSize: "10", sortBy: "rank", ascending: "true" });
+      const payload = await api("/leaderboard?" + query.toString());
+      const matches = safeList(payload && payload.players).filter(entry =>
+        String(entry.name || "").trim().toLowerCase() === profile.playerName.trim().toLowerCase()
+      );
+      if (matches.length !== 1) {
+        profile.loading = false;
+        profile.error = matches.length
+          ? "This name matches multiple RWFC players. Open the profile from the VR leaderboard so the correct player ID is used."
+          : "The RWFC leaderboard could not resolve this name to a player profile.";
+        renderView();
+        return;
+      }
+      player = matches[0];
+      profile.pid = player.pid || player.playerId || "";
+      profile.friendCode = player.friendCode || player.fc || "";
+    } catch (error) {
+      profile.loading = false;
+      profile.error = "Could not resolve this player through RWFC: " + String(error && error.message || error);
+      renderView();
+      return;
+    }
+  }
   if (profile.friendCode) {
     try {
       player = await api("/leaderboard/player/" + encodeURIComponent(profile.friendCode));
@@ -1132,14 +1169,16 @@ function exportCsv(rows, columns, filename) {
   URL.revokeObjectURL(url);
 }
 document.addEventListener("click", event => {
-  const tab = event.target.closest("[data-view]");
+  const target = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
+  if (!target || typeof target.closest !== "function") return;
+  const tab = target.closest("[data-view]");
   if (tab && tab.classList.contains("nav-tab")) {
     setView(tab.dataset.view);
     if (tab.dataset.view === "players" && !state.leaderboard.length) loadLeaderboard(1);
     if (tab.dataset.view === "races" && !state.races.length) loadRaces(1);
     return;
   }
-  const button = event.target.closest("[data-action]");
+  const button = target.closest("[data-action]");
   if (!button) return;
   const action = button.dataset.action;
   if (action === "set-time-range") {
@@ -1169,13 +1208,13 @@ document.addEventListener("click", event => {
     if (button.dataset.view === "races") loadRaces(1);
   } else if (action === "refresh") initialLoad();
   else if (action === "close-overlay") closeOverlay();
-  else if (action === "open-player") openPlayer(button.dataset.pid, button.dataset.fc);
+  else if (action === "open-player") openPlayer(button.dataset.pid, button.dataset.fc, button.dataset.name);
   else if (action === "player-profile-back") {
     const target = state.playerProfile && state.playerProfile.returnView || "players";
     setView(target);
   } else if (action === "player-profile-refresh") {
     const profile = state.playerProfile;
-    if (profile) openPlayer(profile.pid, profile.friendCode);
+    if (profile) openPlayer(profile.pid, profile.friendCode, profile.playerName);
   } else if (action === "player-profile-export") exportPlayerRaceHistory();
   else if (action === "player-profile-export-vr") exportPlayerVRHistory();
   else if (action === "player-race-page") loadPlayerProfileRacePage(Number(button.dataset.page));
