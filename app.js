@@ -345,7 +345,7 @@ function renderOverview() {
 function renderRooms() {
   const history = state.detailedAnalytics ? safeList(state.roomAnalytics) : safeList(state.roomAnalytics).slice(-14);
   const labels = history.map(point => ({ dayName: new Date(point.timestamp).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric", hour: "numeric" }), players: point.players, rooms: point.rooms }));
-  return '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Live room browser</strong><small>' + fmt(state.rooms.length) + ' rooms in the latest captured snapshot · refreshes every 20 seconds</small></div><input id="roomSearch" class="searchbar room-search" placeholder="Filter by room, track or player…" autocomplete="off"></div><div class="panel-body"><div id="roomGrid" class="room-grid">' + (state.rooms.length ? state.rooms.map(roomCard).join("") : '<div class="empty-state">NO ACTIVE ROOMS REPORTED BY RWFC</div>') + '</div></div></section><div class="section-spacer"></div><div class="dashboard-grid"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Player population history</strong><small>' + fmt(history.length) + ' ' + selectedRangeLabel().toLowerCase() + ' history buckets · peak players per bucket</small></div><span class="panel-kicker">' + selectedRangeLabel() + '</span></div><div class="panel-body">' + barChart(labels.map(point => ({ bucket: point.dayName, count: point.players })), "bucket", "count") + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Room population history</strong><small>Maximum recorded active rooms in each matching 12-hour bucket</small></div><span class="panel-kicker">ALL TIME</span></div><div class="panel-body">' + barChart(labels.map(point => ({ bucket: point.dayName, count: point.rooms })), "bucket", "count") + '</div></section></div>';
+  return '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Live room browser</strong><small>' + fmt(state.rooms.length) + ' rooms in the latest captured snapshot · refreshes every 20 seconds</small></div><input id="roomSearch" class="searchbar room-search" placeholder="Filter by room, track or player…" autocomplete="off"></div><div class="panel-body"><div id="roomGrid" class="room-grid">' + (state.rooms.length ? state.rooms.map(roomCard).join("") : '<div class="empty-state">NO ACTIVE ROOMS REPORTED BY RWFC</div>') + '</div></div></section><div class="section-spacer"></div><div class="dashboard-grid"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Player population history</strong><small>' + fmt(history.length) + ' ' + selectedRangeLabel().toLowerCase() + ' history buckets · peak players per bucket</small></div><span class="panel-kicker">' + selectedRangeLabel() + '</span></div><div class="panel-body">' + barChart(labels.map(point => ({ bucket: point.dayName, count: point.players })), "bucket", "count") + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Room population history</strong><small>Maximum recorded active rooms in each matching ' + (state.timeRange === "7d" ? "1-hour" : state.timeRange === "30d" ? "4-hour" : "12-hour") + ' bucket</small></div><span class="panel-kicker">' + selectedRangeLabel() + '</span></div><div class="panel-body">' + barChart(labels.map(point => ({ bucket: point.dayName, count: point.rooms })), "bucket", "count") + '</div></section></div>';
 }
 function renderRaces() {
   const f = state.raceFilters;
@@ -683,7 +683,7 @@ async function openPlayer(pid, friendCode) {
     } catch (_) { profile.vrHistory = null; }
   }
   if (!profile.badges.length && Array.isArray(full.badges)) profile.badges = full.badges;
-  if (!profile.raceStats && full.raceStats) profile.raceStats = full.raceStats;
+  if (!profile.raceStats && state.timeRange === "all" && full.raceStats) profile.raceStats = full.raceStats;
 
   const stats = profile.raceStats || (state.timeRange === "all" ? full.raceStats : null) || {};
   profile.racePage = Number(stats.currentPage) || 1;
@@ -939,7 +939,7 @@ function renderPlayerProfile() {
       '</div></div></div></section></section>' +
 
     '<section id="profile-performance" class="player-profile-section"><div class="dashboard-grid">' +
-      profileRankPanel("Most-used tracks", "All-time race frequency by course", stats.topTracks, "raceCount", " RACES") +
+      profileRankPanel("Most-used tracks", selectedRangeLabel() + " race frequency by course", stats.topTracks, "raceCount", " RACES") +
       profileRankPanel("Character picks", "Most selected characters", stats.topCharacters, "raceCount", " RACES") +
       profileRankPanel("Vehicle picks", "Most selected vehicles", stats.topVehicles, "raceCount", " RACES") +
       profileRankPanel("Character + vehicle combos", "Most-used exact setups", stats.topCombos, "raceCount", " RACES") +
@@ -948,10 +948,10 @@ function renderPlayerProfile() {
       profileRankPanel("Combo wins", "First-place finishes by exact setup", stats.topCombosByWinCount, "winCount", " WINS") +
       profileRankPanel("Combo win rate", "Win percentages by exact setup", stats.topCombosByWinRate, "winRate", "%") +
     '</div><div class="dashboard-grid">' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Finish distribution</strong><small>All recorded finishes by position</small></div></div><div class="panel-body"><div class="rank-list">' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Finish distribution</strong><small>' + selectedRangeLabel() + ' finishes by position</small></div></div><div class="panel-body"><div class="rank-list">' +
         (finishRows || '<div class="empty-state">NO FINISH DISTRIBUTION</div>') + '</div></div></section>' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Races by weekday</strong><small>All-time recorded activity</small></div></div><div class="panel-body">' + weekdayChart + '</div></section>' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Races by hour</strong><small>UTC, all-time recorded activity</small></div></div><div class="panel-body">' + hourChart + '</div></section></div>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Races by weekday</strong><small>' + selectedRangeLabel() + ' recorded activity</small></div></div><div class="panel-body">' + weekdayChart + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Races by hour</strong><small>UTC · ' + selectedRangeLabel().toLowerCase() + ' recorded activity</small></div></div><div class="panel-body">' + hourChart + '</div></section></div>' +
       '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Track performance</strong><small>Player win rate and average finish per track</small></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>TRACK</th><th>RACES</th><th>WIN RATE</th><th>AVG FINISH</th><th>SAMPLE</th></tr></thead><tbody>' +
         (trackRows || '<tr><td colspan="5">No track performance data.</td></tr>') + '</tbody></table></div></section>' +
     '</section>' +
