@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "fetchedAt": "1970-01-01T00:00:00.000Z",
+  "collector": "GitHub Actions",
+  "json": {
+    "ok": false,
+    "status": null,
+    "body": "",
+    "error": "Waiting for first collector run"
+  },
+  "text": {
+    "ok": false,
+    "status": null,
+    "body": "",
+    "error": "Waiting for first collector run"
+  }
+}
