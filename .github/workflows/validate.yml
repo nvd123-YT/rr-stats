@@ -66,9 +66,17 @@ jobs:
           grep -q 'refreshWfcInstance("newwfc", "NewWFC"' networks.js
           grep -q 'startsWith("vs")' networks.js
           grep -q 'startsWith("bt")' networks.js
-          grep -q "instances: { ninjawfc, newwfc, cosmoswfc }" .github/workflows/wiimmfi-stats.yml
           grep -q 'http://thf-mods.com:91/status/' networks.js
           grep -q 'http://thf-mods.com:91/status/' .github/workflows/wiimmfi-stats.yml
+          grep -q 'http://mk.acidpaws.cam/api' .github/workflows/wiimmfi-stats.yml
+          grep -q 'instances: { ikwfc, newwfc, cosmoswfc }' .github/workflows/wiimmfi-stats.yml
+          grep -q 'async function refreshIkwfc()' networks.js
+          grep -q 'WIILINK_GROUPS_URL = "https://api.wfc.wiilink24.com/api/groups"' networks.js
+          grep -q 'fetchWiiLinkJson(groupsPath)' networks.js
+          ! grep -qi 'ninjawfc\|nas.ninjawfc\|altwfc\|wfzwei\|zwei.moe' networks.js
+          ! grep -qi 'ninjawfc\|nas.ninjawfc\|altwfc\|wfzwei\|zwei.moe' .github/workflows/wiimmfi-stats.yml
+          ! grep -q 'data-network="ninjawfc"' index.html
+          ! grep -q 'data-network="altwfc"' index.html
           grep -q 'http://thf-mods.com:91/status/assets/js/app.js' .github/workflows/wiimmfi-stats.yml
           ! grep -q 'ikwfc.xyz' networks.js
           ! grep -q 'ikwfc.xyz' .github/workflows/wiimmfi-stats.yml
@@ -76,19 +84,13 @@ jobs:
           grep -q 'async function refreshCosmosWfc' networks.js
           grep -q 'https://api.cosmos-wfc.com/api' .github/workflows/wiimmfi-stats.yml
           grep -q 'data-network="cosmoswfc"' index.html
-          grep -q 'data-network="altwfc"' index.html
-          grep -q 'function parseAltWfcSnapshot' networks.js
-          grep -q 'async function refreshAltWfc' networks.js
           grep -q 'http://zwei.moe:9001/' networks.js
-          grep -q 'altwfc: {' .github/workflows/wiimmfi-stats.yml
           grep -q 'function refreshIkwfcStatusPortal' networks.js
           grep -q 'data-page="rooms" data-network="retro"' index.html
           grep -q 'data-page="rooms" data-network="wiimmfi"' index.html
           grep -q 'data-page="rooms" data-network="wiilink"' index.html
           grep -q 'data-page="rooms" data-network="ikwfc"' index.html
-          grep -q 'data-page="rooms" data-network="ninjawfc"' index.html
           grep -q 'data-page="players" data-network="ikwfc"' index.html
-          grep -q 'data-page="players" data-network="ninjawfc"' index.html
           grep -q 'function renderPlayerProfile' app.js
           grep -Fq '$$(".nav-tab").forEach' app.js
           grep -q 'function renderRaceProfile' app.js

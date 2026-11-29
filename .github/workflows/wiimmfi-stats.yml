@@ -202,13 +202,6 @@ jobs:
               ['dawnofthedDomain', 'https://dawnofthedwfc.de/'],
               ['dawnofthedDomainStats', 'http://dawnofthedwfc.de:9001/'],
               ['dawnofthedDomainStatsTls', 'https://dawnofthedwfc.de:9001/'],
-              ['ninjaSite', 'https://www.ninjawfc.com/'],
-              ['ninjaSiteStats', 'https://www.ninjawfc.com/stats.html'],
-              ['ninjaSiteApi', 'https://www.ninjawfc.com/api/groups?game=mariokartwii'],
-              ['ninjaBareSite', 'https://ninjawfc.com/'],
-              ['ninjaHttpSite', 'http://www.ninjawfc.com/'],
-              ['ninjaHttpStats', 'http://www.ninjawfc.com/stats.html'],
-              ['ninjaHostMkwApi', 'https://www.ninjawfc.com/api/stats?game=mariokartwii'],
               ['benfiIpRoot', 'http://24.218.177.103/'],
               ['benfiIpStats', 'http://24.218.177.103/?page=stats'],
               ['benfiIpApi', 'http://24.218.177.103/api/stats'],
@@ -224,17 +217,6 @@ jobs:
               ['vanzakartGroupsHttp', 'http://sitodaking.it/api/groups?game=vanzakart'],
               ['vanzakartStatsHttps', 'https://sitodaking.it/api/stats?game=vanzakart'],
               ['vanzakartGroupsHttps', 'https://sitodaking.it/api/groups?game=vanzakart'],
-              ['wfzweiRoot', 'https://zwei.moe/'],
-              ['wfzweiStatsHttps', 'https://zwei.moe/stats'],
-              ['wfzweiStatsHttp', 'http://zwei.moe/stats'],
-              ['wfzweiApiStats', 'https://zwei.moe/api/stats?game=mariokartwii'],
-              ['wfzweiApiGroups', 'https://zwei.moe/api/groups?game=mariokartwii'],
-              ['wfzweiPort9001Root', 'http://zwei.moe:9001/'],
-              ['wfzweiPort9001Stats', 'http://zwei.moe:9001/stats'],
-              ['wfzweiIp9001Root', 'http://172.104.88.237:9001/'],
-              ['wfzweiIp9001Stats', 'http://172.104.88.237:9001/stats'],
-              ['wfzweiAltIp9001Root', 'http://104.131.93.87:9001/'],
-              ['wfzweiAltIp9001Stats', 'http://104.131.93.87:9001/stats'],
               ['mkwServerRootHttps', 'https://mkw-server.xyz/'],
               ['mkwServerRootHttp', 'http://mkw-server.xyz/'],
               ['mkwServerStatsHttps', 'https://mkw-server.xyz/api/stats?game=mariokartwii'],
@@ -257,12 +239,11 @@ jobs:
               ['stats', 'http://172.8.199.18/stats'],
               ['health', 'http://172.8.199.18/health']
             ];
-            const [ninjawfc, dawnofthedApi, newwfc, cosmoswfc, legacyPages, portalAsset, portalPathsResult, ikwfcPortalAsset, ikwfcRoomsAsset, ikwfcFiltersAsset] = await Promise.all([
-              // The public NinjaWFC project currently references nas.ninjawfc.com,
-              // but the host resolves to a Netgear router certificate rather than
-              // a NinjaWFC TLS identity. Keep the verified HTTPS check only; do
-              // not downgrade to HTTP or bypass certificate validation.
-              collect(['https://nas.ninjawfc.com/api']),
+            const [ikwfc, dawnofthedApi, newwfc, cosmoswfc, legacyPages, portalAsset, portalPathsResult, ikwfcPortalAsset, ikwfcRoomsAsset, ikwfcFiltersAsset] = await Promise.all([
+              // IKWFC room-browser config points to this public stats/groups API.
+              // Prefer the API host; the status host is a fallback for deployments
+              // that proxy /api on port 91.
+              collect(['http://mk.acidpaws.cam/api', 'http://thf-mods.com:91/api']),
               // The operator's public setup instructions and currently running
               // status portal identify 172.8.199.18 as the Dawnofthed WFC server.
               // Its live JSON API is served on the HTTP port 80, not the old 9001
@@ -286,7 +267,7 @@ jobs:
               schemaVersion: 1,
               fetchedAt: new Date().toISOString(),
               collector: 'GitHub Actions',
-              instances: { ninjawfc, newwfc, cosmoswfc },
+              instances: { ikwfc, newwfc, cosmoswfc },
               statusPortals: { ikwfc: 'http://thf-mods.com:91/status/' },
               ikwfcPortalAsset,
               ikwfcRoomsAsset,
@@ -295,9 +276,6 @@ jobs:
               newwfc: {
                 probes: Object.fromEntries(Object.entries(legacyPages).filter(([key]) => key.startsWith('newwfc')))
               },
-              altwfc: {
-                statsPage: legacyPages.wfzweiPort9001Root
-              }
             };
             fs.writeFileSync('wfc-instances-snapshot.json', JSON.stringify(snapshot, null, 2) + '\n');
             const pageSummary = Object.fromEntries(Object.entries(legacyPages).map(([key, value]) => [key, {
@@ -311,9 +289,9 @@ jobs:
               ikwfcPortalAsset: { ok: ikwfcPortalAsset.ok, status: ikwfcPortalAsset.status, contentType: ikwfcPortalAsset.contentType, finalUrl: ikwfcPortalAsset.finalUrl, bytes: ikwfcPortalAsset.bytes, error: ikwfcPortalAsset.error, strings: ikwfcPortalAsset.strings, contexts: ikwfcPortalAsset.contexts },
               ikwfcRoomsAsset: { ok: ikwfcRoomsAsset.ok, status: ikwfcRoomsAsset.status, contentType: ikwfcRoomsAsset.contentType, finalUrl: ikwfcRoomsAsset.finalUrl, bytes: ikwfcRoomsAsset.bytes, error: ikwfcRoomsAsset.error, strings: ikwfcRoomsAsset.strings, contexts: ikwfcRoomsAsset.contexts },
               ikwfcFiltersAsset: { ok: ikwfcFiltersAsset.ok, status: ikwfcFiltersAsset.status, contentType: ikwfcFiltersAsset.contentType, finalUrl: ikwfcFiltersAsset.finalUrl, bytes: ikwfcFiltersAsset.bytes, error: ikwfcFiltersAsset.error, strings: ikwfcFiltersAsset.strings, contexts: ikwfcFiltersAsset.contexts },
-              ninjawfc: {
-                stats: { ok: ninjawfc.stats.ok, status: ninjawfc.stats.status, bytes: ninjawfc.stats.body.length, url: ninjawfc.stats.url, error: ninjawfc.stats.error },
-                groups: { ok: ninjawfc.groups.ok, status: ninjawfc.groups.status, bytes: ninjawfc.groups.body.length, url: ninjawfc.groups.url, error: ninjawfc.groups.error }
+              ikwfcApi: {
+                stats: { ok: ikwfc.stats.ok, status: ikwfc.stats.status, bytes: ikwfc.stats.body.length, url: ikwfc.stats.url, error: ikwfc.stats.error },
+                groups: { ok: ikwfc.groups.ok, status: ikwfc.groups.status, bytes: ikwfc.groups.body.length, url: ikwfc.groups.url, error: ikwfc.groups.error }
               },
               dawnofthedApi: {
                 stats: { ok: dawnofthedApi.stats.ok, status: dawnofthedApi.stats.status, bytes: dawnofthedApi.stats.body.length, url: dawnofthedApi.stats.url, error: dawnofthedApi.stats.error },
@@ -329,8 +307,6 @@ jobs:
               },
               newwfcProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('newwfc'))),
               vanzakartProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('vanzakart'))),
-              wfzweiProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('wfzwei'))),
-              altwfcStatsPage: pageSummary.wfzweiPort9001Root,
               mkwServerProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('mkwServer'))),
               publicStatsPageProbes: pageSummary,
               dawnofthedPortalAsset: portalAsset,
