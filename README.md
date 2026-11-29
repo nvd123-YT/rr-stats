@@ -101,3 +101,5 @@ No user API key, login or account is required. Browser-side rendering is local; 
 ## Attribution
 
 Independent community project. Retro Rewind, Retro WFC, Wiimmfi and WiiLink are third-party services; this repository is not affiliated with Nintendo or any of those teams. Each service retains ownership of its data and branding.
+
+The site also bundles the **CTMKF** web font by Chadderz so Mario Kart Wii extended symbols can render in player and Mii names. See the [CTMKF project page](https://wiki.tockdom.com/wiki/CTMKF) for the font’s author and source. The self-hosted WOFF stylesheet is adapted from the modified CTMKF web-font build used by [Bitte-ein-Git/rr_app](https://github.com/Bitte-ein-Git/rr_app/blob/main/assets/ctmkf.css); CTMKF is a separate third-party font, not part of this project’s own code.

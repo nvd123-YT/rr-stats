@@ -122,3 +122,13 @@
   .network-section-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .network-raw-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* CTMKF support for Mario Kart Wii extended symbols in player/Mii names. */
+.player-link,
+.room-player-name,
+.rank-name,
+.player-profile-identity h2,
+.race-profile-winner strong,
+.network-player-line b {
+  font-family: "CTMKF", var(--sans);
+}
