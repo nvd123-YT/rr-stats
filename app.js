@@ -373,12 +373,14 @@ function barChart(items, labelKey, valueKey) {
     return '<div class="chart-bar" title="' + esc(item[labelKey]) + ': ' + fmt(value) + '"><b>' + fmt(value) + '</b><i style="height:' + height + '%"></i><span>' + esc(String(item[labelKey]).slice(0, 3)) + '</span></div>';
   }).join("") + '</div>';
 }
-function rankList(items, nameKey, valueKey, suffix) {
+function rankList(items, nameKey, valueKey, suffix, playerRows) {
   items = analyticsItems(items, 7);
   if (!items.length) return '<div class="empty-state">NO AGGREGATES AVAILABLE</div>';
   return '<div class="rank-list">' + items.map((item, index) => {
-    const name = item.pid && (item.fc || item.friendCode)
-      ? playerButton({ pid: item.pid, friendCode: item.fc || item.friendCode, name: item[nameKey] })
+    const pid = item.pid || item.playerId || "";
+    const friendCode = item.fc || item.friendCode || "";
+    const name = playerRows || pid || friendCode
+      ? playerButton({ pid, friendCode, name: item[nameKey] })
       : esc(item[nameKey]);
     return '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") + '</span><span class="rank-name">' + name + '</span><span class="rank-value">' + fmt(item[valueKey]) + (suffix || "") + '</span></div>';
   }).join("") + '</div>';
@@ -408,7 +410,7 @@ function roomCard(room, index) {
       player.mii && player.mii.name ? "MII " + player.mii.name : "",
       player.isSuspended ? "SUSPENDED" : ""
     ].filter(Boolean).join(" · ");
-    const name = playerButton({ pid: player.pid, friendCode: player.friendCode, name: player.name || "Unknown" });
+    const name = playerButton({ pid: player.pid || player.playerId, friendCode: player.friendCode || player.fc, name: player.name || player.displayName || "Unknown" });
     return '<div class="room-player"><span class="room-player-name">' + mii + name +
       (isHost || player.isOpenHost ? '<span class="room-host">' + (player.isOpenHost ? "OPEN HOST" : "HOST") + '</span>' : "") +
       (details ? '<div class="subnote room-player-details">' + esc(details) + '</div>' : '') +
@@ -511,7 +513,7 @@ function renderMeta() {
     ? fmt(trackCounts.other) + " tracks are not categorized in the official time-trial catalogue and remain included in All."
     : fmt(trackCounts.other) + " uncategorized tracks are excluded until the official catalogue identifies them.";
   const detailControl = '<div class="detail-mode-banner"><div><strong>ANALYTICS DISPLAY</strong><small>' + detailSummary + '</small></div><button class="detail-mode-toggle detail-mode-inline' + (state.detailedAnalytics ? " enabled" : "") + '" data-action="toggle-detail" type="button" aria-pressed="' + (state.detailedAnalytics ? "true" : "false") + '">' + (state.detailedAnalytics ? "DETAIL: ALL" : "DETAIL: TOP") + '</button></div>';
-  return detailControl + '<div class="meta-grid"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character usage</strong><small>Most selected racers</small></div><span class="panel-kicker">PICK RATE</span></div><div class="panel-body">' + metaList(g.topCharacters) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle usage</strong><small>Karts and bikes by exact vehicle</small></div><span class="panel-kicker">PICK RATE</span></div><div class="panel-body">' + metaList(g.topVehicles) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character + vehicle meta</strong><small>Exact combo frequency</small></div><span class="panel-kicker">COMBOS</span></div><div class="panel-body">' + metaList(g.topCombos) + '</div></section><section class="panel track-meta-panel"><div class="panel-head"><div class="panel-title"><strong>Most played tracks</strong><small>' + fmt(categoryRows.length) + ' tracks · sorted by race count · ' + fmt(trackCounts.retro) + ' Retro / ' + fmt(trackCounts.custom) + ' Custom</small></div><span class="panel-kicker">TRACKS</span></div><div class="panel-body">' + trackCategoryFilterMarkup() + '<div class="track-category-note">' + esc(trackFilterNote) + '</div>' + metaList(categoryRows, "track") + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Combo win rates</strong><small>Successful setups by wins per race</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topCombosByWinRate) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Player activity</strong><small>Most active racers in the archive</small></div><span class="panel-kicker">RACE COUNT</span></div><div class="panel-body">' + rankList(g.mostActivePlayers, "name", "raceCount", " RACES") + '</div></section></div><div class="section-spacer"></div><section class="panel"><div class="panel-head"><div class="panel-title"><strong>When the grid gets busy</strong><small>Recorded race results by time of day</small></div><span class="panel-kicker">HOURLY ACTIVITY · UTC</span></div><div class="panel-body">' + barChart(safeList(g.racesByHour).map(item => ({ hour: String(item.hour).padStart(2, "0") + ":00", count: item.raceCount })), "hour", "count") + '</div></section>';
+  return detailControl + '<div class="meta-grid"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character usage</strong><small>Most selected racers</small></div><span class="panel-kicker">PICK RATE</span></div><div class="panel-body">' + metaList(g.topCharacters) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Vehicle usage</strong><small>Karts and bikes by exact vehicle</small></div><span class="panel-kicker">PICK RATE</span></div><div class="panel-body">' + metaList(g.topVehicles) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Character + vehicle meta</strong><small>Exact combo frequency</small></div><span class="panel-kicker">COMBOS</span></div><div class="panel-body">' + metaList(g.topCombos) + '</div></section><section class="panel track-meta-panel"><div class="panel-head"><div class="panel-title"><strong>Most played tracks</strong><small>' + fmt(categoryRows.length) + ' tracks · sorted by race count · ' + fmt(trackCounts.retro) + ' Retro / ' + fmt(trackCounts.custom) + ' Custom</small></div><span class="panel-kicker">TRACKS</span></div><div class="panel-body">' + trackCategoryFilterMarkup() + '<div class="track-category-note">' + esc(trackFilterNote) + '</div>' + metaList(categoryRows, "track") + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Combo win rates</strong><small>Successful setups by wins per race</small></div><span class="panel-kicker">WIN RATE</span></div><div class="panel-body">' + rateList(g.topCombosByWinRate) + '</div></section><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Player activity</strong><small>Most active racers in the archive</small></div><span class="panel-kicker">RACE COUNT</span></div><div class="panel-body">' + rankList(g.mostActivePlayers, "name", "raceCount", " RACES", true) + '</div></section></div><div class="section-spacer"></div><section class="panel"><div class="panel-head"><div class="panel-title"><strong>When the grid gets busy</strong><small>Recorded race results by time of day</small></div><span class="panel-kicker">HOURLY ACTIVITY · UTC</span></div><div class="panel-body">' + barChart(safeList(g.racesByHour).map(item => ({ hour: String(item.hour).padStart(2, "0") + ":00", count: item.raceCount })), "hour", "count") + '</div></section>';
 }
 function rateList(items) {
   if (!safeList(items).length) return '<div class="empty-state">NO WIN-RATE DATA</div>';
@@ -1145,10 +1147,11 @@ function openRace(index) {
   document.body.style.overflow = "hidden";
   const participants = safeList(race.participants).slice().sort((a, b) => Number(a.finishPos) - Number(b.finishPos));
   const rows = participants.map(player => {
-    const pid = player.profileId || player.pid || "";
-    const playerName = player.name || player.friendCode || "Unknown player";
-    const name = pid || player.friendCode
-      ? playerButton({ pid, friendCode: player.friendCode, name: playerName })
+    const pid = player.profileId || player.pid || player.playerId || "";
+    const friendCode = player.friendCode || player.fc || "";
+    const playerName = player.name || player.displayName || friendCode || "Unknown player";
+    const name = pid || friendCode || playerName !== "Unknown player"
+      ? playerButton({ pid, friendCode, name: playerName })
       : esc(playerName);
     return '<tr><td class="mono lime">#' + fmt(player.finishPos) + '</td><td>' + name + '</td><td class="mono">' + esc(player.friendCode || "—") + '</td><td>' + esc(player.characterName || "—") + '</td><td>' + esc(player.vehicleName || "—") + '</td><td class="mono">' + esc(player.finishTimeDisplay || "—") + '</td><td class="mono">' + fmt(player.framesIn1st) + '</td></tr>';
   }).join("");
