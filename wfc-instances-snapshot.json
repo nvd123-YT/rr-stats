@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T07:13:58.847Z",
+  "fetchedAt": "2026-11-29T07:15:29.291Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -33,6 +33,22 @@
         "body": "",
         "error": "https://nas.ninjawfc.com/api/groups?game=mariokartwii: fetch failed · code=DEPTH_ZERO_SELF_SIGNED_CERT · cause=self-signed certificate; if the root CA is installed locally, try running Node.js with --use-system-ca",
         "url": "https://nas.ninjawfc.com/api/groups?game=mariokartwii"
+      }
+    },
+    "newwfc": {
+      "stats": {
+        "ok": true,
+        "status": 200,
+        "body": "{\"global\":{\"online\":3,\"active\":2,\"groups\":1},\"mariokartwii\":{\"online\":3,\"active\":2,\"groups\":1}}",
+        "error": null,
+        "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
+      },
+      "groups": {
+        "ok": true,
+        "status": 200,
+        "body": "[{\"id\":\"QYVXHN\",\"game\":\"mariokartwii\",\"created\":\"2026-11-29T06:37:37.575305398Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs_760\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"122090\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"2705-8306-1738\",\"ev\":\"506\",\"eb\":\"991\",\"mii\":[{\"data\":\"AAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEDUJAMYYoogiMCFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"78732\",\"name\":\"△ΔΧΞL_ΔΧΖ△\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3865-4713-5372\",\"ev\":\"28310\",\"eb\":\"1010\",\"mii\":[{\"data\":\"gBYlswOUA6cDngBMAF8DlAOnA5Yls38vgAAAAAAAAAACHD3AShUNE5DODngUVbhPAIkAioVDAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"△ΔΧΞL_ΔΧΖ△\"}]}}}]",
+        "error": null,
+        "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
     }
   },
