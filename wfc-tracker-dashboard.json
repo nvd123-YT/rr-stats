@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-11-29T08:34:11.245Z",
+  "fetchedAt": "2026-11-29T08:44:16.823Z",
   "dashboardUrl": "https://compounds-power-temperature-monitors.trycloudflare.com/d/add765l/kart-game-tracker",
   "responses": {
     "dashboardApi": {
@@ -822,7 +822,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -844,7 +844,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -854,7 +854,7 @@
                   "url": "http://jensen-whose.tun.ply.gg:2161/api/stats"
                 },
                 "values": [
-                  0
+                  18
                 ]
               }
             ]
@@ -873,7 +873,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -895,7 +895,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -924,7 +924,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -946,7 +946,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -975,7 +975,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -997,7 +997,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -1007,7 +1007,7 @@
                   "url": "http://a45c44cd.nip.io/api/stats"
                 },
                 "values": [
-                  3
+                  4
                 ]
               }
             ]
@@ -1026,7 +1026,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -1048,7 +1048,7 @@
                 "name": "Time",
                 "labels": null,
                 "values": [
-                  1795941240000
+                  1795941850000
                 ]
               },
               {
@@ -1065,6 +1065,188 @@
           }
         ]
       }
+    }
+  },
+  "wfcApiProbes": {
+    "wolfLinkStats": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "http://jensen-whose.tun.ply.gg:2161/api/stats?game=mariokartwii",
+      "contentType": "application/json",
+      "bytes": 95,
+      "error": null,
+      "parseError": null,
+      "topLevelKeys": [
+        "global",
+        "mariokartwii"
+      ],
+      "arrayCount": null,
+      "dataPreview": {
+        "online": 18,
+        "active": 0,
+        "rooms": 1
+      }
+    },
+    "wolfLinkGroups": {
+      "ok": false,
+      "status": 404,
+      "finalUrl": "http://jensen-whose.tun.ply.gg:2161/api/groups?game=mariokartwii",
+      "contentType": "text/html",
+      "bytes": 0,
+      "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>WolfLink</center>\n</body>\n</html>\n",
+      "parseError": null,
+      "topLevelKeys": [],
+      "arrayCount": null,
+      "dataPreview": null
+    },
+    "limitLinkStats": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "http://wfc.blazico.nl/api/stats?game=mariokartwii",
+      "contentType": "application/json",
+      "bytes": 45,
+      "error": null,
+      "parseError": null,
+      "topLevelKeys": [
+        "global"
+      ],
+      "arrayCount": null,
+      "dataPreview": {
+        "global": {
+          "online": 0,
+          "active": 0,
+          "groups": 0
+        }
+      }
+    },
+    "limitLinkGroups": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "http://wfc.blazico.nl/api/groups?game=mariokartwii",
+      "contentType": "application/json",
+      "bytes": 2,
+      "error": null,
+      "parseError": null,
+      "topLevelKeys": [],
+      "arrayCount": 0,
+      "dataPreview": []
+    },
+    "vanzaWfcStats": {
+      "ok": false,
+      "status": 403,
+      "finalUrl": "https://api.vanzakart.net/api/stats?game=mariokartwii",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 0,
+      "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m",
+      "parseError": null,
+      "topLevelKeys": [],
+      "arrayCount": null,
+      "dataPreview": null
+    },
+    "vanzaWfcGroups": {
+      "ok": false,
+      "status": 403,
+      "finalUrl": "https://api.vanzakart.net/api/groups?game=mariokartwii",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 0,
+      "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=Edge\"><meta name=\"robots\" content=\"noindex,nofollow\"><m",
+      "parseError": null,
+      "topLevelKeys": [],
+      "arrayCount": null,
+      "dataPreview": null
+    },
+    "obliterateWfcStats": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "http://a45c44cd.nip.io/api/stats?game=mariokartwii",
+      "contentType": "application/json",
+      "bytes": 95,
+      "error": null,
+      "parseError": null,
+      "topLevelKeys": [
+        "global",
+        "mariokartwii"
+      ],
+      "arrayCount": null,
+      "dataPreview": {
+        "online": 4,
+        "active": 1,
+        "groups": 1
+      }
+    },
+    "obliterateWfcGroups": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "http://a45c44cd.nip.io/api/groups?game=mariokartwii",
+      "contentType": "application/json",
+      "bytes": 433,
+      "error": null,
+      "parseError": null,
+      "topLevelKeys": [],
+      "arrayCount": 1,
+      "dataPreview": [
+        {
+          "id": "DLHFNK",
+          "game": "mariokartwii",
+          "created": "2026-11-29T00:47:50.809575933Z",
+          "type": "private",
+          "suspend": false,
+          "host": "10",
+          "players": {
+            "10": {
+              "count": "1",
+              "pid": "603807775",
+              "name": "Dismiss",
+              "conn_map": "",
+              "conn_fail": "0",
+              "suspend": "0",
+              "fc": "0435-5348-0735",
+              "mii": [
+                {
+                  "data": "QBQARABpAHMAbQBpAHMAcwAAAAAAAAAWgAAAAAAAAAAgBTvhmZAhHCBRDGoAbWAvcKQAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+                  "name": "Dismiss"
+                }
+              ]
+            }
+          },
+          "race": {
+            "num": 12,
+            "course": 19,
+            "cc": 2
+          }
+        }
+      ]
+    },
+    "ikwfcGrafanaStats": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "http://mk.thf-mods.com/api/stats?game=mariokartwii",
+      "contentType": "application/json",
+      "bytes": 95,
+      "error": null,
+      "parseError": null,
+      "topLevelKeys": [
+        "global",
+        "mariokartwii"
+      ],
+      "arrayCount": null,
+      "dataPreview": {
+        "online": 1,
+        "active": 0,
+        "groups": 0
+      }
+    },
+    "ikwfcGrafanaGroups": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "http://mk.thf-mods.com/api/groups?game=mariokartwii",
+      "contentType": "application/json",
+      "bytes": 2,
+      "error": null,
+      "parseError": null,
+      "topLevelKeys": [],
+      "arrayCount": 0,
+      "dataPreview": []
     }
   }
 }
