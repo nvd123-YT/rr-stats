@@ -110,7 +110,7 @@ function htmlText(value) {
 }
 
 function attr(html, name) {
-  const match = String(html || "").match(new RegExp("\\b" + name + "\\s*=\\s*['\"]([^'\"]*)['\"]", "i"));
+  const match = String(html || "").match(new RegExp("\b" + name + "\s*=\s*['\"]([^'\"]*)['\"]", "i"));
   return match ? decodeEntities(match[1]) : null;
 }
 
@@ -163,15 +163,15 @@ function parseMkwTrack(html, trackId, result) {
 
 function parseMkwrs(html, result) {
   if (!result.ok) return { status: "unavailable", error: result.error, records: [] };
-  const tables = [...html.matchAll(/<table\\b[^>]*>([\\s\\S]*?)<\\/table>/gi)];
+  const tables = [...html.matchAll(/<table\b[^>]*>([\s\S]*?)<\/table>/gi)];
   const target = tables.find(candidate =>
     /3lap/i.test(candidate[1]) && /Flap/i.test(candidate[1]) && /Character/i.test(candidate[1])
   );
   if (!target) return { status: "unavailable", error: "Could not locate the current 3-lap / fastest-lap world-record table.", records: [] };
   const records = [];
   let currentTrack = "";
-  for (const rowMatch of target[1].matchAll(/<tr\\b[^>]*>([\\s\\S]*?)<\\/tr>/gi)) {
-    const cells = [...rowMatch[1].matchAll(/<t[dh]\\b[^>]*>([\\s\\S]*?)<\\/t[dh]>/gi)].map(match => match[1]);
+  for (const rowMatch of target[1].matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
+    const cells = [...rowMatch[1].matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(match => match[1]);
     if (cells.length < 10) continue;
     const candidateTrack = htmlText(cells[0]);
     if (candidateTrack && !/^track$/i.test(candidateTrack) && !/^image:/i.test(candidateTrack)) currentTrack = candidateTrack;
@@ -254,7 +254,7 @@ const mkwTrackResults = await mapLimit(TRACK_IDS, 4, async trackId => ({
 }));
 
 const mkwTrackNames = new Map();
-for (const match of (mkwlbsIndex.body || "").matchAll(/<a\\b[^>]*href=['"]\\/tracks\\/(\\d+)\\/nonsc['"][^>]*>([\\s\\S]*?)<\\/a>/gi)) {
+for (const match of (mkwlbsIndex.body || "").matchAll(/<a\b[^>]*href=['"]\/tracks\/(\d+)\/nonsc['"][^>]*>([\s\S]*?)<\/a>/gi)) {
   const name = htmlText(match[2]);
   if (name) mkwTrackNames.set(Number(match[1]), name);
 }

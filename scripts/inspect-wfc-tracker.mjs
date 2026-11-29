@@ -37,6 +37,29 @@ async function get(url) {
   }
 }
 
+
+async function post(url, payload) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    const response = await fetch(url, {
+      method:"POST",
+      redirect:"follow",
+      signal:controller.signal,
+      headers:{
+        "User-Agent":"rr-stats-wfc-tracker-inspector/1.0 (+https://github.com/nvd123-YT/rr-stats)",
+        "Accept":"application/json",
+        "Content-Type":"application/json"
+      },
+      body:JSON.stringify(payload)
+    });
+    const body=await response.text();
+    return {ok:response.ok,status:response.status,contentType:response.headers.get("content-type")||"",body:response.ok?body:"",error:response.ok?null:"HTTP "+response.status+": "+body.slice(0,500)};
+  } catch(error) {
+    return {ok:false,status:null,contentType:"",body:"",error:String(error&&error.message||error)};
+  } finally { clearTimeout(timer); }
+}
+
 function collectPanels(panels, output) {
   for (const panel of Array.isArray(panels) ? panels : []) {
     if (panel.type === "row" && Array.isArray(panel.panels)) {
@@ -111,6 +134,69 @@ if (results.dashboardPage.ok) {
     if(found.length) summary.pageHints.push({pattern:String(pattern),matches:found});
   }
 }
+
+const datasourceDescriptors = results.datasourcesApi.ok ? (() => {
+  try {
+    return JSON.parse(results.datasourcesApi.body).map(source => ({
+      id:source.id,name:source.name,uid:source.uid,type:source.type,url:source.url,
+      access:source.access,database:source.database,isDefault:source.isDefault,
+      jsonData:source.jsonData || {}
+    }));
+  } catch (_) { return []; }
+})() : [];
+const influx = datasourceDescriptors.find(source => source.uid === "bg3tavknki9dsb");
+const monitoredMeasurements = [
+  ["WolfLink","gaywfc_players"],
+  ["LimitLink WFC","limitlinkwfc_players"],
+  ["VanzaWFC","vanzawfc_players"],
+  ["OBLITERATE WFC","obliteratewfc_players"],
+  ["MushroomWFC / IKWFC","ikwfc_players"]
+];
+let liveMeasurementData = {ok:false,error:"InfluxDB datasource was not returned by the public Grafana API.",series:{}};
+if (influx) {
+  const queries = monitoredMeasurements.map(([label,measurement],index) => ({
+    refId:String.fromCharCode(65+index),
+    datasource:{type:"influxdb",uid:influx.uid},
+    format:"time_series",
+    intervalMs:30000,
+    maxDataPoints:1000,
+    query:'from(bucket: "rwfc_server") |> range(start: -24h) |> filter(fn: (r) => r._measurement == "'+measurement+'") |> filter(fn: (r) => r._field == "online" or r._field == "active" or r._field == "fc_count") |> last()'
+  }));
+  const queried = await post(BASE+"/api/ds/query",{
+    from:"now-24h",to:"now",queries
+  });
+  liveMeasurementData = {
+    ok:queried.ok,status:queried.status,error:queried.error,
+    series:{}
+  };
+  if (queried.ok) {
+    try {
+      const result=JSON.parse(queried.body).results || {};
+      for (let i=0;i<monitoredMeasurements.length;i++) {
+        const [label,measurement]=monitoredMeasurements[i];
+        const target=result[String.fromCharCode(65+i)] || {};
+        const frames=target.frames || [];
+        liveMeasurementData.series[measurement]={
+          label,state:target.error ? "error" : frames.length ? "populated" : "empty",
+          error:target.error || null,
+          frames:frames.map(frame=>({
+            name:frame.schema && frame.schema.name,
+            fields:(frame.schema && frame.schema.fields || []).map((field,index)=>({
+              name:field.name,labels:field.labels || null,
+              values:frame.data && frame.data.values ? frame.data.values[index] : []
+            }))
+          }))
+        };
+      }
+    } catch(error) {
+      liveMeasurementData.parseError=String(error);
+      liveMeasurementData.preview=queried.body.slice(0,2500);
+    }
+  }
+}
+
+summary.datasourceDescriptors=datasourceDescriptors;
+summary.liveMeasurementData=liveMeasurementData;
 summary.responses.dashboardApiPreview=results.dashboardApi.body.slice(0,2000);
 fs.writeFileSync("wfc-tracker-dashboard.json",JSON.stringify(summary,null,2)+"\n");
 console.log(JSON.stringify({
