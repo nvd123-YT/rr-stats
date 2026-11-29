@@ -31,7 +31,10 @@ const state = {
   selectedRace: null,
   raceProfile: null,
   raceProfileRequestId: 0,
+  trackProfile: null,
+  trackProfileRequestId: 0,
   playerProfile: null,
+  playerProfileRequestId: 0,
   favorites: loadFavorites(),
   detailedAnalytics: (() => { try { return localStorage.getItem("rrstats-detailed-analytics") === "true"; } catch (_) { return false; } })(),
   lastUpdated: null,
@@ -102,6 +105,8 @@ function updateTimeRangeControls() {
     hint.textContent = selectedRangeLabel() + " · player races, performance and VR history; online bests and badges remain lifetime.";
   } else if (state.view === "race-profile") {
     hint.textContent = "Full finishing order and participant details from the RWFC race archive.";
+  } else if (state.view === "track-profile") {
+    hint.textContent = selectedRangeLabel() + " · race history and sampled track analytics.";
   } else if (state.view === "players") {
     hint.textContent = selectedRangeLabel() + " · profile history follows this range; leaderboard ratings are current.";
   } else {
@@ -130,6 +135,14 @@ async function applySelectedTimeRange(nextRange) {
   if (state.view === "player-profile" && state.playerProfile) {
     const profile = state.playerProfile;
     await openPlayer(profile.pid, profile.friendCode, profile.playerName);
+    if (requestId !== state.timeRangeRequestId) return;
+    if (toolbar) toolbar.setAttribute("aria-busy", "false");
+    updateTimeRangeControls();
+    return;
+  }
+
+  if (state.view === "track-profile" && state.trackProfile) {
+    await loadTrackProfilePage(1);
     if (requestId !== state.timeRangeRequestId) return;
     if (toolbar) toolbar.setAttribute("aria-busy", "false");
     updateTimeRangeControls();
@@ -508,7 +521,13 @@ function metaList(items, mode) {
   const list = safeList(items);
   if (!list.length) return '<div class="empty-state">NO DATA</div>';
   const max = Math.max(1, ...list.map(item => Number(item.raceCount) || 0));
-  return analyticsItems(list, 12).map((item, i) => '<div class="meta-item"><div class="meta-item-head"><b><span class="muted mono">' + String(i + 1).padStart(2, "0") + '</span> &nbsp;' + esc(item.name || item.trackName) + '</b><span>' + fmt(item.raceCount) + (mode === "track" ? " races" : "") + '</span></div><div class="bar-meter"><i style="width:' + Math.max(1, (Number(item.raceCount) || 0) / max * 100) + '%"></i></div></div>').join("");
+  return analyticsItems(list, 12).map((item, i) => {
+    const name = item.name || item.trackName || "Unknown track";
+    const title = mode === "track" && item.courseId != null
+      ? '<button class="track-meta-link" type="button" data-action="open-track-record" data-course-id="' + esc(item.courseId) + '" data-track-name="' + esc(name) + '">' + esc(name) + '</button>'
+      : esc(name);
+    return '<div class="meta-item"><div class="meta-item-head"><b><span class="muted mono">' + String(i + 1).padStart(2, "0") + '</span> &nbsp;' + title + '</b><span>' + fmt(item.raceCount) + (mode === "track" ? " races" : "") + '</span></div><div class="bar-meter"><i style="width:' + Math.max(1, (Number(item.raceCount) || 0) / max * 100) + '%"></i></div></div>';
+  }).join("");
 }
 function renderMeta() {
   const g = state.globalStats || {};
@@ -543,10 +562,11 @@ function rateList(items) {
 }
 function setView(view) {
   state.view = view;
-  $(".nav-tab").forEach(button => button.classList.toggle("active", button.dataset.view === (view === "player-profile" ? "players" : view === "race-profile" ? "races" : view)));
+  $$(".nav-tab").forEach(button => button.classList.toggle("active", button.dataset.view === (view === "player-profile" ? "players" : view === "race-profile" ? "races" : view === "track-profile" ? "meta" : view)));
   const headings = {
     overview: ["GLOBAL NETWORK // LIVE INTELLIGENCE", "The grid, <em>right now.</em>", "Combined live Mario Kart Wii population, plus deep Retro WFC race and player analytics."],
     "race-profile": ["RETRO WFC // RACE DOSSIER", "One race, <em>every result.</em>", "Full finishing order, player profiles, character and vehicle setups, and race metadata."],
+    "track-profile": ["RETRO WFC // TRACK DOSSIER", "One track, <em>every race.</em>", "Track-specific race totals, participant and setup trends, and the paginated recorded race history."],
     rooms: ["RETRO WFC // ROOM SCANNER", "Find your <em>next room.</em>", "Live Retro WFC rooms, player VR / BR, room status and current course."],
     races: ["RETRO WFC // RACE LOGS", "Every race, <em>on record.</em>", "Search Retro WFC results by room, player, track, engine class or date."],
     players: ["RETRO WFC // VR RANKINGS", "Know the <em>competition.</em>", "Browse Retro WFC player VR, recent movement and full player histories."],
@@ -569,6 +589,7 @@ function renderView() {
   else if (state.view === "players") root.innerHTML = renderPlayers();
   else if (state.view === "player-profile") root.innerHTML = renderPlayerProfile();
   else if (state.view === "race-profile") root.innerHTML = renderRaceProfile();
+  else if (state.view === "track-profile") root.innerHTML = renderTrackProfile();
   else if (state.view === "meta") root.innerHTML = renderMeta();
   else if (state.view === "networks") {
     root.innerHTML = window.rrNetworkStats && typeof window.rrNetworkStats.render === "function"
@@ -747,7 +768,10 @@ async function loadRaces(page) {
     state.racePage = result.currentPage;
     renderView();
   } catch (error) {
-    $("#raceResults").innerHTML = '<div class="empty-state">RACE QUERY FAILED · ' + esc(error.message) + '</div>';
+    if (state.view === "races") {
+      const results = $("#raceResults");
+      if (results) results.innerHTML = '<div class="empty-state">RACE QUERY FAILED · ' + esc(error.message) + '</div>';
+    }
   }
 }
 async function loadLeaderboard(page) {
@@ -771,10 +795,14 @@ async function loadLeaderboard(page) {
     state.leaderboardPage = Number(payload && payload.currentPage) || state.leaderboardPage;
     renderView();
   } catch (error) {
-    $("#viewContent").innerHTML = '<div class="panel"><div class="empty-state">LEADERBOARD QUERY FAILED · ' + esc(error.message) + '</div></div>';
+    if (state.view === "players") {
+      const root = $("#viewContent");
+      if (root) root.innerHTML = '<div class="panel"><div class="empty-state">LEADERBOARD QUERY FAILED · ' + esc(error.message) + '</div></div>';
+    }
   }
 }
 async function openPlayer(pid, friendCode, playerName) {
+  const requestId = ++state.playerProfileRequestId;
   const returnView = state.view === "player-profile"
     ? (state.playerProfile && state.playerProfile.returnView || "players")
     : state.view;
@@ -798,15 +826,16 @@ async function openPlayer(pid, friendCode, playerName) {
     error: "",
     raceError: ""
   };
+  const profile = state.playerProfile;
+  const isCurrentProfile = () => state.playerProfile === profile && requestId === state.playerProfileRequestId;
   setView("player-profile");
   renderView();
-
-  const profile = state.playerProfile;
   let player = null;
   if (!profile.pid && !profile.friendCode && profile.playerName) {
     try {
       const query = new URLSearchParams({ search: profile.playerName, page: "1", pageSize: "10", sortBy: "rank", ascending: "true" });
       const payload = await api("/leaderboard?" + query.toString());
+      if (!isCurrentProfile()) return;
       const matches = safeList(payload && payload.players).filter(entry =>
         String(entry.name || "").trim().toLowerCase() === profile.playerName.trim().toLowerCase()
       );
@@ -822,6 +851,7 @@ async function openPlayer(pid, friendCode, playerName) {
       profile.pid = player.pid || player.playerId || "";
       profile.friendCode = player.friendCode || player.fc || "";
     } catch (error) {
+      if (!isCurrentProfile()) return;
       profile.loading = false;
       profile.error = "Could not resolve this player through RWFC: " + String(error && error.message || error);
       renderView();
@@ -831,10 +861,12 @@ async function openPlayer(pid, friendCode, playerName) {
   if (profile.friendCode) {
     try {
       player = await api("/leaderboard/player/" + encodeURIComponent(profile.friendCode));
+      if (!isCurrentProfile()) return;
       profile.player = player;
       profile.pid = profile.pid || player.pid || "";
       profile.friendCode = profile.friendCode || player.friendCode || "";
     } catch (error) {
+      if (!isCurrentProfile()) return;
       profile.playerError = String(error && error.message || error);
     }
   }
@@ -842,6 +874,7 @@ async function openPlayer(pid, friendCode, playerName) {
   const resolvedPid = profile.pid || (player && player.pid) || "";
   profile.pid = resolvedPid;
   if (!resolvedPid) {
+    if (!isCurrentProfile()) return;
     profile.loading = false;
     profile.error = "This room roster entry does not include a player ID or a resolvable friend code, so RWFC race history cannot be loaded.";
     renderView();
@@ -858,6 +891,7 @@ async function openPlayer(pid, friendCode, playerName) {
     api("/racestats/player/" + safePid + "/online-bests"),
     api("/badges/by-pid/" + safePid)
   ]);
+  if (!isCurrentProfile()) return;
 
   if (results[0].status === "fulfilled") profile.fullStats = results[0].value;
   if (results[1].status === "fulfilled") profile.raceStats = results[1].value;
@@ -877,8 +911,10 @@ async function openPlayer(pid, friendCode, playerName) {
   if (!profile.vrHistory && profile.friendCode) {
     try {
       profile.vrHistory = await api("/leaderboard/player/" + encodeURIComponent(profile.friendCode) + "/history");
+      if (!isCurrentProfile()) return;
     } catch (_) { profile.vrHistory = null; }
   }
+  if (!isCurrentProfile()) return;
   if (!profile.badges.length && Array.isArray(full.badges)) profile.badges = full.badges;
   if (!profile.raceStats && state.timeRange === "all" && full.raceStats) profile.raceStats = full.raceStats;
 
@@ -889,27 +925,33 @@ async function openPlayer(pid, friendCode, playerName) {
   if (results.every(result => result.status === "rejected")) {
     profile.error = "RWFC returned no profile, race, analytics, VR-history, online-best or badge data for this player.";
   }
-  renderView();
+  if (isCurrentProfile()) renderView();
 }
 
 async function loadPlayerProfileRacePage(page) {
   const profile = state.playerProfile;
   if (!profile || !profile.pid || profile.loading || profile.racesLoading) return;
   const target = Math.max(1, Math.min(Number(page) || 1, profile.racePages || 1));
+  const requestId = profile.racePageRequestId = (profile.racePageRequestId || 0) + 1;
   profile.racesLoading = true;
   profile.raceError = "";
   renderView();
   try {
     const data = await api("/racestats/player/" + encodeURIComponent(profile.pid) +
       "?" + buildPlayerRaceQuery(target, 50));
+    if (state.playerProfile !== profile || profile.racePageRequestId !== requestId) return;
     profile.raceStats = data;
     profile.racePage = Number(data.currentPage) || target;
     profile.racePages = Number(data.totalPages) || 1;
   } catch (error) {
-    profile.raceError = String(error && error.message || error);
+    if (state.playerProfile === profile && profile.racePageRequestId === requestId) {
+      profile.raceError = String(error && error.message || error);
+    }
   } finally {
-    profile.racesLoading = false;
-    renderView();
+    if (state.playerProfile === profile && profile.racePageRequestId === requestId) {
+      profile.racesLoading = false;
+      if (state.view === "player-profile") renderView();
+    }
   }
 }
 
@@ -1073,7 +1115,9 @@ function renderPlayerProfile() {
   const racePage = Number(stats.currentPage) || profile.racePage || 1;
   const racePages = Number(stats.totalPages) || profile.racePages || 1;
   const raceCount = Number(stats.totalRecentRaces != null ? stats.totalRecentRaces : stats.totalRaces) || 0;
-  const backLabel = profile.returnView === "rooms" ? "ROOMS" :
+  const backLabel = profile.returnView === "track-profile" ? "TRACK PROFILE" :
+    profile.returnView === "race-profile" ? "RACE PROFILE" :
+    profile.returnView === "rooms" ? "ROOMS" :
     profile.returnView === "races" ? "RACES" :
     profile.returnView === "meta" ? "META" :
     profile.returnView === "overview" ? "OVERVIEW" : "PLAYER LIST";
@@ -1191,6 +1235,7 @@ function renderRaceProfile() {
   const mode = race.gameMode || "—";
   const backView = dossier.returnView || "races";
   const backLabel = backView === "player-profile" ? "PLAYER PROFILE" :
+    backView === "track-profile" ? "TRACK PROFILE" :
     backView === "overview" ? "OVERVIEW" :
     backView === "meta" ? "META" :
     backView === "rooms" ? "ROOMS" : "RACES";
@@ -1224,6 +1269,128 @@ function renderRaceProfile() {
       '<div><span>GAME MODE</span><b>' + esc(mode) + '</b></div>' +
       '<div><span>ROOM VISIBILITY</span><b>' + publicLabel + '</b></div>' +
       '<div><span>PARTICIPANT RECORDS</span><b>' + fmt(participants.length) + '</b></div>' +
+    '</div></div></section></section>';
+}
+
+function trackProfileQuery(profile, page) {
+  const query = new URLSearchParams();
+  query.set("courseId", String(profile.courseId));
+  const days = selectedDays();
+  if (days) {
+    const to = new Date();
+    const from = new Date(to.getTime() - days * 86400000);
+    query.set("from", from.toISOString());
+    query.set("to", to.toISOString());
+  }
+  query.set("page", String(page || 1));
+  query.set("pageSize", "50");
+  return query.toString();
+}
+async function openTrackProfile(courseId, trackName, returnView) {
+  const numericCourseId = Number(courseId);
+  if (!Number.isFinite(numericCourseId)) return;
+  const requestId = ++state.trackProfileRequestId;
+  state.trackProfile = {
+    courseId: numericCourseId, trackName: trackName || courseDisplayName(null, numericCourseId),
+    returnView: returnView || state.view || "meta", loading: true, error: "",
+    races: [], totalCount: 0, currentPage: 1, totalPages: 1, currentPageSize: 50
+  };
+  setView("track-profile");
+  await loadTrackProfilePage(1, requestId);
+}
+async function loadTrackProfilePage(page, suppliedRequestId) {
+  const profile = state.trackProfile;
+  if (!profile) return;
+  const requestId = suppliedRequestId || ++state.trackProfileRequestId;
+  const targetPage = Math.max(1, Number(page) || 1);
+  profile.loading = true;
+  profile.error = "";
+  if (state.view === "track-profile") renderView();
+  try {
+    const response = await api("/racestats/races?" + trackProfileQuery(profile, targetPage));
+    if (state.trackProfile !== profile || state.trackProfileRequestId !== requestId) return;
+    const result = normalizePage(response);
+    profile.races = result.items; profile.totalCount = result.totalCount;
+    profile.currentPage = result.currentPage; profile.totalPages = result.totalPages;
+    profile.currentPageSize = 50;
+  } catch (error) {
+    if (state.trackProfile !== profile || state.trackProfileRequestId !== requestId) return;
+    profile.error = String(error && error.message || error);
+  } finally {
+    if (state.trackProfile === profile && state.trackProfileRequestId === requestId) {
+      profile.loading = false;
+      if (state.view === "track-profile") renderView();
+    }
+  }
+}
+function renderTrackProfile() {
+  const profile = state.trackProfile;
+  if (!profile) return '<div class="empty-state">Select a track from Meta to open its track dossier.</div>';
+  const sample = safeList(profile.races);
+  const participants = sample.flatMap(race => safeList(race.participants));
+  const racers = new Set(), characters = new Map(), vehicles = new Map(), winners = new Map(), daily = new Map();
+  let cc150 = 0, cc200 = 0;
+  participants.forEach(player => {
+    const key = player.profileId || player.friendCode || player.name;
+    if (key) racers.add(String(key));
+    if (player.characterName) characters.set(player.characterName, (characters.get(player.characterName) || 0) + 1);
+    if (player.vehicleName) vehicles.set(player.vehicleName, (vehicles.get(player.vehicleName) || 0) + 1);
+  });
+  sample.forEach(race => {
+    if (Number(race.engineClassId) === 2) cc150++;
+    if (Number(race.engineClassId) === 1) cc200++;
+    const winner = safeList(race.participants).find(player => Number(player.finishPos) === 1);
+    if (winner && winner.name) winners.set(winner.name, (winners.get(winner.name) || 0) + 1);
+    if (race.timestamp) {
+      const date = new Date(race.timestamp);
+      if (!Number.isNaN(date.getTime())) {
+        const day = date.toISOString().slice(0, 10);
+        daily.set(day, (daily.get(day) || 0) + 1);
+      }
+    }
+  });
+  const ranked = map => Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, 8);
+  const rankPanel = (title, subtitle, entries, suffix) =>
+    '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>' + esc(title) + '</strong><small>' + esc(subtitle) + '</small></div></div><div class="panel-body">' +
+    (entries.length ? '<div class="rank-list">' + entries.map(([name, count], index) =>
+      '<div class="rank-row"><span class="rank-number">' + String(index + 1).padStart(2, "0") + '</span><span class="rank-name">' + esc(name) + '</span><span class="rank-value">' + fmt(count) + (suffix || "") + '</span></div>'
+    ).join("") + '</div>' : '<div class="empty-state">NO SAMPLE DATA RETURNED</div>') + '</div></section>';
+  const activity = Array.from(daily.entries()).sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([day, raceCount]) => ({ dayName: day, raceCount }));
+  const historyRows = sample.map(race => {
+    const winner = safeList(race.participants).find(player => Number(player.finishPos) === 1);
+    const winnerLink = winner ? playerButton({ pid: winner.profileId, friendCode: winner.friendCode, name: winner.name || winner.friendCode || "Unknown racer" }) : "—";
+    return '<tr><td class="mono muted">' + dateTime(race.timestamp) + '</td><td>' + raceDetailButton(race, "RACE #" + fmt(race.raceNumber)) +
+      '</td><td class="mono">' + engineClassLabel(race.engineClassId) + '</td><td>' + safeList(race.participants).length +
+      '</td><td>' + winnerLink + '</td><td>' + esc(race.gameMode || "—") + '</td><td class="mono">' + esc(race.roomId || "—") + '</td></tr>';
+  }).join("");
+  const backLabel = profile.returnView === "player-profile" ? "PLAYER PROFILE" : profile.returnView === "race-profile" ? "RACE PROFILE" : "META";
+  const subtitle = selectedRangeLabel() + " · " + fmt(profile.totalCount) + " matching races";
+  const breakdownNote = 'Breakdowns below use the ' + fmt(sample.length) + ' race records on this page; page through the archive for older results.';
+  return '<div class="player-profile-toolbar"><button class="secondary-button" type="button" data-action="track-profile-back">← BACK TO ' + backLabel + '</button><span class="subnote">TRACK DOSSIER · COURSE ID ' + fmt(profile.courseId) + '</span></div>' +
+    '<section class="panel track-profile-hero"><div><div class="detail-kicker">RETRO WFC TRACK HISTORY</div><h2>' + esc(courseDisplayName(profile.trackName, profile.courseId)) + '</h2><div class="player-profile-subline">' + esc(subtitle) + '</div></div><div class="track-profile-total"><span>RACES RECORDED</span><strong>' + fmt(profile.totalCount) + '</strong><small>' + selectedRangeLabel() + '</small></div></section>' +
+    (profile.error ? '<div class="notice">' + esc(profile.error) + '</div>' : "") +
+    (profile.loading ? '<section class="panel"><div class="loading-state"><span class="loader"></span> Loading track race history…</div></section>' : "") +
+    '<section class="player-profile-section"><div class="stat-pills">' +
+      '<div class="stat-pill"><b>' + fmt(profile.totalCount) + '</b><span>' + esc(selectedRangeLabel()) + ' RACES</span></div>' +
+      '<div class="stat-pill"><b>' + fmt(racers.size) + '</b><span>UNIQUE RACERS IN PAGE SAMPLE</span></div>' +
+      '<div class="stat-pill"><b>' + fmt(participants.length) + '</b><span>PARTICIPANT RECORDS IN SAMPLE</span></div>' +
+      '<div class="stat-pill"><b>' + fmt(cc150) + '</b><span>150CC RACES IN SAMPLE</span></div>' +
+      '<div class="stat-pill"><b>' + fmt(cc200) + '</b><span>200CC RACES IN SAMPLE</span></div>' +
+    '</div><div class="track-profile-sample-note">' + esc(breakdownNote) + '</div></section>' +
+    '<section class="player-profile-section"><div class="dashboard-grid">' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Race activity by day</strong><small>Visible history page · UTC dates</small></div></div><div class="panel-body">' + barChart(activity, "dayName", "raceCount") + '</div></section>' +
+      rankPanel("Most-used characters", "Participant appearances in the current page sample", ranked(characters), "") +
+      rankPanel("Most-used vehicles", "Participant appearances in the current page sample", ranked(vehicles), "") +
+      rankPanel("Most race wins", "First-place finishes in the current page sample", ranked(winners), " WINS") +
+    '</div></section>' +
+    '<section class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Recorded race history</strong><small>' + subtitle + ' · page ' + profile.currentPage + ' of ' + Math.max(1, profile.totalPages) + ' · 50 per page</small></div><span class="panel-kicker">RACE ARCHIVE</span></div>' +
+      '<div class="table-wrap"><table class="data-table"><thead><tr><th>DATE</th><th>RACE</th><th>ENGINE</th><th>RACERS</th><th>WINNER</th><th>MODE</th><th>ROOM</th></tr></thead><tbody>' +
+      (historyRows || '<tr><td colspan="7" class="muted">No races were returned for this track and time range.</td></tr>') +
+      '</tbody></table></div><div class="table-actions"><span class="subnote">Showing ' + fmt(sample.length) + ' of ' + fmt(profile.totalCount) + ' matching races</span><div class="pagination">' +
+      '<button type="button" data-action="track-race-page" data-page="' + Math.max(1, profile.currentPage - 1) + '"' + (profile.currentPage <= 1 || profile.loading ? " disabled" : "") + '>‹</button>' +
+      '<span>PAGE ' + profile.currentPage + ' / ' + Math.max(1, profile.totalPages) + '</span>' +
+      '<button type="button" data-action="track-race-page" data-page="' + Math.min(profile.totalPages, profile.currentPage + 1) + '"' + (profile.currentPage >= profile.totalPages || profile.loading ? " disabled" : "") + '>›</button>' +
     '</div></div></section></section>';
 }
 
@@ -1391,7 +1558,12 @@ document.addEventListener("click", event => {
   else if (action === "player-profile-export-vr") exportPlayerVRHistory();
   else if (action === "player-race-page") loadPlayerProfileRacePage(Number(button.dataset.page));
   else if (action === "open-race-record") openRaceRecord(raceFromButton(button), state.view);
-  else if (action === "race-profile-back") {
+  else if (action === "open-track-record") openTrackProfile(button.dataset.courseId, button.dataset.trackName, state.view);
+  else if (action === "track-race-page") loadTrackProfilePage(Number(button.dataset.page));
+  else if (action === "track-profile-back") {
+    const target = state.trackProfile && state.trackProfile.returnView || "meta";
+    setView(target);
+  } else if (action === "race-profile-back") {
     const target = state.raceProfile && state.raceProfile.returnView || "races";
     setView(target);
   } else if (action === "player-vr-page") {
