@@ -18,6 +18,7 @@
     dawnofthed: { name: "Dawnofthed WFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the public Dawnofthed WFC API snapshot", updatedAt: null, url: "https://dawnofthednetwork.wordpress.com/" },
     newwfc: { name: "NewWFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the NewWFC public MKWii API", updatedAt: null, url: "https://newwfc.xyz/mkw/" },
     cosmoswfc: { name: "Cosmos WFC", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the Cosmos WFC public API snapshot", updatedAt: null, url: "https://cosmos-wfc.com/" },
+    altwfc: { name: "AltWFC / WFZwei", onlinePlayers: null, activePlayers: null, onlineSessions: null, activeSessions: null, rooms: null, roomGroups: [], status: "waiting", detail: "Checking the public WFZwei per-game session table", updatedAt: null, url: "http://zwei.moe:9001/" },
     lastAttempt: null,
     busy: false
   };
@@ -880,6 +881,124 @@
     }
   }
 
+  function parseAltWfcSnapshot(snapshot) {
+    const page = snapshot && snapshot.altwfc && snapshot.altwfc.statsPage;
+    if (!page) return null;
+    const fetchedAt = snapshot.fetchedAt || null;
+    const unavailable = (error, detail) => ({
+      name: "AltWFC / WFZwei", status: "unavailable",
+      onlinePlayers: null, activePlayers: null,
+      onlineSessions: null, activeSessions: null,
+      rooms: null, roomGroups: [], gameRows: [],
+      error: error || "The public WFZwei stats page could not be read.",
+      detail: detail || "The server-collected AltWFC/WFZwei session table is unavailable.",
+      updatedAt: fetchedAt, url: "http://zwei.moe:9001/"
+    });
+    if (!page.ok || Number(page.status) !== 200 || !page.body) {
+      return unavailable(
+        page.error || "WFZwei stats endpoint returned HTTP " + (page.status || "error") + ".",
+        "Waiting for the public AltWFC/WFZwei per-game session page to respond."
+      );
+    }
+
+    const tableRows = [...String(page.body).matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)];
+    if (!tableRows.length) {
+      return unavailable(
+        "WFZwei returned HTML without the expected Game ID / # Players table.",
+        "The public page responded, but its format could not be validated."
+      );
+    }
+    const cellsFor = row => [...row.matchAll(/<t[dh]\b[^>]*>([\s\S]*?)<\/t[dh]>/gi)].map(match =>
+      match[1]
+        .replace(/<[^>]*>/g, " ")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/&amp;/gi, "&")
+        .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
+        .replace(/\s+/g, " ")
+        .trim()
+    );
+    const header = cellsFor(tableRows[0][1]).map(value => value.toLowerCase());
+    if (!header.some(value => value.includes("game id")) ||
+        !header.some(value => value.includes("# players") || value.includes("players"))) {
+      return unavailable(
+        "WFZwei stats table header did not contain Game ID and # Players.",
+        "The public page responded, but RR Stats could not verify its per-game population fields."
+      );
+    }
+
+    const knownMkwiiIds = new Set(["rmce01", "rmcj01", "rmck01", "rmcp01"]);
+    const gameRows = [];
+    for (const row of tableRows.slice(1)) {
+      const cells = cellsFor(row[1]);
+      if (cells.length < 2 || !cells[0]) continue;
+      const gameId = cells[0];
+      const normalizedId = gameId.toLowerCase().replace(/[\s_-]/g, "");
+      const playersText = cells[1].replace(/,/g, "");
+      const players = Number.parseInt(playersText, 10);
+      if (!Number.isFinite(players) || players < 0) continue;
+      const isMarioKartWii = knownMkwiiIds.has(normalizedId) ||
+        ["mariokartwii", "mariokart", "mkwii"].includes(normalizedId) ||
+        /^mariokartwii(?:usa|pal|eur|jpn|japan|korea)$/.test(normalizedId);
+      gameRows.push({ gameId, players, isMarioKartWii });
+    }
+
+    const mkwiiRows = gameRows.filter(row => row.isMarioKartWii);
+    const onlinePlayers = mkwiiRows.reduce((sum, row) => sum + row.players, 0);
+    const parsed = {
+      name: "AltWFC / WFZwei",
+      status: "live",
+      onlinePlayers,
+      activePlayers: null,
+      onlineSessions: null,
+      activeSessions: null,
+      rooms: null,
+      roomGroups: [],
+      gameRows: mkwiiRows,
+      totalGameRows: gameRows.length,
+      error: null,
+      detail: "Live per-game player counts from the public WFZwei stats page. Mario Kart Wii rows are matched by known RMC game IDs; room lists, player names and race history are not published by this page.",
+      updatedAt: fetchedAt,
+      sourceUpdatedAt: fetchedAt,
+      url: "http://zwei.moe:9001/"
+    };
+    const age = fetchedAt ? Date.now() - new Date(fetchedAt).getTime() : Infinity;
+    if (!Number.isFinite(age) || age > INSTANCE_SNAPSHOT_MAX_AGE_MS) {
+      parsed.status = "partial";
+      parsed.error = "Last server-collected WFZwei snapshot is stale (" +
+        (Number.isFinite(age) ? Math.round(age / 60000) + " minutes old" : "timestamp missing") + ").";
+    }
+    return parsed;
+  }
+
+  async function refreshAltWfc() {
+    try {
+      const snapshot = await fetchInstanceSnapshot();
+      const parsed = parseAltWfcSnapshot(snapshot);
+      if (parsed) {
+        networkState.altwfc = parsed;
+        return;
+      }
+      const page = snapshot && snapshot.altwfc && snapshot.altwfc.statsPage;
+      networkState.altwfc = Object.assign({}, networkState.altwfc, {
+        status: "unavailable",
+        onlinePlayers: null, activePlayers: null,
+        onlineSessions: null, activeSessions: null,
+        rooms: null, roomGroups: [], gameRows: [],
+        error: page && page.error || "No valid AltWFC/WFZwei stats snapshot has been published yet.",
+        detail: "Waiting for the scheduled collector to read the public WFZwei stats page.",
+        updatedAt: snapshot && snapshot.fetchedAt || null
+      });
+    } catch (error) {
+      networkState.altwfc = Object.assign({}, networkState.altwfc, {
+        status: "unavailable",
+        onlinePlayers: null, rooms: null, roomGroups: [],
+        error: String(error && error.message || error),
+        detail: "The same-origin AltWFC/WFZwei stats snapshot could not be loaded.",
+        updatedAt: new Date().toISOString()
+      });
+    }
+  }
+
   async function refreshDawnofthed() {
     try {
       const snapshot = await fetchInstanceSnapshot();
@@ -1133,6 +1252,35 @@
         (provider.error ? '<p class="network-error">' + esc(provider.error) + '</p>' : ''));
   }
 
+  function renderAltWfcPage(section) {
+    const provider = networkState.altwfc;
+    const rows = (provider.gameRows || []).map(row =>
+      '<tr><td class="mono">' + esc(row.gameId) + '</td><td>' + fmt(row.players) + '</td></tr>'
+    ).join("");
+    const summary = '<div class="network-section-grid">' +
+      networkStat("MKWII PLAYERS ONLINE", provider.onlinePlayers) +
+      networkStat("ROOM / GROUP COUNT", null) +
+      networkStat("PUBLIC PLAYER RECORDS", null) +
+      networkStat("HISTORICAL RACE DATA", null) +
+      '</div>';
+    if (section === "meta") {
+      return summary + networkPanel("AltWFC / WFZwei per-game population",
+        "The public port-9001 page reports Game ID and # Players only. This table includes only Mario Kart Wii identifiers.",
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>MKWII GAME ID</th><th>PLAYERS ONLINE</th></tr></thead><tbody>' +
+        (rows || '<tr><td colspan="2">No Mario Kart Wii game-ID rows are currently listed. The live table currently reports zero MKWii sessions.</td></tr>') +
+        '</tbody></table></div>' +
+        '<p class="network-section-note">Snapshot checked ' + esc(localTime(provider.updatedAt)) + '. Known Wii disc IDs: RMCE01, RMCJ01, RMCK01 and RMCP01. The source page does not expose rooms or individual players.</p>' +
+        (provider.error ? '<p class="network-error">' + esc(provider.error) + '</p>' : ''));
+    }
+    const messages = {
+      rooms: ["No public room roster", "WFZwei exposes a per-game player-count table only. It does not publish room IDs, room types, hosts, course information or lobby rosters through this stats page."],
+      players: ["No public player directory", "The WFZwei stats page reports player totals by game ID; it does not expose individual player names, profile IDs or friend codes."],
+      races: ["No public race telemetry", "No current room race numbers, courses, finishing orders or historical race archive are exposed by the WFZwei stats page."]
+    };
+    const message = messages[section] || ["No public time-trial feed", "No Mario Kart Wii ghost or time-trial leaderboard endpoint has been verified for AltWFC/WFZwei."];
+    return summary + networkUnavailable(message[0], message[1], provider.error);
+  }
+
   function renderWfcInstanceSection(section, key) {
     if (section === "rooms") return renderInstanceRoomsPage(key);
     if (section === "players") return renderInstancePlayersPage(key);
@@ -1187,7 +1335,8 @@
       Object.assign({}, networkState.ninjawfc, { key: "ninjawfc", url: "http://www.ninjawfc.com/stats.html" }),
       Object.assign({}, networkState.dawnofthed, { key: "dawnofthed", url: "https://dawnofthednetwork.wordpress.com/" }),
       Object.assign({}, networkState.newwfc, { key: "newwfc", url: "https://newwfc.xyz/mkw/" }),
-      Object.assign({}, networkState.cosmoswfc, { key: "cosmoswfc", url: "https://cosmos-wfc.com/" })
+      Object.assign({}, networkState.cosmoswfc, { key: "cosmoswfc", url: "https://cosmos-wfc.com/" }),
+      Object.assign({}, networkState.altwfc, { key: "altwfc", url: "http://zwei.moe:9001/" })
     ];
   }
 
@@ -1229,6 +1378,12 @@
       if (provider.breakdown) {
         substats = '<div class="network-substats"><div><b>' + fmt(telemetry.race) + '</b><span>RACING SLOTS</span></div><div><b>' + fmt(telemetry.battle) + '</b><span>IN BATTLES</span></div><div><b>' + fmt(telemetry.searching) + '</b><span>SEARCHING</span></div><div><b>' + fmt(telemetry.private) + '</b><span>PRIVATE-ROOM SLOTS</span></div></div>';
       }
+    } else if (provider.key === "altwfc") {
+      features = capability("Live MKWii population", provider.onlinePlayers === null ? "unavailable" : "yes", provider.onlinePlayers !== null) +
+        capability("Per-game status table", "yes", true) +
+        capability("Room / player roster", "not published", false) +
+        capability("Historical race archive", "not published", false);
+      substats = '<div class="network-substats"><div><b>' + fmt(provider.totalGameRows) + '</b><span>GAME ROWS IN SOURCE</span></div><div><b>—</b><span>ROOMS NOT EXPOSED</span></div></div>';
     } else {
       const hasRoomData = Array.isArray(provider.roomGroups) && provider.roomGroups.length > 0;
       const hasPlayerData = !!(provider.playerBreakdown && provider.playerBreakdown.rosterEntries);
@@ -1239,7 +1394,7 @@
       substats = '<div class="network-substats"><div><b>' + fmt(provider.activePlayers) + '</b><span>ACTIVE PLAYER SLOTS</span></div><div><b>' + fmt(provider.onlineSessions) + '</b><span>ONLINE CONSOLES</span></div></div>';
     }
     return '<article class="network-card">' +
-      '<div class="network-card-head"><div><div class="network-name">' + esc(provider.name) + '</div><div class="network-source">' + esc(provider.key === "retro" ? "RETRO REWIND / RETRO WFC" : provider.key === "wiimmfi" ? "WIIMMFI PROJECT" : provider.key === "wiilink" ? "WIILINK TEAM" : provider.key === "ikwfc" ? "INSANE KART WFC" : provider.key === "ninjawfc" ? "NINJAWFC" : provider.key === "dawnofthed" ? "DAWNOFTHED WFC" : provider.key === "newwfc" ? "NEWWFC" : "COSMOS WFC") + '</div></div>' + statusLabel(provider) + '</div>' +
+      '<div class="network-card-head"><div><div class="network-name">' + esc(provider.name) + '</div><div class="network-source">' + esc(provider.key === "retro" ? "RETRO REWIND / RETRO WFC" : provider.key === "wiimmfi" ? "WIIMMFI PROJECT" : provider.key === "wiilink" ? "WIILINK TEAM" : provider.key === "ikwfc" ? "INSANE KART WFC" : provider.key === "ninjawfc" ? "NINJAWFC" : provider.key === "dawnofthed" ? "DAWNOFTHED WFC" : provider.key === "newwfc" ? "NEWWFC" : provider.key === "cosmoswfc" ? "COSMOS WFC" : "ALTWFC / WFZWEI") + '</div></div>' + statusLabel(provider) + '</div>' +
       '<div class="network-numbers"><div><span>MKWII PLAYERS ONLINE</span><b>' + fmt(provider.onlinePlayers) + '</b></div><div><span>ACTIVE ROOMS</span><b>' + fmt(provider.rooms) + '</b></div></div>' +
       substats +
       '<p class="network-detail">' + esc(provider.detail || "") + '</p>' +
@@ -1703,6 +1858,7 @@
       if (section === "races") return renderWiiLinkRacesPage();
       if (section === "meta") return renderWiiLinkMetaPage();
     }
+    if (network === "altwfc") return renderAltWfcPage(section);
     if (network === "ikwfc" || network === "ninjawfc" || network === "dawnofthed" || network === "newwfc" || network === "cosmoswfc") {
       return renderWfcInstanceSection(section, network);
     }
@@ -1841,7 +1997,7 @@
     const subtitle = document.querySelector("#viewSubtitle");
     if (eyebrow) eyebrow.textContent = "MARIO KART WII // CROSS-SERVER TELEMETRY";
     if (title) title.innerHTML = "One grid, <em>every server.</em>";
-    if (subtitle) subtitle.textContent = "Compare live populations across Retro WFC, Wiimmfi, WiiLink WFC and other supported networks.";
+    if (subtitle) subtitle.textContent = "Compare live populations across Retro WFC, Wiimmfi, WiiLink WFC, AltWFC / WFZwei and other supported networks.";
     const root = document.querySelector("#viewContent");
     if (!root) return;
     try {
@@ -1884,7 +2040,8 @@
       refreshWfcInstance("ninjawfc", "NinjaWFC", NINJAWFC_API),
       refreshDawnofthed(),
       refreshWfcInstance("newwfc", "NewWFC", "https://newwfc.xyz/api"),
-      refreshCosmosWfc()
+      refreshCosmosWfc(),
+      refreshAltWfc()
     ]);
     networkState.busy = false;
     if (typeof window.updateMetrics === "function") window.updateMetrics();
