@@ -5,6 +5,7 @@ const state = {
   view: "overview",
   timeRange: "all",
   timeRangeRequestId: 0,
+  initialLoadRequestId: 0,
   raceDateOverride: false,
   rooms: [],
   roomStatus: null,
@@ -148,7 +149,6 @@ async function applySelectedTimeRange(nextRange) {
 
   const labels = ["global Meta", "population history", "race archive"];
   const failures = [];
-  if (requestedRange !== state.timeRange) return;
   if (results[0].status === "fulfilled") state.globalStats = results[0].value;
   else { state.globalStats = null; failures.push(labels[0]); }
   if (results[1].status === "fulfilled") state.roomAnalytics = safeList(results[1].value);
@@ -252,43 +252,62 @@ const ago = value => {
   return Math.floor(seconds / 86400) + "d ago";
 };
 const apiPath = path => API + path;
-async function api(path) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-  try {
-    const response = await fetch(apiPath(path), {
-      method: "GET",
-      mode: "cors",
-      cache: "no-store",
-      headers: { "Accept": "application/json" },
-      signal: controller.signal
-    });
-    if (!response.ok) {
-      const message = await response.text().catch(() => "");
-      throw new Error("RWFC API " + response.status + (message ? ": " + message.slice(0, 150) : ""));
+const apiResponseCache = new Map();
+const apiInFlight = new Map();
+const API_TIMEOUT_MS = 10000;
+function apiCacheTtl(path) {
+  if (path === "/roomstatus" || path === "/roomstatus/stats") return 8000;
+  if (path === "/timetrial/tracks") return 10 * 60 * 1000;
+  if (path.startsWith("/multiplier")) return 60 * 1000;
+  return 15000;
+}
+async function apiRequest(path, responseType) {
+  const key = responseType + ":" + path;
+  const now = Date.now();
+  const cached = apiResponseCache.get(key);
+  if (cached && now - cached.at < apiCacheTtl(path)) return cached.value;
+  if (apiInFlight.has(key)) return apiInFlight.get(key);
+
+  const request = (async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), API_TIMEOUT_MS);
+    try {
+      const response = await fetch(apiPath(path), {
+        method: "GET",
+        mode: "cors",
+        cache: "default",
+        headers: { "Accept": responseType === "text" ? "text/plain" : "application/json" },
+        signal: controller.signal
+      });
+      if (!response.ok) {
+        const message = await response.text().catch(() => "");
+        throw new Error("RWFC API " + response.status + (message ? ": " + message.slice(0, 150) : ""));
+      }
+      const value = responseType === "text" ? await response.text() : await response.json();
+      apiResponseCache.set(key, { value, at: Date.now() });
+      return value;
+    } catch (error) {
+      if (error && error.name === "AbortError") {
+        throw new Error("RWFC API request timed out after " + Math.round(API_TIMEOUT_MS / 1000) + " seconds: " + path);
+      }
+      throw error;
+    } finally {
+      clearTimeout(timeout);
     }
-    return await response.json();
+  })();
+
+  apiInFlight.set(key, request);
+  try {
+    return await request;
   } finally {
-    clearTimeout(timeout);
+    apiInFlight.delete(key);
   }
 }
-
-async function apiText(path) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-  try {
-    const response = await fetch(apiPath(path), {
-      method: "GET", mode: "cors", cache: "no-store",
-      headers: { "Accept": "text/plain" }, signal: controller.signal
-    });
-    if (!response.ok) {
-      const message = await response.text().catch(() => "");
-      throw new Error("RWFC API " + response.status + (message ? ": " + message.slice(0, 150) : ""));
-    }
-    return await response.text();
-  } finally {
-    clearTimeout(timeout);
-  }
+function api(path) {
+  return apiRequest(path, "json");
+}
+function apiText(path) {
+  return apiRequest(path, "text");
 }
 function loadFavorites() {
   try { return new Set(JSON.parse(localStorage.getItem("rrstats-favorites") || "[]")); }
@@ -525,56 +544,81 @@ function renderView() {
 }
 async function initialLoad() {
   const requestedRange = state.timeRange;
+  const requestId = ++state.initialLoadRequestId;
   state.loading = true;
-  setApiStatus("", "CONNECTING");
-  const paths = [
-    api("/roomstatus"),
-    api("/roomstatus/stats"),
-    api("/roomstatus/analytics" + selectedDaysSuffix()),
-    api("/racestats/global" + selectedDaysSuffix()),
-    api("/racestats/races?" + buildRaceArchiveQuery(1, 25)),
-    api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=rank&ascending=true"),
-    api("/timetrial/tracks"),
-    api("/leaderboard/stats"),
-    apiText("/multiplier"),
-    apiText("/multiplier?channel=beta")
-  ];
-  const results = await Promise.allSettled(paths);
-  if (requestedRange !== state.timeRange) {
-    state.loading = false;
-    return;
-  }
   state.errors = [];
-  const assign = (index, callback, label) => {
-    if (results[index].status === "fulfilled") callback(results[index].value);
-    else state.errors.push(label);
+  setApiStatus("", "CONNECTING");
+  setNotice("");
+
+  // Keep the most useful feeds first. Apply each result as soon as it arrives
+  // instead of making the entire dashboard wait for its slowest endpoint.
+  const tasks = [
+    { label: "live rooms", load: () => api("/roomstatus"), apply: value => { state.roomStatus = value; state.rooms = safeList(value && value.rooms); } },
+    { label: "room statistics", load: () => api("/roomstatus/stats"), apply: value => { state.roomStats = value; } },
+    { label: "population history", load: () => api("/roomstatus/analytics" + selectedDaysSuffix()), apply: value => { state.roomAnalytics = safeList(value); } },
+    { label: "global race statistics", load: () => api("/racestats/global" + selectedDaysSuffix()), apply: value => { state.globalStats = value; } },
+    { label: "race archive", load: () => api("/racestats/races?" + buildRaceArchiveQuery(1, 25)), apply: value => {
+      const page = normalizePage(value);
+      state.races = page.items;
+      state.raceTotal = page.totalCount;
+      state.racePage = page.currentPage;
+      state.racePages = page.totalPages;
+    } },
+    { label: "VR leaderboard", load: () => api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=rank&ascending=true"), apply: value => {
+      const page = normalizePage({ items: value && value.players, totalCount: value && value.totalCount, totalPages: value && value.totalPages, currentPage: value && value.currentPage });
+      state.leaderboard = page.items;
+      state.leaderboardTotal = page.totalCount;
+      state.leaderboardPages = page.totalPages;
+    } },
+    { label: "track catalogue", load: () => api("/timetrial/tracks"), apply: value => { state.trackCatalog = safeList(value); } },
+    { label: "leaderboard statistics", load: () => api("/leaderboard/stats"), apply: value => { state.leaderboardStats = value; } },
+    { label: "stable VR multiplier", load: () => apiText("/multiplier"), apply: value => { const parsed = Number.parseFloat(value); state.vrMultipliers.stable = Number.isFinite(parsed) ? parsed : null; } },
+    { label: "beta VR multiplier", load: () => apiText("/multiplier?channel=beta"), apply: value => { const parsed = Number.parseFloat(value); state.vrMultipliers.beta = Number.isFinite(parsed) ? parsed : null; } }
+  ];
+
+  let nextTask = 0;
+  let completed = 0;
+  let succeeded = 0;
+  const worker = async () => {
+    while (nextTask < tasks.length && requestId === state.initialLoadRequestId && requestedRange === state.timeRange) {
+      const task = tasks[nextTask++];
+      try {
+        const value = await task.load();
+        if (requestId !== state.initialLoadRequestId || requestedRange !== state.timeRange) return;
+        task.apply(value);
+        succeeded++;
+      } catch (error) {
+        if (requestId !== state.initialLoadRequestId || requestedRange !== state.timeRange) return;
+        const reason = error && error.message ? error.message : "connection failed";
+        state.errors.push(task.label + " (" + reason.slice(0, 100) + ")");
+      } finally {
+        if (requestId === state.initialLoadRequestId && requestedRange === state.timeRange) {
+          completed++;
+          state.loading = completed < tasks.length;
+          updateMetrics();
+          renderView();
+          updateTimestamp();
+          setApiStatus(completed === tasks.length && succeeded === 0 ? "error" : "connected",
+            completed < tasks.length ? "LOADING " + completed + "/" + tasks.length
+              : state.errors.length ? "PARTIAL DATA" : "RWFC CONNECTED");
+          if (completed === tasks.length) {
+            setNotice(state.errors.length
+              ? "Some RWFC feeds are unavailable: " + state.errors.join("; ") + ". Working feeds remain visible; use refresh to retry."
+              : "");
+          } else if (state.errors.length) {
+            setNotice("Some feeds have failed; the remaining feeds are still loading. " + state.errors.join("; "));
+          }
+        }
+      }
+    }
   };
-  assign(0, value => { state.roomStatus = value; state.rooms = safeList(value && value.rooms); }, "live rooms");
-  assign(1, value => { state.roomStats = value; }, "room statistics");
-  assign(2, value => { state.roomAnalytics = safeList(value); }, "population history");
-  assign(3, value => { state.globalStats = value; }, "global race statistics");
-  assign(4, value => {
-    const page = normalizePage(value);
-    state.races = page.items;
-    state.raceTotal = page.totalCount;
-    state.racePage = page.currentPage;
-    state.racePages = page.totalPages;
-  }, "race archive");
-  assign(5, value => { const page = normalizePage({ items: value && value.players, totalCount: value && value.totalCount, totalPages: value && value.totalPages, currentPage: value && value.currentPage }); state.leaderboard = page.items; state.leaderboardTotal = page.totalCount; state.leaderboardPages = page.totalPages; }, "VR leaderboard");
-  assign(6, value => { state.trackCatalog = safeList(value); }, "track catalogue");
-  assign(7, value => { state.leaderboardStats = value; }, "leaderboard statistics");
-  assign(8, value => { const parsed = Number.parseFloat(value); state.vrMultipliers.stable = Number.isFinite(parsed) ? parsed : null; }, "stable VR multiplier");
-  assign(9, value => { const parsed = Number.parseFloat(value); state.vrMultipliers.beta = Number.isFinite(parsed) ? parsed : null; }, "beta VR multiplier");
+
+  await Promise.all(Array.from({ length: Math.min(6, tasks.length) }, () => worker()));
+  if (requestId !== state.initialLoadRequestId || requestedRange !== state.timeRange) return;
   state.loading = false;
+  if (succeeded === 0) setApiStatus("error", "API UNREACHABLE");
+  else setApiStatus("connected", state.errors.length ? "PARTIAL DATA" : "RWFC CONNECTED");
   updateMetrics();
-  updateTimestamp();
-  if (state.errors.length === paths.length) {
-    setApiStatus("error", "API UNREACHABLE");
-    setNotice("The RWFC API could not be reached. Check your connection and try refresh. No sample or simulated statistics are shown.");
-  } else {
-    setApiStatus("connected", state.errors.length ? "PARTIAL DATA" : "RWFC CONNECTED");
-    setNotice(state.errors.length ? "Some feeds did not respond: " + state.errors.join(", ") + ". Available sections remain usable; refresh to retry." : "");
-  }
   renderView();
 }
 async function refreshOverviewCollections() {
@@ -624,6 +668,7 @@ async function refreshSlow() {
     apiText("/multiplier?channel=beta"),
     api("/leaderboard/stats")
   ]);
+  if (requestedRange !== state.timeRange) return;
   if (results[0].status === "fulfilled") state.globalStats = results[0].value;
   if (results[1].status === "fulfilled") state.roomAnalytics = safeList(results[1].value);
   if (results[2].status === "fulfilled") {
