@@ -287,6 +287,9 @@ jobs:
               dawnofthed: { api: dawnofthedApi, probes: legacyPages, portalAsset, portalPaths: portalPathsResult },
               newwfc: {
                 probes: Object.fromEntries(Object.entries(legacyPages).filter(([key]) => key.startsWith('newwfc')))
+              },
+              altwfc: {
+                statsPage: legacyPages.wfzweiPort9001Root
               }
             };
             fs.writeFileSync('wfc-instances-snapshot.json', JSON.stringify(snapshot, null, 2) + '\n');
@@ -320,6 +323,7 @@ jobs:
               newwfcProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('newwfc'))),
               vanzakartProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('vanzakart'))),
               wfzweiProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('wfzwei'))),
+              altwfcStatsPage: pageSummary.wfzweiPort9001Root,
               mkwServerProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('mkwServer'))),
               publicStatsPageProbes: pageSummary,
               dawnofthedPortalAsset: portalAsset,
