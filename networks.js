@@ -110,7 +110,8 @@
           consolePlayerCount: requestedSlots,
           statusBits, mode, role, statusAt,
           statusCode: fields.status == null ? null : fields.status,
-          onlineScope: flags.worldwide ? "Worldwide" : flags.continental ? "Continental" : flags.global ? "Global" : "—"
+          onlineScope: flags.worldwide ? "Worldwide" : flags.continental ? "Continental" : flags.global ? "Global" : "—",
+          feedFields: Object.assign({}, fields, { name1: names[0] || "", name2: names[1] || "" })
         }, flags));
       }
       playersByPid.set(pid, onlinePlayers);
@@ -332,6 +333,15 @@
     const gameStats = gameKey ? statsPayload[gameKey] : {};
     const globalStats = statsPayload.global;
     if (!gameStats || typeof gameStats !== "object" || !globalStats || typeof globalStats !== "object") return null;
+    const gameBreakdown = Object.entries(statsPayload)
+      .filter(([key, value]) => key !== "global" && value && typeof value === "object" && !Array.isArray(value))
+      .map(([game, value]) => ({
+        game,
+        online: number(value.online),
+        active: number(value.active),
+        groups: number(value.groups),
+        extra: Object.fromEntries(Object.entries(value).filter(([key]) => !["online", "active", "groups"].includes(key)))
+      }));
 
     const rooms = groupPayload
       .filter(group => group && (!group.game || String(group.game).toLowerCase() === "mariokartwii"))
@@ -348,7 +358,11 @@
           suspended: String(player.suspend || "0") !== "0",
           connectionMap: String(player.conn_map || ""),
           connectionFailures: number(player.conn_fail) || 0,
-          miis: Array.isArray(player.mii) ? player.mii : []
+          miis: Array.isArray(player.mii) ? player.mii.map(mii => ({
+            name: mii && mii.name ? String(mii.name) : "",
+            hasData: !!(mii && (mii.data || mii.mii))
+          })) : [],
+          rawFields: Object.assign({}, player)
         }));
         return {
           id: String(group.id || "Room " + (index + 1)),
@@ -357,9 +371,11 @@
           host: group.host == null ? "" : String(group.host),
           created: group.created || null,
           suspended: !!group.suspend,
+          joinable: !group.suspend,
           race: group.race || null,
           players,
-          playerSlots: players.reduce((sum, player) => sum + player.consolePlayers, 0)
+          playerSlots: players.reduce((sum, player) => sum + player.consolePlayers, 0),
+          rawFields: Object.fromEntries(Object.entries(group).filter(([key]) => !["players"].includes(key)))
         };
       });
 
@@ -380,8 +396,14 @@
       activePlayers: groupDetailsAvailable === false ? null : activePlayers,
       activeSessions,
       rooms: roomCount, roomGroups: rooms,
+      globalOnline: number(globalStats.online),
+      globalActive: number(globalStats.active),
+      globalGroups: number(globalStats.groups),
+      gameBreakdown,
+      gamePayload: gameStats,
+      globalPayload: globalStats,
       status: "live",
-      detail: "Live Mario Kart Wii stats and room details from WiiLink's public API",
+      detail: "Live Mario Kart Wii stats and WiiLink all-game totals from its public API",
       updatedAt: new Date().toISOString()
     };
   }
@@ -412,8 +434,10 @@
   }
 
   async function refreshWiiLink() {
-    const statsPath = "/stats?game=mariokartwii";
-    const groupsPath = "/groups?game=mariokartwii";
+    // The official WiiLink web client reads the complete public stats and group feeds,
+    // then filters Mario Kart Wii from the returned group list.
+    const statsPath = "/stats";
+    const groupsPath = "/groups";
     const [statsResult, groupsResult] = await Promise.allSettled([
       fetchWiiLinkJson(statsPath),
       fetchWiiLinkJson(groupsPath)
@@ -450,13 +474,35 @@
 
     const groupError = groupsResult.status === "rejected"
       ? explainFeedError(groupsResult.reason) : null;
+    const rooms = parsed.roomGroups || [];
+    const players = rooms.flatMap(room => room.players || []);
+    parsed.roomBreakdown = {
+      public: rooms.filter(room => room.type === "anybody").length,
+      private: rooms.filter(room => room.type === "private").length,
+      joinable: rooms.filter(room => room.joinable).length,
+      suspended: rooms.filter(room => room.suspended).length,
+      withRace: rooms.filter(room => room.race && Number(room.race.num || 0) > 0).length,
+      withHost: rooms.filter(room => !!room.host).length,
+      versus: rooms.filter(room => String(room.region).toLowerCase() === "vs").length,
+      battle: rooms.filter(room => String(room.region).toLowerCase() === "bt").length
+    };
+    parsed.playerBreakdown = {
+      rosterEntries: players.length,
+      localSlots: players.reduce((sum, player) => sum + (number(player.consolePlayers) || 0), 0),
+      withFriendCode: players.filter(player => !!player.friendCode).length,
+      withVersusElo: players.filter(player => number(player.versusElo) !== null).length,
+      withBattleElo: players.filter(player => number(player.battleElo) !== null).length,
+      suspended: players.filter(player => player.suspended).length,
+      connectionFailures: players.reduce((sum, player) => sum + (number(player.connectionFailures) || 0), 0),
+      miiSlots: players.reduce((sum, player) => sum + (player.miis || []).length, 0)
+    };
     networkState.wiilink = Object.assign({
       name: "WiiLink WFC",
       regions: [],
       error: groupError,
       detail: groupError
-        ? "Console/session and room totals are live; player-slot counts are withheld because room detail failed"
-        : "Live Mario Kart Wii population, rooms, player ELO and connection telemetry"
+        ? "Console/session and room totals are live; player-slot and room details are incomplete because the group feed failed"
+        : "Live Mario Kart Wii group/player telemetry plus WiiLink all-game totals"
     }, parsed, {
       status: groupError ? "partial" : "live"
     });
@@ -727,12 +773,22 @@
   }
 
   function renderWiimmfiPlayerRows(players) {
-    const rows = (players || []).map(player => '<tr><td><b>' + esc(player.name) + '</b></td><td>' + esc(player.mode || "—") +
-      '</td><td>' + esc(player.role || "—") + '</td><td class="mono">' + esc(player.room || "—") +
-      '</td><td class="mono">' + esc(player.region || "—") + '</td><td>' +
-      esc(player.privateRoom ? "Private" : "Public") + ' · ' + esc(player.onlineScope || "—") + '</td></tr>').join("");
-    return '<div class="table-wrap"><table class="data-table"><thead><tr><th>PLAYER</th><th>STATE</th><th>ROLE</th><th>ROOM</th><th>REGION</th><th>ACCESS / SCOPE</th></tr></thead><tbody>' +
-      (rows || '<tr><td colspan="6">No player records are present in the current feed.</td></tr>') +
+    const rows = (players || []).map(player => {
+      const fields = Object.entries(player.feedFields || {})
+        .filter(([key]) => !["name1", "name2"].includes(key.toLowerCase()));
+      const raw = fields.length
+        ? '<details class="network-raw-fields"><summary>ALL STATUS FIELDS · ' + fields.length + '</summary><div>' +
+          fields.map(([key, value]) => '<span><b>' + esc(key) + '</b><i>' + esc(value) + '</i></span>').join("") +
+          '</div></details>' : "";
+      return '<tr><td><b>' + esc(player.name) + '</b><div class="subnote mono">PID ' + esc(player.pid || "—") + ' · SLOT ' + fmt(player.slot) + '/' + fmt(player.consolePlayerCount) + '</div>' +
+        raw + '</td><td>' + esc(player.mode || "—") + '</td><td>' + esc(player.role || "—") +
+        '</td><td class="mono">' + esc(player.room || "—") + '</td><td class="mono">' + esc(player.region || "—") +
+        '</td><td>' + esc(player.privateRoom ? "Private" : "Public") + ' · ' + esc(player.onlineScope || "—") +
+        '</td><td>' + (player.statusAt ? esc(localTime(player.statusAt)) : "—") +
+        '</td><td class="mono">' + fmt(player.statusBits) + '</td></tr>';
+    }).join("");
+    return '<div class="table-wrap"><table class="data-table"><thead><tr><th>PLAYER / RAW FEED</th><th>STATE</th><th>ROLE</th><th>ROOM</th><th>REGION</th><th>ACCESS / SCOPE</th><th>STATUS CHANGED</th><th>STATUS BITS</th></tr></thead><tbody>' +
+      (rows || '<tr><td colspan="8">No player records are present in the current feed.</td></tr>') +
       '</tbody></table></div>';
   }
 
@@ -871,26 +927,56 @@
     const players = allWiiLinkPlayers();
     const byVs = visibleRecords(players.filter(p => number(p.versusElo) !== null).slice().sort((a, b) => b.versusElo - a.versusElo), 8);
     const byBattle = visibleRecords(players.filter(p => number(p.battleElo) !== null).slice().sort((a, b) => b.battleElo - a.battleElo), 8);
-    const failures = players.reduce((sum, p) => sum + (number(p.connectionFailures) || 0), 0);
-    const slots = players.reduce((sum, p) => sum + (number(p.consolePlayers) || 0), 0);
-    const rankRows = items => '<div class="rank-list">' + (items.length ? items.map((p, i) =>
+    const games = visibleRecords(w.gameBreakdown || [], 100);
+    const gameRows = games.map(item => '<tr><td><b>' + esc(item.game) + '</b></td><td>' + fmt(item.online) +
+      '</td><td>' + fmt(item.active) + '</td><td>' + fmt(item.groups) +
+      '</td><td>' + (Object.keys(item.extra || {}).length ? esc(JSON.stringify(item.extra)) : "—") + '</td></tr>').join("");
+    const playerSummary = w.playerBreakdown || {};
+    const roomSummary = w.roomBreakdown || {};
+    const rankRows = (items, field, suffix) => '<div class="rank-list">' + (items.length ? items.map((p, i) =>
       '<div class="rank-row"><span class="rank-number">' + String(i + 1).padStart(2, "0") +
       '</span><span class="rank-name">' + esc(p.name) + '<div class="subnote">' + esc(p.roomId) +
-      '</div></span><span class="rank-value">' + fmt(p.versusElo) + '</span></div>').join("")
+      '</div></span><span class="rank-value">' + fmt(p[field]) + suffix + '</span></div>').join("")
       : '<div class="empty-state">NO LIVE ELO ROWS</div>') + '</div>';
-    const battleRows = items => '<div class="rank-list">' + (items.length ? items.map((p, i) =>
-      '<div class="rank-row"><span class="rank-number">' + String(i + 1).padStart(2, "0") +
-      '</span><span class="rank-name">' + esc(p.name) + '<div class="subnote">' + esc(p.roomId) +
-      '</div></span><span class="rank-value">' + fmt(p.battleElo) + '</span></div>').join("")
-      : '<div class="empty-state">NO LIVE ELO ROWS</div>') + '</div>';
+    const allGameStats = networkPanel("WiiLink network-wide totals", "All-game counters from the official /stats feed; these are not Mario Kart Wii-only totals",
+      '<div class="network-section-grid">' +
+      networkStat("ALL-GAME ONLINE", w.globalOnline) +
+      networkStat("ALL-GAME ACTIVE", w.globalActive) +
+      networkStat("ALL-GAME GROUPS", w.globalGroups) +
+      '</div><div class="network-raw-grid">' +
+      Object.entries(w.globalPayload || {}).map(([key, value]) => '<div><span>' + esc(key) + '</span><b>' + esc(value) + '</b></div>').join("") +
+      '</div>');
     return '<div class="network-section-grid">' +
+      networkStat("MKWII PLAYERS ONLINE", w.onlinePlayers) +
+      networkStat("ACTIVE PLAYER SLOTS", w.activePlayers) +
       networkStat("ONLINE CONSOLES", w.onlineSessions) +
-      networkStat("PLAYER SLOTS", w.onlinePlayers) +
-      networkStat("LOCAL PLAYER SLOTS", slots) +
-      networkStat("CONNECTION FAILURES", failures) +
-      '</div><div class="lower-grid">' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Live VS ELO leaders</strong><small>Only currently visible WiiLink players</small></div></div><div class="panel-body">' + rankRows(byVs) + '</div></section>' +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Live Battle ELO leaders</strong><small>Kept separate from VS ELO</small></div></div><div class="panel-body">' + battleRows(byBattle) + '</div></section></div>';
+      networkStat("ACTIVE CONSOLES", w.activeSessions) +
+      networkStat("ACTIVE GROUPS", w.rooms) +
+      networkStat("VISIBLE PLAYER RECORDS", playerSummary.rosterEntries) +
+      networkStat("LOCAL PLAYER SLOTS", playerSummary.localSlots) +
+      networkStat("CONNECTION FAILURES", playerSummary.connectionFailures) +
+      networkStat("PUBLIC GROUPS", roomSummary.public) +
+      networkStat("PRIVATE GROUPS", roomSummary.private) +
+      networkStat("JOINABLE GROUPS", roomSummary.joinable) +
+      networkStat("SUSPENDED GROUPS", roomSummary.suspended) +
+      networkStat("GROUPS WITH RACE DATA", roomSummary.withRace) +
+      networkStat("VERSUS GROUPS", roomSummary.versus) +
+      networkStat("BATTLE GROUPS", roomSummary.battle) +
+      networkStat("PLAYERS WITH FRIEND CODES", playerSummary.withFriendCode) +
+      networkStat("PLAYERS WITH VS ELO", playerSummary.withVersusElo) +
+      networkStat("PLAYERS WITH BATTLE ELO", playerSummary.withBattleElo) +
+      networkStat("SUSPENDED PLAYERS", playerSummary.suspended) +
+      networkStat("MII RECORDS", playerSummary.miiSlots) +
+      '</div>' + allGameStats +
+      networkPanel("WiiLink per-game online statistics", "Every game counter returned by the public /stats feed",
+        '<div class="table-wrap"><table class="data-table"><thead><tr><th>GAME KEY</th><th>ONLINE</th><th>ACTIVE</th><th>GROUPS</th><th>OTHER FIELDS</th></tr></thead><tbody>' +
+        (gameRows || '<tr><td colspan="5">No per-game counters were returned.</td></tr>') + '</tbody></table></div>') +
+      '<div class="lower-grid">' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Live VS ELO leaders</strong><small>Only currently visible WiiLink players</small></div></div><div class="panel-body">' + rankRows(byVs, "versusElo", " ELO") + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Live Battle ELO leaders</strong><small>Kept separate from VS ELO</small></div></div><div class="panel-body">' + rankRows(byBattle, "battleElo", " ELO") + '</div></section></div>' +
+      networkPanel("WiiLink data coverage", "Fields made available by the live room and player endpoints",
+        '<p class="network-section-note">Group metadata includes ID, game, match type, creation time, joinability, host, MKWii matchmaking type and active race number, course and engine class. Player metadata includes name, profile ID, friend code, VS / Battle ELO, local-player count, connection map, connection failures, suspension state and Mii names where present.</p>' +
+        (w.error ? '<p class="network-error" style="margin-top:10px">' + esc(w.error) + '</p>' : ''));
   }
 
   function renderNetworkSection(section, network) {
