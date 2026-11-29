@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T08:11:42.959Z",
+  "fetchedAt": "2026-11-29T08:18:59.284Z",
   "collector": "GitHub Actions",
   "discoveryOnly": true,
   "sources": {
@@ -19,6 +19,30 @@
       "contentType": "text/html; charset=utf-8",
       "error": null,
       "bytes": 235075
+    },
+    "mkwlbsHome": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://mkwlbs.com/",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "bytes": 31796
+    },
+    "chadsoftJs": {
+      "ok": false,
+      "status": 404,
+      "finalUrl": "https://chadsoft.co.uk/time-trials/script/time-trials.js",
+      "contentType": "text/html;charset=utf-8",
+      "error": "HTTP 404: <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<head>\r\n<meta http-equiv=\"Content-Type\" cont",
+      "bytes": 0
+    },
+    "chadsoftSample": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://chadsoft.co.uk/time-trials/leaderboard/08/1AE1A7D894960B38E09E7494373378D87305A163/00.html",
+      "contentType": "text/html; charset=utf-8",
+      "error": null,
+      "bytes": 22214
     },
     "chadsoftOriginal": {
       "ok": true,
@@ -42,7 +66,7 @@
       "finalUrl": "https://www.mariokart64.com/mkw/",
       "contentType": "text/html; charset=utf-8",
       "error": null,
-      "bytes": 12102
+      "bytes": 12076
     }
   }
 }
