@@ -551,3 +551,34 @@ body{
   to{filter:brightness(1.22);transform:translateY(-1px)}
 }
 .time-range-button:disabled{opacity:.5;cursor:wait}
+
+
+/* Full-page race dossier */
+.race-profile-hero{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  padding:22px 24px;margin-bottom:14px;
+  background:
+    radial-gradient(ellipse at 90% 10%,rgba(98,215,232,.12),transparent 42%),
+    linear-gradient(135deg,rgba(27,44,72,.98),rgba(14,24,42,.98));
+}
+.race-profile-identity{min-width:0}
+.race-profile-identity h2{
+  margin:5px 0 8px;font:800 clamp(24px,4vw,36px) var(--sans);
+  letter-spacing:-1.2px;color:#edf4ff;overflow-wrap:anywhere;
+}
+.race-profile-winner{
+  flex:0 0 auto;min-width:170px;text-align:right;padding-left:18px;
+  border-left:1px solid rgba(143,169,214,.2);
+}
+.race-profile-winner span,.race-profile-winner small{
+  display:block;color:#91a6c5;font:9px var(--mono);letter-spacing:.7px;
+}
+.race-profile-winner strong{
+  display:block;margin:5px 0;color:#a9c5ff;font:800 17px var(--sans);
+}
+.race-profile-winner .player-link{font:inherit}
+.race-profile-nav{margin-top:0}
+@media(max-width:700px){
+  .race-profile-hero{align-items:flex-start;flex-direction:column;padding:17px}
+  .race-profile-winner{text-align:left;border-left:0;border-top:1px solid rgba(143,169,214,.2);padding:12px 0 0;width:100%}
+}
