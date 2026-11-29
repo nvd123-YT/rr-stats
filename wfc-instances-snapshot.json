@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T08:04:15.224Z",
+  "fetchedAt": "2026-11-29T08:05:30.807Z",
   "collector": "GitHub Actions",
   "instances": {
     "ninjawfc": {
@@ -109,6 +109,80 @@
       {
         "token": "online",
         "excerpt": " \n        // Store all rooms for filtering in global scope\n        window.allRooms = validRooms;\n        \n        // If API returns data but no valid rooms found, assume no one is online\n        if (validRooms.length === 0) {\n            updateStatus('connected', 'No rooms available');\n            document.getElementById('roomsContainer').innerHTML = \n                '<div class=\"no-rooms\">No one is online right now. How Lonely...</div>';\n        } else {\n            // Apply current filter\n    "
+      }
+    ]
+  },
+  "ikwfcRoomsAsset": {
+    "ok": true,
+    "status": 200,
+    "contentType": "application/javascript",
+    "finalUrl": "http://thf-mods.com:91/status/assets/js/rooms.js",
+    "bytes": 7147,
+    "error": null,
+    "strings": [
+      "roomsContainer",
+      ">No one is online right now. How Lonely...</div>",
+      ";\n        if (room.rk) {\n            gamemodeId = room.rk.split(",
+      "avatar-${player.fc || Math.random()}",
+      ">${player.ev}</span></div>",
+      ">${player.eb}</span></div>",
+      "player-card${isWFCOwner ? ",
+      "player-info",
+      "player-name",
+      ">FC: ${playerFC}</div>\n                            ${scoresHTML.length > 0 ? ",
+      "player-scores",
+      ");\n\n        const roomInfo = ",
+      "room-info",
+      ">#${room.race.num}</span>\n                    </div>\n                    <div class=",
+      ">${sanitizeHTML(room.race.course)}</span>\n                    </div>\n                    <div class=",
+      ">${room.race.cc === 1 ? ",
+      " : room.race.cc === 2 ? ",
+      " : room.race.cc === 3 ? ",
+      "friend-room",
+      "room-header",
+      "room-id",
+      "room-gamemode ${!room.rk ? ",
+      "Click to filter by ${!room.rk ? ",
+      "}${gamemodeName}\n                    </div>\n                </div>\n                ${roomInfo}\n                <div class=",
+      ">👥 Players (${players.length})</div>\n                    <div class=",
+      ">\n                        ${playersHTML}\n                    </div>\n                </div>\n                ${players.length > 1 ? ",
+      "window.showConnectionMap(${JSON.stringify(room).replace(/"
+    ],
+    "contexts": [
+      {
+        "token": "rooms",
+        "excerpt": ", regions] of Object.entries(MODPACK_GAMEMODE_MAP)) {\n        if (regions[regionId]) {\n            return packName;\n        }\n    }\n    return null;\n}\n\nexport function renderRooms(rooms) {\n    const container = document.getElementById('roomsContainer');\n    \n    if (!rooms || rooms.length === 0) {\n        container.innerHTML = '<div class=\"no-rooms\">No one is online right now. How Lonely...</div>';\n        return;\n    }\n\n    const modpackFilter = document.getElementById('modpack-filter').value;\n"
+      },
+      {
+        "token": "online",
+        "excerpt": "oms) {\n    const container = document.getElementById('roomsContainer');\n    \n    if (!rooms || rooms.length === 0) {\n        container.innerHTML = '<div class=\"no-rooms\">No one is online right now. How Lonely...</div>';\n        return;\n    }\n\n    const modpackFilter = document.getElementById('modpack-filter').value;\n\n    const roomsHTML = rooms.map(room => {\n        const players = Object.values(room.players);\n        const hostPlayer = players.find(p => room.host === Object.keys(room.players).f"
+      }
+    ]
+  },
+  "ikwfcFiltersAsset": {
+    "ok": true,
+    "status": 200,
+    "contentType": "application/javascript",
+    "finalUrl": "http://thf-mods.com:91/status/assets/js/filters.js",
+    "bytes": 8606,
+    "error": null,
+    "strings": [
+      "./rooms.js",
+      "friend-rooms-toggle-container",
+      "friendRoomsToggle",
+      "friendRoomsToggle",
+      "friendRoomsToggle",
+      "friendRoomsToggle",
+      "s a friend room, only include if toggle is enabled\n            if (!room.rk && room.game === ",
+      "roomsContainer",
+      "Friend Rooms",
+      ">No rooms found for ",
+      "friendRoomsToggle"
+    ],
+    "contexts": [
+      {
+        "token": "rooms",
+        "excerpt": "import { MODPACK_GAMEMODE_MAP, GAMEMODE_MAP } from './config.js';\nimport { renderRooms } from './rooms.js';\n\n// Populate modpack filter dropdown\nexport function populateModpackFilter() {\n    const filterSelect = document.getElementById('modpack-filter');\n    const currentValue = filterSelect.value;\n    \n    // Clear existing options except \"All Modpacks\"\n    while (filterSelect.options.length > 1) {\n        filter"
       }
     ]
   },
@@ -503,7 +577,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://zwei.moe:9001/",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:05:23.065963</i><br>\n    </html>",
         "error": null
       },
       "wfzweiPort9001Stats": {
@@ -511,7 +585,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://zwei.moe:9001/stats",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:05:23.065963</i><br>\n    </html>",
         "error": null
       },
       "wfzweiIp9001Root": {
@@ -519,7 +593,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://172.104.88.237:9001/",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:05:23.065963</i><br>\n    </html>",
         "error": null
       },
       "wfzweiIp9001Stats": {
@@ -527,7 +601,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://172.104.88.237:9001/stats",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:05:23.065963</i><br>\n    </html>",
         "error": null
       },
       "wfzweiAltIp9001Root": {
@@ -826,7 +900,7 @@
       "status": 200,
       "contentType": "text/html",
       "finalUrl": "http://zwei.moe:9001/",
-      "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:04:07.448272</i><br>\n    </html>",
+      "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>mprimeds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 08:05:23.065963</i><br>\n    </html>",
       "error": null
     }
   }
