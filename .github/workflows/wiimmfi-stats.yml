@@ -1,6 +1,11 @@
 name: Collect Wiimmfi live stats
 
 on:
+  push:
+    paths:
+      - '.github/workflows/wiimmfi-stats.yml'
+      - 'networks.js'
+      - 'wiimmfi-snapshot.json'
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
