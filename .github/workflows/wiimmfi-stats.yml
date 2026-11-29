@@ -233,7 +233,18 @@ jobs:
               ['wfzweiIp9001Root', 'http://172.104.88.237:9001/'],
               ['wfzweiIp9001Stats', 'http://172.104.88.237:9001/stats'],
               ['wfzweiAltIp9001Root', 'http://104.131.93.87:9001/'],
-              ['wfzweiAltIp9001Stats', 'http://104.131.93.87:9001/stats']
+              ['wfzweiAltIp9001Stats', 'http://104.131.93.87:9001/stats'],
+              ['mkwServerRootHttps', 'https://mkw-server.xyz/'],
+              ['mkwServerRootHttp', 'http://mkw-server.xyz/'],
+              ['mkwServerStatsHttps', 'https://mkw-server.xyz/api/stats?game=mariokartwii'],
+              ['mkwServerRoomsHttps', 'https://mkw-server.xyz/api/rooms?game=mariokartwii'],
+              ['mkwServerStatsHttp', 'http://mkw-server.xyz/api/stats?game=mariokartwii'],
+              ['mkwServerRoomsHttp', 'http://mkw-server.xyz/api/rooms?game=mariokartwii'],
+              ['mkwServerNasRootHttps', 'https://nas.mkw-server.xyz/'],
+              ['mkwServerNasStatsHttps', 'https://nas.mkw-server.xyz/api/stats?game=mariokartwii'],
+              ['mkwServerNasRoomsHttps', 'https://nas.mkw-server.xyz/api/rooms?game=mariokartwii'],
+              ['mkwServerNasStatsHttp', 'http://nas.mkw-server.xyz/api/stats?game=mariokartwii'],
+              ['mkwServerNasRoomsHttp', 'http://nas.mkw-server.xyz/api/rooms?game=mariokartwii']
             ];
             const portalPaths = [
               ['apiStats', 'http://172.8.199.18/api/stats?game=mariokartwii'],
@@ -309,6 +320,7 @@ jobs:
               newwfcProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('newwfc'))),
               vanzakartProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('vanzakart'))),
               wfzweiProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('wfzwei'))),
+              mkwServerProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('mkwServer'))),
               publicStatsPageProbes: pageSummary,
               dawnofthedPortalAsset: portalAsset,
               dawnofthedPortalPaths: Object.fromEntries(Object.entries(portalPathsResult).map(([key, value]) => [key, {
