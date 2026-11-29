@@ -78,7 +78,7 @@ function buildPlayerRaceQuery(page, pageSize) {
   return query.toString();
 }
 function updateTimeRangeControls() {
-  $(".time-range-button").forEach(button => {
+  $$(".time-range-button").forEach(button => {
     const active = button.dataset.range === state.timeRange;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", active ? "true" : "false");
