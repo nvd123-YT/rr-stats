@@ -391,7 +391,7 @@ async function initialLoad() {
     api("/roomstatus/stats"),
     api("/roomstatus/analytics"),
     api("/racestats/global"),
-    api("/racestats/races?page=1&pageSize=25),
+    api("/racestats/races?page=1&pageSize=25"),
     api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false"),
     api("/timetrial/tracks"),
     api("/leaderboard/stats"),
