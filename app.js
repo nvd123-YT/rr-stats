@@ -685,7 +685,7 @@ async function openPlayer(pid, friendCode) {
   if (!profile.badges.length && Array.isArray(full.badges)) profile.badges = full.badges;
   if (!profile.raceStats && full.raceStats) profile.raceStats = full.raceStats;
 
-  const stats = profile.raceStats || full.raceStats || {};
+  const stats = profile.raceStats || (state.timeRange === "all" ? full.raceStats : null) || {};
   profile.racePage = Number(stats.currentPage) || 1;
   profile.racePages = Number(stats.totalPages) || 1;
   profile.loading = false;
@@ -903,7 +903,7 @@ function renderPlayerProfile() {
       '<div class="stat-pill"><b>' + signed(gain24) + '</b><span>24H VR CHANGE</span></div>' +
       '<div class="stat-pill"><b>' + signed(gain7) + '</b><span>7D VR CHANGE</span></div>' +
       '<div class="stat-pill"><b>' + signed(gain30) + '</b><span>30D VR CHANGE</span></div>' +
-      '<div class="stat-pill"><b>' + (analytics.winRate == null ? "—" : Number(analytics.winRate).toFixed(1) + "%") + '</b><span>ALL-TIME WIN RATE</span></div>' +
+      '<div class="stat-pill"><b>' + (analytics.winRate == null ? "—" : Number(analytics.winRate).toFixed(1) + "%") + '</b><span>' + esc(selectedRangeLabel()) + ' WIN RATE</span></div>' +
       '<div class="stat-pill"><b>' + fmt(stats.totalFramesIn1st) + '</b><span>FRAMES IN 1ST</span></div>' +
       '<div class="stat-pill"><b>' + fmt(stats.kartRaces) + '</b><span>KART RACES</span></div>' +
       '<div class="stat-pill"><b>' + fmt(stats.bikeRaces) + '</b><span>BIKE RACES</span></div>' +
@@ -914,10 +914,10 @@ function renderPlayerProfile() {
         ' · ' + (currentRoomPlayer && currentRoomPlayer.br != null ? fmt(currentRoomPlayer.br) + ' BR' : "BR unavailable") +
         ' · ' + esc(courseDisplayName(currentRoom.race && currentRoom.race.trackName, currentRoom.race && currentRoom.race.courseId)) +
         '</div></section>' : "") +
-      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Badges</strong><small>Badge IDs returned by the RWFC player record</small></div><span class="panel-kicker">' + fmt(profile.badges.length) + ' EARNED</span></div><div class="panel-body">' + badges + '</div></section>' +
+      '<section class="panel"><div class="panel-head"><div class="panel-title"><strong>Lifetime badges</strong><small>All badge IDs returned by the RWFC player record</small></div><span class="panel-kicker">' + fmt(profile.badges.length) + ' EARNED</span></div><div class="panel-body">' + badges + '</div></section>' +
     '</section>' +
 
-    '<section id="profile-races" class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>All recorded races</strong><small>' + fmt(raceCount) + ' race records · page ' + racePage + ' of ' + racePages + ' · 50 per page</small></div><span class="panel-kicker">RACE ARCHIVE</span></div>' +
+    '<section id="profile-races" class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Recorded races · ' + selectedRangeLabel() + '</strong><small>' + fmt(raceCount) + ' race records · page ' + racePage + ' of ' + racePages + ' · 50 per page</small></div><span class="panel-kicker">RACE ARCHIVE</span></div>' +
       (profile.racesLoading ? '<div class="loading-state"><span class="loader"></span> Loading race page…</div>' : "") +
       (profile.raceError ? '<div class="notice">' + esc(profile.raceError) + '</div>' : "") +
       '<div class="table-wrap"><table class="data-table"><thead><tr><th>DATE</th><th>TRACK</th><th>PLACE</th><th>CHARACTER</th><th>VEHICLE</th><th>TIME</th><th>RACERS</th><th>ROOM / RACE</th><th>MODE</th></tr></thead><tbody>' +
@@ -928,7 +928,7 @@ function renderPlayerProfile() {
       '<button type="button" data-action="player-race-page" data-page="' + Math.min(racePages, racePage + 1) + '"' + (racePage >= racePages || profile.racesLoading ? " disabled" : "") + '>›</button>' +
       '</div></div></section></section>' +
 
-    '<section id="profile-vr" class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>All-time VR progression</strong><small>' + fmt(history.length) + ' recorded rating changes · ' + shortDate(historyResponse.fromDate) + ' through ' + shortDate(historyResponse.toDate) + '</small></div><span class="panel-kicker">VR HISTORY</span></div>' +
+    '<section id="profile-vr" class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>VR progression · ' + selectedRangeLabel() + '</strong><small>' + fmt(history.length) + ' recorded rating changes · ' + shortDate(historyResponse.fromDate) + ' through ' + shortDate(historyResponse.toDate) + '</small></div><span class="panel-kicker">VR HISTORY</span></div>' +
       '<div class="panel-body"><div class="player-profile-vr-summary"><div><span>STARTING VR</span><b>' + fmt(historyResponse.startingVR) + '</b></div><div><span>CURRENT / ENDING VR</span><b>' + fmt(historyResponse.endingVR != null ? historyResponse.endingVR : vr) + '</b></div><div><span>NET CHANGE</span><b>' + signed(totalHistoryChange) + '</b></div></div>' +
       historyChart + '<div class="table-wrap"><table class="data-table"><thead><tr><th>DATE</th><th>VR CHANGE</th><th>TOTAL VR</th></tr></thead><tbody>' +
       (historyRows || '<tr><td colspan="3">No all-time VR history returned.</td></tr>') +
@@ -956,7 +956,7 @@ function renderPlayerProfile() {
         (trackRows || '<tr><td colspan="5">No track performance data.</td></tr>') + '</tbody></table></div></section>' +
     '</section>' +
 
-    '<section id="profile-bests" class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Online personal bests</strong><small>Fastest recorded online finish per track and engine class</small></div><span class="panel-kicker">' + fmt(profile.onlineBests.length) + ' BESTS</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>TRACK</th><th>ENGINE</th><th>BEST TIME</th><th>MODE</th><th>ACHIEVED</th></tr></thead><tbody>' +
+    '<section id="profile-bests" class="player-profile-section"><section class="panel"><div class="panel-head"><div class="panel-title"><strong>Lifetime online personal bests</strong><small>Fastest recorded online finish per track and engine class · not time-filtered</small></div><span class="panel-kicker">' + fmt(profile.onlineBests.length) + ' BESTS</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>TRACK</th><th>ENGINE</th><th>BEST TIME</th><th>MODE</th><th>ACHIEVED</th></tr></thead><tbody>' +
       (onlineBestRows || '<tr><td colspan="5">No online best records returned.</td></tr>') +
       '</tbody></table></div></section></section>';
 }
