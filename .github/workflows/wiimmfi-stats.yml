@@ -189,6 +189,13 @@ jobs:
               ['twilit', 'https://wfc.twilightgamez.net/?page=stats'],
               ['varonfi', 'https://varonfi.tk/'],
               ['newwfcStats', 'https://stats.newwfc.xyz/'],
+              ['newwfcApiHttp', 'http://newwfc.xyz/api/stats'],
+              ['newwfcApiHttps', 'https://newwfc.xyz/api/stats'],
+              ['newwfcNetApiHttp', 'http://newwfc.net/api/stats'],
+              ['newwfcNetApiHttps', 'https://newwfc.net/api/stats'],
+              ['newwfcMkwHttp', 'http://newwfc.net/mkw'],
+              ['newwfcMkwHttps', 'https://newwfc.net/mkw'],
+              ['newwfcLegacyMkw', 'https://newwfc.xyz/mkw'],
               ['dawnofthedOldStats', 'http://172.8.199.18:9001/'],
               ['dawnofthedRoot', 'http://172.8.199.18/'],
               ['dawnofthedDomain', 'https://dawnofthedwfc.de/'],
@@ -212,10 +219,11 @@ jobs:
               // a NinjaWFC TLS identity. Keep the verified HTTPS check only; do
               // not downgrade to HTTP or bypass certificate validation.
               collect(['https://nas.ninjawfc.com/api']),
-              // The project's public GitHub CNAME identifies the current site domain.
-              // Test WiiLink-compatible public feeds without assuming the page port
-              // or exposing any console credentials.
-              collect(['https://dawnofthedwfc.de/api', 'http://dawnofthedwfc.de/api']),
+              // The operator's public setup instructions and currently running
+              // status portal identify 172.8.199.18 as the Dawnofthed WFC server.
+              // Its live JSON API is served on the HTTP port 80, not the old 9001
+              // stats port or the currently non-resolving dawnofthedwfc.de domain.
+              collect(['http://172.8.199.18/api']),
               probePages(legacyPageUrls),
               probePortalAsset('http://172.8.199.18/assets/index-CbQIbWK6.js'),
               probePages(portalPaths)
@@ -225,7 +233,10 @@ jobs:
               fetchedAt: new Date().toISOString(),
               collector: 'GitHub Actions',
               instances: { ikwfc, ninjawfc },
-              dawnofthed: { api: dawnofthedApi, probes: legacyPages, portalAsset, portalPaths: portalPathsResult }
+              dawnofthed: { api: dawnofthedApi, probes: legacyPages, portalAsset, portalPaths: portalPathsResult },
+              newwfc: {
+                probes: Object.fromEntries(Object.entries(legacyPages).filter(([key]) => key.startsWith('newwfc')))
+              }
             };
             fs.writeFileSync('wfc-instances-snapshot.json', JSON.stringify(snapshot, null, 2) + '\n');
             const pageSummary = Object.fromEntries(Object.entries(legacyPages).map(([key, value]) => [key, {
@@ -247,6 +258,7 @@ jobs:
                 stats: { ok: dawnofthedApi.stats.ok, status: dawnofthedApi.stats.status, bytes: dawnofthedApi.stats.body.length, url: dawnofthedApi.stats.url, error: dawnofthedApi.stats.error },
                 groups: { ok: dawnofthedApi.groups.ok, status: dawnofthedApi.groups.status, bytes: dawnofthedApi.groups.body.length, url: dawnofthedApi.groups.url, error: dawnofthedApi.groups.error }
               },
+              newwfcProbes: Object.fromEntries(Object.entries(pageSummary).filter(([key]) => key.startsWith('newwfc'))),
               publicStatsPageProbes: pageSummary,
               dawnofthedPortalAsset: portalAsset,
               dawnofthedPortalPaths: Object.fromEntries(Object.entries(portalPathsResult).map(([key, value]) => [key, {
