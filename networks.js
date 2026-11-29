@@ -602,14 +602,55 @@
     return parsed;
   }
 
+  function parseGroupOnlySnapshot(groupPayload, name, diagnostic, updatedAt) {
+    if (!Array.isArray(groupPayload)) return null;
+    const syntheticStats = {
+      global: {},
+      mariokartwii: { online: null, active: null, groups: groupPayload.length }
+    };
+    const parsed = parseWiiLinkSnapshot(syntheticStats, groupPayload, true);
+    if (!parsed) return null;
+    // A room roster is not the same as the network's complete online-session
+    // count. Keep aggregate population figures blank when /stats is unavailable.
+    parsed.onlinePlayers = null;
+    parsed.activePlayers = null;
+    parsed.onlineSessions = null;
+    parsed.activeSessions = null;
+    parsed.rooms = groupPayload.length;
+    addWfcBreakdowns(parsed, name, diagnostic || "Only the public group roster feed was readable; network-wide stats were unavailable.");
+    parsed.status = "partial";
+    parsed.detail = "Live public rooms and in-room player records are readable; complete network population counters are not available.";
+    parsed.updatedAt = updatedAt || new Date().toISOString();
+    return parsed;
+  }
+
   function parseInstanceSnapshot(snapshot, key, name) {
     const item = snapshot && snapshot.instances && snapshot.instances[key];
     if (!item) return null;
     const stats = item.stats || {};
     const groups = item.groups || {};
     const fetchedAt = snapshot.fetchedAt || item.fetchedAt || null;
-    const statsPayload = stats.ok && stats.body ? JSON.parse(stats.body) : null;
-    const groupPayload = groups.ok && groups.body ? JSON.parse(groups.body) : [];
+    let statsPayload = null, groupPayload = [], groupOk = false;
+    if (stats.ok && stats.body) {
+      try { statsPayload = JSON.parse(stats.body); } catch (_) {}
+    }
+    if (groups.ok && groups.body) {
+      try {
+        const parsedGroups = JSON.parse(groups.body);
+        if (Array.isArray(parsedGroups)) { groupPayload = parsedGroups; groupOk = true; }
+      } catch (_) {}
+    }
+    if (!statsPayload && groupOk) {
+      const parsed = parseGroupOnlySnapshot(groupPayload, name, stats.error || "The public /stats endpoint did not return data.", fetchedAt);
+      if (!parsed) return null;
+      parsed.url = key === "ikwfc" ? "https://ikwfc.xyz/" : "https://www.ninjawfc.com/";
+      const age = fetchedAt ? Date.now() - new Date(fetchedAt).getTime() : Infinity;
+      if (age > INSTANCE_SNAPSHOT_MAX_AGE_MS) {
+        parsed.status = "partial";
+        parsed.error = (parsed.error ? parsed.error + " · " : "") + "Last collector snapshot is stale (" + Math.round(age / 60000) + " minutes old).";
+      }
+      return parsed;
+    }
     if (!statsPayload) {
       return {
         name, status: "unavailable", onlinePlayers: null, activePlayers: null,
@@ -619,7 +660,6 @@
         updatedAt: fetchedAt
       };
     }
-    const groupOk = !!groups.ok && Array.isArray(groupPayload);
     const parsed = parseWiiLinkSnapshot(statsPayload, groupOk ? groupPayload : [], groupOk);
     if (!parsed) {
       return {
@@ -665,12 +705,24 @@
         fetchInstanceJson(baseUrl + "/stats" + suffix),
         fetchInstanceJson(baseUrl + "/groups" + suffix)
       ]);
-      if (statsResult.status === "rejected") throw statsResult.reason;
-      const groupOk = groupsResult.status === "fulfilled";
-      const parsed = parseWiiLinkSnapshot(statsResult.value, groupOk ? groupsResult.value : [], groupOk);
-      if (!parsed) throw new Error("Unrecognized public stats/groups JSON shape.");
-      addWfcBreakdowns(parsed, name, groupOk ? null : String(groupsResult.reason || "Group feed unavailable"));
-      parsed.detail = "Direct live stats and active player rosters from " + name + ".";
+      const groupOk = groupsResult.status === "fulfilled" && Array.isArray(groupsResult.value);
+      let parsed = null;
+      if (statsResult.status === "fulfilled") {
+        parsed = parseWiiLinkSnapshot(statsResult.value, groupOk ? groupsResult.value : [], groupOk);
+        if (parsed) {
+          addWfcBreakdowns(parsed, name, groupOk ? null : String(groupsResult.reason || "Group feed unavailable"));
+          parsed.detail = "Direct live stats and active player rosters from " + name + ".";
+        }
+      } else if (groupOk) {
+        parsed = parseGroupOnlySnapshot(groupsResult.value, name, String(statsResult.reason || "Stats endpoint unavailable"));
+      }
+      if (!parsed) {
+        const detail = [
+          statsResult.status === "rejected" ? "stats: " + String(statsResult.reason && statsResult.reason.message || statsResult.reason) : "",
+          groupsResult.status === "rejected" ? "groups: " + String(groupsResult.reason && groupsResult.reason.message || groupsResult.reason) : ""
+        ].filter(Boolean).join(" · ");
+        throw new Error(detail || "Unrecognized public stats/groups JSON shape.");
+      }
       parsed.updatedAt = new Date().toISOString();
       parsed.url = key === "ikwfc" ? "https://ikwfc.xyz/" : "https://www.ninjawfc.com/";
       networkState[key] = parsed;
@@ -909,7 +961,9 @@
         substats = '<div class="network-substats"><div><b>' + fmt(telemetry.race) + '</b><span>RACING SLOTS</span></div><div><b>' + fmt(telemetry.battle) + '</b><span>IN BATTLES</span></div><div><b>' + fmt(telemetry.searching) + '</b><span>SEARCHING</span></div><div><b>' + fmt(telemetry.private) + '</b><span>PRIVATE-ROOM SLOTS</span></div></div>';
       }
     } else {
-      features = capability("Live rooms / players", provider.onlinePlayers === null ? "unavailable" : "yes", provider.onlinePlayers !== null) +
+      const hasRoomData = Array.isArray(provider.roomGroups) && provider.roomGroups.length > 0;
+      const hasPlayerData = !!(provider.playerBreakdown && provider.playerBreakdown.rosterEntries);
+      features = capability("Live rooms / players", hasRoomData ? "yes" : provider.onlinePlayers === null ? "unavailable" : "yes", hasRoomData || provider.onlinePlayers !== null) +
         capability("Friend codes", provider.playerBreakdown && provider.playerBreakdown.withFriendCode ? "yes" : "not in current rosters", !!(provider.playerBreakdown && provider.playerBreakdown.withFriendCode)) +
         capability("VS / Battle ELO", provider.playerBreakdown && provider.playerBreakdown.withVersusElo ? "yes" : "not in current rosters", !!(provider.playerBreakdown && (provider.playerBreakdown.withVersusElo || provider.playerBreakdown.withBattleElo))) +
         capability("Active race metadata", provider.roomBreakdown && provider.roomBreakdown.withRace ? "yes" : "none currently", !!(provider.roomBreakdown && provider.roomBreakdown.withRace));
@@ -1477,7 +1531,7 @@
 
   function renderNetworks() {
     const list = providers();
-    const countable = list.filter(provider => provider.status === "live" && number(provider.onlinePlayers) !== null).length;
+    const countable = list.filter(provider => (provider.status === "live" || provider.status === "partial") && number(provider.onlinePlayers) !== null).length;
     const totalPlayers = combined("onlinePlayers");
     const totalRooms = combined("rooms");
     const retro = list[0];
@@ -1496,6 +1550,10 @@
       '<div class="coverage-row"><b>Retro WFC / Retro Rewind</b><p>Full integration: active rooms and players, VR / BR, public VR leaderboard, player history, recorded races, finish positions, character and vehicle selections, combo analytics, and the server-reported all-time room-population peak.</p></div>' +
       '<div class="coverage-row"><b>Wiimmfi</b><p>Mario Kart Wii-specific machine-readable status feed. It reports online status, player names, room IDs, region and whether a player is in a race, battle, searching or connecting. Its public status feed does not supply a compatible historical race-result archive or the Retro WFC VR scale, so those stats are not invented or mixed.</p></div>' +
       '<div class="coverage-row"><b>WiiLink WFC</b><p>Full live MKWii integration through the public WFC API: game-specific online and active player counts, room counts, room IDs, public/private type, current course and engine class, player names, friend codes, versus ELO and battle ELO. Its public API does not provide a persistent historical race-result archive, so no historical race totals or finish records are fabricated.</p></div>' +
+      '<div class="coverage-row"><b>IKWFC / Insane Kart WFC</b><p>Public group endpoint identified and added. When the feed is reachable, the dashboard can show active rooms, player rosters, friend codes, VS / Battle ELO, connection data and active race metadata. Network-wide counts are shown only when the separate stats endpoint returns valid data; no historical archive has been verified.</p></div>' +
+      '<div class="coverage-row"><b>NinjaWFC</b><p>Public room-list endpoint identified and added using the group API format. The source project publishes an HTTP endpoint, so the dashboard uses a same-origin collector snapshot rather than making an insecure HTTP request from the HTTPS page. Live room and roster data can be displayed independently of full network counters; no historical race archive has been verified.</p></div>' +
+      '<div class="coverage-row"><b>Cosmos WFC</b><p>Confirmed as a WiiLink WFC-powered service used by Aurora, but a public status/API hostname has not yet been verified. It is not connected until its endpoint can be distinguished from Aurora distribution/download hosting.</p></div>' +
+      '<div class="coverage-row"><b>ForgeNet WFC</b><p>A public Mario Kart Wii statistics or room-feed endpoint has not yet been verified. It remains unintegrated rather than guessed from unrelated ForgeNet projects.</p></div>' +
       '<div class="coverage-row"><b>Other/private WFC services</b><p>Private servers and other revival projects can be added when they provide a verifiable Mario Kart Wii-specific status feed. Generic all-game counts and unverified mirrors are intentionally excluded.</p></div>' +
       '<p class="network-footnote">Browser-only deployment: upstream CORS and anti-bot rules may prevent the dashboard from reading a feed. The site reports unavailable data rather than substituting stale or fabricated values. Last network check: ' + esc(lastUpdate) + '.</p>' +
       '</div></section>';
