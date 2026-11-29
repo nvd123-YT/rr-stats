@@ -40,7 +40,10 @@ jobs:
           grep -q 'data-page="rooms" data-network="wiimmfi"' index.html
           grep -q 'data-page="rooms" data-network="wiilink"' index.html
           grep -q 'function renderPlayerProfile' app.js
+          grep -Fq '$$(".nav-tab").forEach' app.js
           grep -q 'function renderRaceProfile' app.js
+          grep -q 'function renderTrackProfile' app.js
+          grep -q 'function loadTrackProfilePage' app.js
           grep -q 'function openRaceRecord' app.js
           grep -q 'data-action="player-race-page"' app.js
           grep -q 'data-action="player-profile-export"' app.js
