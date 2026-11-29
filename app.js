@@ -3,6 +3,8 @@
 const API = "https://rwfc.net/api";
 const state = {
   view: "overview",
+  timeRange: "all",
+  raceDateOverride: false,
   rooms: [],
   roomStatus: null,
   roomStats: null,
@@ -38,6 +40,62 @@ const esc = value => String(value == null ? "" : value).replace(/[&<>"']/g, char
 const fmt = value => Number.isFinite(Number(value)) ? Number(value).toLocaleString() : "—";
 const signed = value => value == null || !Number.isFinite(Number(value)) ? "—" : (Number(value) > 0 ? "+" : "") + Number(value).toLocaleString();
 const safeList = value => Array.isArray(value) ? value : [];
+const TIME_RANGE_DAYS = Object.freeze({ "7d": 7, "30d": 30, "90d": 90 });
+function selectedDays() {
+  return TIME_RANGE_DAYS[state.timeRange] || null;
+}
+function selectedRangeLabel() {
+  return ({ "7d": "LAST 7 DAYS", "30d": "LAST 30 DAYS", "90d": "LAST 90 DAYS", all: "ALL TIME" })[state.timeRange] || "ALL TIME";
+}
+function selectedDaysSuffix() {
+  const days = selectedDays();
+  return days ? "?days=" + days : "";
+}
+function buildRaceArchiveQuery(page, pageSize) {
+  const query = new URLSearchParams(state.raceFilters || {});
+  if (!state.raceDateOverride) {
+    const days = selectedDays();
+    if (days) {
+      const to = new Date();
+      const from = new Date(to.getTime() - days * 86400000);
+      query.set("from", from.toISOString());
+      query.set("to", to.toISOString());
+    } else {
+      query.delete("from");
+      query.delete("to");
+    }
+  }
+  query.set("page", String(page || 1));
+  query.set("pageSize", String(pageSize || 25));
+  return query.toString();
+}
+function buildPlayerRaceQuery(page, pageSize) {
+  const query = new URLSearchParams();
+  const days = selectedDays();
+  if (days) query.set("days", String(days));
+  query.set("page", String(page || 1));
+  query.set("pageSize", String(pageSize || 50));
+  return query.toString();
+}
+function updateTimeRangeControls() {
+  $(".time-range-button").forEach(button => {
+    const active = button.dataset.range === state.timeRange;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+  const hint = $("#timeRangeHint");
+  if (!hint) return;
+  if (state.view === "networks" || state.view === "time-trials") {
+    hint.textContent = "This source displays live or lifetime records; its feed does not support historical range filtering.";
+  } else if (state.view === "player-profile") {
+    hint.textContent = selectedRangeLabel() + " · player races, performance and VR history; online bests and badges remain lifetime.";
+  } else if (state.view === "players") {
+    hint.textContent = selectedRangeLabel() + " · profile history follows this range; leaderboard ratings are current.";
+  } else {
+    hint.textContent = selectedRangeLabel() + " · applies to RWFC race Meta, race archive and population history.";
+  }
+}
+
 
 const MKW_TRACK_NAMES = Object.freeze({
   0:"Mario Circuit",1:"Moo Moo Meadows",2:"Mushroom Gorge",3:"Grumble Volcano",
@@ -367,6 +425,7 @@ function setView(view) {
   $("#viewEyebrow").textContent = h[0];
   $("#viewTitle").innerHTML = h[1];
   $("#viewSubtitle").textContent = h[2];
+  updateTimeRangeControls();
   renderView();
 }
 function renderView() {
@@ -389,9 +448,9 @@ async function initialLoad() {
   const paths = [
     api("/roomstatus"),
     api("/roomstatus/stats"),
-    api("/roomstatus/analytics"),
-    api("/racestats/global"),
-    api("/racestats/races?page=1&pageSize=25"),
+    api("/roomstatus/analytics" + selectedDaysSuffix()),
+    api("/racestats/global" + selectedDaysSuffix()),
+    api("/racestats/races?" + buildRaceArchiveQuery(1, 25)),
     api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false"),
     api("/timetrial/tracks"),
     api("/leaderboard/stats"),
@@ -435,7 +494,7 @@ async function initialLoad() {
 async function refreshOverviewCollections() {
   if (!state.detailedAnalytics) return;
   const results = await Promise.allSettled([
-    api("/racestats/races?page=1&pageSize=50"),
+    api("/racestats/races?" + buildRaceArchiveQuery(1, 50)),
     api("/leaderboard?page=1&pageSize=50&sortBy=vr&ascending=false")
   ]);
   if (results[0].status === "fulfilled") {
@@ -468,14 +527,9 @@ async function refreshLive() {
 }
 async function refreshSlow() {
   const results = await Promise.allSettled([
-    api("/racestats/global"),
-    api("/roomstatus/analytics"),
-    api("/racestats/races?" + (() => {
-      const query = new URLSearchParams(state.raceFilters);
-      query.set("page", String(state.racePage || 1));
-      query.set("pageSize", state.detailedAnalytics ? "50" : "25");
-      return query.toString();
-    })()),
+    api("/racestats/global" + selectedDaysSuffix()),
+    api("/roomstatus/analytics" + selectedDaysSuffix()),
+    api("/racestats/races?" + buildRaceArchiveQuery(state.racePage || 1, state.detailedAnalytics ? 50 : 25)),
     api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false"),
     apiText("/multiplier"),
     apiText("/multiplier?channel=beta"),
@@ -495,7 +549,7 @@ async function refreshSlow() {
   if (results[5].status === "fulfilled") { const value = Number.parseFloat(results[5].value); state.vrMultipliers.beta = Number.isFinite(value) ? value : null; }
   if (results[6].status === "fulfilled") state.leaderboardStats = results[6].value;
   updateMetrics();
-  if (state.view === "overview" || state.view === "meta") renderView();
+  if (state.view === "overview" || state.view === "meta" || state.view === "rooms" || state.view === "races") renderView();
   updateTimestamp();
 }
 function formQuery(form) {
@@ -511,9 +565,7 @@ function formQuery(form) {
 }
 async function loadRaces(page) {
   state.racePage = page || 1;
-  const query = new URLSearchParams(state.raceFilters);
-  query.set("page", String(state.racePage));
-  query.set("pageSize", state.detailedAnalytics ? "50" : "25");
+  const query = new URLSearchParams(buildRaceArchiveQuery(state.racePage, state.detailedAnalytics ? 50 : 25));
   $("#raceResults").innerHTML = '<div class="loading-state"><span class="loader"></span> Querying race records…</div>';
   try {
     const payload = await api("/racestats/races?" + query.toString());
@@ -603,9 +655,9 @@ async function openPlayer(pid, friendCode) {
   const safeFc = encodeURIComponent(profile.friendCode || "");
   const results = await Promise.allSettled([
     api("/racestats/player/" + safePid + "/full"),
-    api("/racestats/player/" + safePid + "?page=1&pageSize=50"),
-    api("/racestats/player/" + safePid + "/analytics"),
-    safeFc ? api("/leaderboard/player/" + safeFc + "/history") : Promise.reject(new Error("Friend code unavailable")),
+    api("/racestats/player/" + safePid + "?" + buildPlayerRaceQuery(1, 50)),
+    api("/racestats/player/" + safePid + "/analytics" + selectedDaysSuffix()),
+    safeFc ? api("/leaderboard/player/" + safeFc + "/history" + selectedDaysSuffix()) : Promise.reject(new Error("Friend code unavailable")),
     api("/racestats/player/" + safePid + "/online-bests"),
     api("/badges/by-pid/" + safePid)
   ]);
@@ -652,7 +704,7 @@ async function loadPlayerProfileRacePage(page) {
   renderView();
   try {
     const data = await api("/racestats/player/" + encodeURIComponent(profile.pid) +
-      "?page=" + target + "&pageSize=50");
+      "?" + buildPlayerRaceQuery(target, 50));
     profile.raceStats = data;
     profile.racePage = Number(data.currentPage) || target;
     profile.racePages = Number(data.totalPages) || 1;
@@ -686,7 +738,7 @@ function exportPlayerRaceHistory() {
     for (let page = 1; page <= totalPages; page++) {
       const data = page === profile.racePage ? firstStats
         : await api("/racestats/player/" + encodeURIComponent(profile.pid) +
-          "?page=" + page + "&pageSize=50");
+          "?" + buildPlayerRaceQuery(page, 50));
       allRaces.push(...safeList(data.recentRaces));
     }
     exportCsv(allRaces.map(race => ({
@@ -956,6 +1008,23 @@ document.addEventListener("click", event => {
   const button = event.target.closest("[data-action]");
   if (!button) return;
   const action = button.dataset.action;
+  if (action === "set-time-range") {
+    const nextRange = ["7d", "30d", "90d", "all"].includes(button.dataset.range) ? button.dataset.range : "all";
+    if (nextRange === state.timeRange) return;
+    state.timeRange = nextRange;
+    state.raceDateOverride = false;
+    delete state.raceFilters.from;
+    delete state.raceFilters.to;
+    state.racePage = 1;
+    if (state.playerProfile && state.view === "player-profile") {
+      const profile = state.playerProfile;
+      openPlayer(profile.pid, profile.friendCode);
+    } else {
+      updateTimeRangeControls();
+      refreshSlow().then(() => renderView());
+    }
+    return;
+  }
   if (action === "track-category") {
     state.trackCategoryFilter = ["all", "retro", "custom"].includes(button.dataset.category) ? button.dataset.category : "all";
     if (state.view === "meta") renderView();
@@ -1011,6 +1080,7 @@ document.addEventListener("submit", event => {
   if (event.target.id === "raceFilterForm") {
     event.preventDefault();
     state.raceFilters = Object.fromEntries(formQuery(event.target).entries());
+    state.raceDateOverride = !!(state.raceFilters.from || state.raceFilters.to);
     loadRaces(1);
   } else if (event.target.id === "playerFilterForm") {
     event.preventDefault();
