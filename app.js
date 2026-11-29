@@ -1,6 +1,10 @@
 "use strict";
 
 const API = "https://rwfc.net/api";
+const roomPlayerNameCache = new Map();
+const roomPlayerNameLookups = new Map();
+const roomPlayerNameLastAttempt = new Map();
+const ROOM_PLAYER_NAME_RETRY_MS = 5 * 60 * 1000;
 const state = {
   view: "overview",
   timeRange: "all",
@@ -345,6 +349,72 @@ function roomPlayers(room) {
   if (room && room.players && typeof room.players === "object") return Object.values(room.players);
   return [];
 }
+function cleanRoomPlayerName(value) {
+  const name = String(value == null ? "" : value).trim();
+  if (!name) return "";
+  const normalized = name.toLowerCase().replace(/[._-]+/g, " ").replace(/\\s+/g, " ").trim();
+  if (["player", "no name", "noname", "unknown", "unknown racer", "unnamed", "null", "undefined", "n a"].includes(normalized)) return "";
+  return name;
+}
+function roomPlayerFriendCode(player) {
+  return String(player && (player.friendCode || player.fc || player.friend_code) || "").trim();
+}
+function roomPlayerDisplayName(player) {
+  if (!player) return "Unknown racer";
+  const miiName = cleanRoomPlayerName(player.mii && (player.mii.name || player.mii.Name) || player.Mii && player.Mii.Name);
+  if (miiName) return miiName;
+  const friendCode = roomPlayerFriendCode(player);
+  const cachedName = friendCode ? cleanRoomPlayerName(roomPlayerNameCache.get(friendCode)) : "";
+  if (cachedName) return cachedName;
+  const sourceName = cleanRoomPlayerName(player.name || player.displayName || player.playerName || player.Name);
+  if (sourceName) return sourceName;
+  return friendCode ? "Player (" + friendCode.slice(-4) + ")" : "Unknown racer";
+}
+function cacheRoomPlayerNamesFromLeaderboard(players) {
+  for (const player of safeList(players)) {
+    const friendCode = roomPlayerFriendCode(player);
+    const name = cleanRoomPlayerName(player && (player.name || player.displayName || player.playerName));
+    if (friendCode && name) roomPlayerNameCache.set(friendCode, name);
+  }
+}
+async function hydrateRoomPlayerNames(rooms) {
+  const needed = new Map();
+  for (const room of safeList(rooms)) {
+    for (const player of roomPlayers(room)) {
+      const friendCode = roomPlayerFriendCode(player);
+      if (!friendCode || cleanRoomPlayerName(player.mii && (player.mii.name || player.mii.Name) || player.Mii && player.Mii.Name) ||
+          cleanRoomPlayerName(roomPlayerNameCache.get(friendCode)) ||
+          cleanRoomPlayerName(player.name || player.displayName || player.playerName || player.Name)) continue;
+      const lastAttempt = roomPlayerNameLastAttempt.get(friendCode) || 0;
+      if (Date.now() - lastAttempt < ROOM_PLAYER_NAME_RETRY_MS || roomPlayerNameLookups.has(friendCode)) continue;
+      needed.set(friendCode, player);
+    }
+  }
+  if (!needed.size) return;
+  let changed = false;
+  const entries = Array.from(needed.keys());
+  let next = 0;
+  const worker = async () => {
+    while (next < entries.length) {
+      const friendCode = entries[next++];
+      roomPlayerNameLastAttempt.set(friendCode, Date.now());
+      const request = api("/leaderboard/player/" + encodeURIComponent(friendCode))
+        .then(profile => {
+          const name = cleanRoomPlayerName(profile && (profile.name || profile.displayName || profile.playerName));
+          if (name) {
+            roomPlayerNameCache.set(friendCode, name);
+            changed = true;
+          }
+        })
+        .catch(() => {})
+        .finally(() => roomPlayerNameLookups.delete(friendCode));
+      roomPlayerNameLookups.set(friendCode, request);
+      await request;
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(4, entries.length) }, () => worker()));
+  if (changed && state.rooms === rooms && (state.view === "overview" || state.view === "rooms")) renderView();
+}
 function normalizePage(payload) {
   return {
     items: getItems(payload),
@@ -438,7 +508,7 @@ function roomCard(room, index) {
       player.mii && player.mii.name ? "MII " + player.mii.name : "",
       player.isSuspended ? "SUSPENDED" : ""
     ].filter(Boolean).join(" · ");
-    const name = playerButton({ pid: player.pid || player.playerId, friendCode: player.friendCode || player.fc, name: player.name || player.displayName || "Unknown" });
+    const name = playerButton({ pid: player.pid || player.playerId, friendCode: friendCode, name: roomPlayerDisplayName(player) });
     return '<div class="room-player"><span class="room-player-name">' + mii + name +
       (isHost || player.isOpenHost ? '<span class="room-host">' + (player.isOpenHost ? "OPEN HOST" : "HOST") + '</span>' : "") +
       (details ? '<div class="subnote room-player-details">' + esc(details) + '</div>' : '') +
@@ -614,7 +684,7 @@ async function initialLoad() {
   // Keep the most useful feeds first. Apply each result as soon as it arrives
   // instead of making the entire dashboard wait for its slowest endpoint.
   const tasks = [
-    { label: "live rooms", load: () => api("/roomstatus"), apply: value => { state.roomStatus = value; state.rooms = safeList(value && value.rooms); } },
+    { label: "live rooms", load: () => api("/roomstatus"), apply: value => { state.roomStatus = value; state.rooms = safeList(value && value.rooms); hydrateRoomPlayerNames(state.rooms); } },
     { label: "room statistics", load: () => api("/roomstatus/stats"), apply: value => { state.roomStats = value; } },
     { label: "population history", load: () => api("/roomstatus/analytics" + selectedDaysSuffix()), apply: value => { state.roomAnalytics = safeList(value); } },
     { label: "global race statistics", load: () => api("/racestats/global" + selectedDaysSuffix()), apply: value => { state.globalStats = value; } },
@@ -631,6 +701,7 @@ async function initialLoad() {
       state.leaderboard = page.items;
       state.leaderboardTotal = page.totalCount;
       state.leaderboardPages = page.totalPages;
+      cacheRoomPlayerNamesFromLeaderboard(state.leaderboard);
     } },
     { label: "track catalogue", load: () => api("/timetrial/tracks"), apply: value => { state.trackCatalog = safeList(value); } },
     { label: "leaderboard statistics", load: () => api("/leaderboard/stats"), apply: value => { state.leaderboardStats = value; } },
@@ -712,6 +783,7 @@ async function refreshLive() {
   if (results[0].status === "fulfilled") {
     state.roomStatus = results[0].value;
     state.rooms = safeList(results[0].value && results[0].value.rooms);
+    hydrateRoomPlayerNames(state.rooms);
   }
   if (results[1].status === "fulfilled") state.roomStats = results[1].value;
   if (results.some(r => r.status === "fulfilled")) {
@@ -742,7 +814,7 @@ async function refreshSlow() {
     state.racePage = page.currentPage;
     state.racePages = page.totalPages;
   }
-  if (results[3].status === "fulfilled") { state.leaderboard = safeList(results[3].value && results[3].value.players); state.leaderboardTotal = Number(results[3].value && results[3].value.totalCount) || state.leaderboard.length; state.leaderboardPages = Number(results[3].value && results[3].value.totalPages) || 1; }
+  if (results[3].status === "fulfilled") { state.leaderboard = safeList(results[3].value && results[3].value.players); state.leaderboardTotal = Number(results[3].value && results[3].value.totalCount) || state.leaderboard.length; state.leaderboardPages = Number(results[3].value && results[3].value.totalPages) || 1; cacheRoomPlayerNamesFromLeaderboard(state.leaderboard); }
   if (results[4].status === "fulfilled") { const value = Number.parseFloat(results[4].value); state.vrMultipliers.stable = Number.isFinite(value) ? value : null; }
   if (results[5].status === "fulfilled") { const value = Number.parseFloat(results[5].value); state.vrMultipliers.beta = Number.isFinite(value) ? value : null; }
   if (results[6].status === "fulfilled") state.leaderboardStats = results[6].value;
@@ -1859,7 +1931,7 @@ document.addEventListener("input", event => {
   if (event.target.id === "roomSearch") {
     const value = event.target.value.toLowerCase();
     const filtered = state.rooms.filter(room => {
-      const playerNames = roomPlayers(room).map(player => player.name + " " + player.friendCode).join(" ");
+      const playerNames = roomPlayers(room).map(player => roomPlayerDisplayName(player) + " " + roomPlayerFriendCode(player)).join(" ");
       return [room.id, room.roomId, room.type, room.roomType, room.race && room.race.trackName, playerNames].join(" ").toLowerCase().includes(value);
     });
     $("#roomGrid").innerHTML = filtered.length ? filtered.map(roomCard).join("") : '<div class="empty-state">NO ROOMS MATCH THAT FILTER</div>';
