@@ -257,7 +257,7 @@ jobs:
               ['stats', 'http://172.8.199.18/stats'],
               ['health', 'http://172.8.199.18/health']
             ];
-            const [ninjawfc, dawnofthedApi, newwfc, cosmoswfc, legacyPages, portalAsset, portalPathsResult, ikwfcPortalAsset] = await Promise.all([
+            const [ninjawfc, dawnofthedApi, newwfc, cosmoswfc, legacyPages, portalAsset, portalPathsResult, ikwfcPortalAsset, ikwfcRoomsAsset, ikwfcFiltersAsset] = await Promise.all([
               // The public NinjaWFC project currently references nas.ninjawfc.com,
               // but the host resolves to a Netgear router certificate rather than
               // a NinjaWFC TLS identity. Keep the verified HTTPS check only; do
@@ -278,7 +278,9 @@ jobs:
               probePages(legacyPageUrls),
               probePortalAsset('http://172.8.199.18/assets/index-CbQIbWK6.js'),
               probePages(portalPaths),
-              probePortalAsset('http://thf-mods.com:91/status/assets/js/app.js')
+              probePortalAsset('http://thf-mods.com:91/status/assets/js/app.js'),
+              probePortalAsset('http://thf-mods.com:91/status/assets/js/rooms.js'),
+              probePortalAsset('http://thf-mods.com:91/status/assets/js/filters.js')
             ]);
             const snapshot = {
               schemaVersion: 1,
@@ -287,6 +289,8 @@ jobs:
               instances: { ninjawfc, newwfc, cosmoswfc },
               statusPortals: { ikwfc: 'http://thf-mods.com:91/status/' },
               ikwfcPortalAsset,
+              ikwfcRoomsAsset,
+              ikwfcFiltersAsset,
               dawnofthed: { api: dawnofthedApi, probes: legacyPages, portalAsset, portalPaths: portalPathsResult },
               newwfc: {
                 probes: Object.fromEntries(Object.entries(legacyPages).filter(([key]) => key.startsWith('newwfc')))
@@ -305,6 +309,8 @@ jobs:
               fetchedAt: snapshot.fetchedAt,
               ikwfcStatusPortal: pageSummary.ikwfcStatusPortal,
               ikwfcPortalAsset: { ok: ikwfcPortalAsset.ok, status: ikwfcPortalAsset.status, contentType: ikwfcPortalAsset.contentType, finalUrl: ikwfcPortalAsset.finalUrl, bytes: ikwfcPortalAsset.bytes, error: ikwfcPortalAsset.error, strings: ikwfcPortalAsset.strings, contexts: ikwfcPortalAsset.contexts },
+              ikwfcRoomsAsset: { ok: ikwfcRoomsAsset.ok, status: ikwfcRoomsAsset.status, contentType: ikwfcRoomsAsset.contentType, finalUrl: ikwfcRoomsAsset.finalUrl, bytes: ikwfcRoomsAsset.bytes, error: ikwfcRoomsAsset.error, strings: ikwfcRoomsAsset.strings, contexts: ikwfcRoomsAsset.contexts },
+              ikwfcFiltersAsset: { ok: ikwfcFiltersAsset.ok, status: ikwfcFiltersAsset.status, contentType: ikwfcFiltersAsset.contentType, finalUrl: ikwfcFiltersAsset.finalUrl, bytes: ikwfcFiltersAsset.bytes, error: ikwfcFiltersAsset.error, strings: ikwfcFiltersAsset.strings, contexts: ikwfcFiltersAsset.contexts },
               ninjawfc: {
                 stats: { ok: ninjawfc.stats.ok, status: ninjawfc.stats.status, bytes: ninjawfc.stats.body.length, url: ninjawfc.stats.url, error: ninjawfc.stats.error },
                 groups: { ok: ninjawfc.groups.ok, status: ninjawfc.groups.status, bytes: ninjawfc.groups.body.length, url: ninjawfc.groups.url, error: ninjawfc.groups.error }
