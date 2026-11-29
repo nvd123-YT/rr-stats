@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T07:36:08.988Z",
+  "fetchedAt": "2026-11-29T07:36:44.238Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -451,7 +451,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://zwei.moe:9001/",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:35:33.626990</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
         "error": null
       },
       "wfzweiPort9001Stats": {
@@ -459,7 +459,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://zwei.moe:9001/stats",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:35:33.626990</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
         "error": null
       },
       "wfzweiIp9001Root": {
@@ -467,7 +467,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://172.104.88.237:9001/",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:35:33.626990</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
         "error": null
       },
       "wfzweiIp9001Stats": {
@@ -475,7 +475,7 @@
         "status": 200,
         "contentType": "text/html",
         "finalUrl": "http://172.104.88.237:9001/stats",
-        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:35:33.626990</i><br>\n    </html>",
+        "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
         "error": null
       },
       "wfzweiAltIp9001Root": {
@@ -751,7 +751,7 @@
       "status": 200,
       "contentType": "text/html",
       "finalUrl": "http://zwei.moe:9001/",
-      "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:35:33.626990</i><br>\n    </html>",
+      "body": "<html>\n    <table border='1'>\n        <tr>\n            <td>Game ID</td><td># Players</td>\n        </tr>\n        <tr>\n            <td>yugiohwc11ds</td>\n            <td><center>1</center></td>\n        </tr></table>\n    <br>\n    <i>Last updated: 2026-11-29 07:36:36.403142</i><br>\n    </html>",
       "error": null
     }
   }
