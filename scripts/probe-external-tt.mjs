@@ -4,6 +4,9 @@ const TIMEOUT_MS = 20000;
 const SOURCES = {
   mkwrs: "https://mkwrs.com/data/mkw_wrs.csv",
   mkwlbs: "https://mkwlbs.com/leaderboards",
+  mkwlbsHome: "https://mkwlbs.com/",
+  chadsoftJs: "https://chadsoft.co.uk/time-trials/script/time-trials.js",
+  chadsoftSample: "https://chadsoft.co.uk/time-trials/leaderboard/08/1AE1A7D894960B38E09E7494373378D87305A163/00.html",
   chadsoftOriginal: "https://chadsoft.co.uk/time-trials/original-track-leaderboards.html",
   chadsoftCtgp: "https://chadsoft.co.uk/time-trials/ctgp-leaderboards.html",
   mkwPlayers: "https://www.mariokart64.com/mkw/"

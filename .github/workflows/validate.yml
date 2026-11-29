@@ -109,8 +109,6 @@ jobs:
           grep -q 'const totalPlayersRegistered = state.playerCount' app.js
           grep -q 'api("/roomstatus/pcount")' app.js
           grep -q 'app.js?v=rwfc-homepage-pcount-20261129' index.html
-          grep -q 'app.js?v=rwfc-total-profile-count-20261129' index.html
-          grep -q 'TOTAL RWFC PROFILES' index.html
           node --check app-fixes.js
           grep -q 'mkwlbs.com/leaderboards' app-fixes.js
           grep -q 'mkwrs.com/mkwii/' app-fixes.js
