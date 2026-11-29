@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-11-29T08:20:10.971Z",
+  "fetchedAt": "2026-11-29T08:21:56.518Z",
   "collector": "GitHub Actions",
   "discoveryOnly": true,
   "sources": {
@@ -29,12 +29,12 @@
       "bytes": 31796
     },
     "chadsoftJs": {
-      "ok": false,
-      "status": 404,
-      "finalUrl": "https://chadsoft.co.uk/time-trials/script/time-trials.js",
-      "contentType": "text/html;charset=utf-8",
-      "error": "HTTP 404: <!DOCTYPE html PUBLIC \"-//W3C//DTD XHTML 1.0 Strict//EN\" \"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd\">\r\n<html xmlns=\"http://www.w3.org/1999/xhtml\">\r\n<head>\r\n<meta http-equiv=\"Content-Type\" cont",
-      "bytes": 0
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://chadsoft.co.uk/script/time-trials.js",
+      "contentType": "application/javascript",
+      "error": null,
+      "bytes": 37730
     },
     "chadsoftSample": {
       "ok": true,
