@@ -1414,11 +1414,59 @@ async function scanTrackProfileHistory(profile, requestId, firstPage) {
   }
 
   if (!trackAnalyticsIsCurrent(profile, requestId)) return;
+  if (analytics.failedPages.length) {
+    await retryTrackAnalyticsPages(profile, requestId);
+    if (!trackAnalyticsIsCurrent(profile, requestId)) return;
+  }
   analytics.completedAt = Date.now();
   analytics.status = analytics.failedPages.length === 0 && analytics.pagesLoaded === analytics.totalPages &&
     analytics.racesProcessed === analytics.totalCount ? "complete" : "partial";
   renderTrackAnalyticsProgress(profile);
 }
+async function retryTrackAnalyticsPages(profile, requestId) {
+  const analytics = profile.analytics;
+  if (!analytics || !analytics.failedPages.length || !trackAnalyticsIsCurrent(profile, requestId)) return;
+  const pending = analytics.failedPages.slice().map(item => item.page);
+  analytics.failedPages = [];
+  const concurrency = 4;
+  for (let first = 0; first < pending.length; first += concurrency) {
+    if (!trackAnalyticsIsCurrent(profile, requestId)) return;
+    const batch = pending.slice(first, first + concurrency);
+    const results = await Promise.all(batch.map(async page => {
+      try {
+        return { page, result: await fetchTrackAnalyticsPage(profile, page), error: null };
+      } catch (error) {
+        return { page, result: null, error: String(error && error.message || error) };
+      }
+    }));
+    if (!trackAnalyticsIsCurrent(profile, requestId)) return;
+    results.sort((a, b) => a.page - b.page).forEach(item => {
+      if (item.result) {
+        addTrackAnalyticsRaces(analytics, item.result.items);
+        analytics.pagesLoaded++;
+      } else {
+        analytics.failedPages.push({ page: item.page, error: item.error });
+      }
+    });
+    renderTrackAnalyticsProgress(profile);
+  }
+}
+async function retryTrackProfileAnalytics() {
+  const profile = state.trackProfile;
+  if (!profile || !profile.analytics || !profile.analytics.failedPages.length) return;
+  const requestId = ++state.trackAnalyticsRequestId;
+  profile.analyticsRequestId = requestId;
+  profile.analytics.status = "loading";
+  renderTrackAnalyticsProgress(profile);
+  await retryTrackAnalyticsPages(profile, requestId);
+  if (!trackAnalyticsIsCurrent(profile, requestId)) return;
+  const analytics = profile.analytics;
+  analytics.completedAt = Date.now();
+  analytics.status = analytics.failedPages.length === 0 && analytics.pagesLoaded === analytics.totalPages &&
+    analytics.racesProcessed === analytics.totalCount ? "complete" : "partial";
+  renderTrackAnalyticsProgress(profile);
+}
+
 async function openTrackProfile(courseId, trackName, returnView) {
   const numericCourseId = Number(courseId);
   if (!Number.isFinite(numericCourseId)) return;
@@ -1526,7 +1574,7 @@ function renderTrackProfile() {
     : analytics.status === "complete"
       ? '<section class="track-profile-scan-status complete"><div class="track-profile-scan-head"><strong>FULL-HISTORY SCAN COMPLETE</strong><span>100%</span></div><div class="track-profile-scan-meter"><i style="width:100%"></i></div><span>' + esc(scanDetail) + ' · All character, vehicle, racer, winner, engine-class and activity totals below use the complete matching history.</span></section>'
       : analytics.status === "partial"
-        ? '<section class="track-profile-scan-status partial"><div class="track-profile-scan-head"><strong>FULL-HISTORY SCAN INCOMPLETE</strong><span>' + pagePercent + '%</span></div><div class="track-profile-scan-meter"><i style="width:' + pagePercent + '%"></i></div><span>' + esc(scanDetail) + ' · ' + fmt(analytics.failedPages.length) + ' pages failed or the returned race count did not match. These totals are partial, not final.</span></section>'
+        ? '<section class="track-profile-scan-status partial"><div class="track-profile-scan-head"><strong>FULL-HISTORY SCAN INCOMPLETE</strong><span>' + pagePercent + '%</span></div><div class="track-profile-scan-meter"><i style="width:' + pagePercent + '%"></i></div><span>' + esc(scanDetail) + ' · ' + fmt(analytics.failedPages.length) + ' pages failed or the returned race count did not match. These totals are partial, not final.</span>' + (analytics.failedPages.length ? '<button class="secondary-button track-scan-retry" type="button" data-action="track-scan-retry">RETRY MISSING PAGES</button>' : '') + '</section>'
         : analytics.status === "error"
           ? '<section class="track-profile-scan-status partial"><strong>TRACK ANALYTICS COULD NOT LOAD</strong><span>' + esc(scanDetail) + '</span></section>'
           : "";
@@ -1727,6 +1775,7 @@ document.addEventListener("click", event => {
   else if (action === "open-race-record") openRaceRecord(raceFromButton(button), state.view);
   else if (action === "open-track-record") openTrackProfile(button.dataset.courseId, button.dataset.trackName, state.view);
   else if (action === "track-race-page") loadTrackProfilePage(Number(button.dataset.page));
+  else if (action === "track-scan-retry") retryTrackProfileAnalytics();
   else if (action === "track-profile-back") {
     const target = state.trackProfile && state.trackProfile.returnView || "meta";
     setView(target);
