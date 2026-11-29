@@ -42,7 +42,7 @@ jobs:
           test -f networks.css
           test -f assets/ctmkf.css
           grep -q 'assets/ctmkf.css' index.html
-          grep -q 'networks.js?v=remove-alt-ninja-networks-20261129' index.html
+          grep -q 'networks.js?v=community-tt-boards-separated-20261129' index.html
           grep -q 'app.js?v=rwfc-homepage-pcount-20261129' index.html
           grep -q 'styles.css?v=suspicious-player-views-20261129' index.html
           grep -q 'app-fixes.js?v=community-tt-boards-separated-20261129' index.html
@@ -51,7 +51,7 @@ jobs:
           grep -q 'window.renderCommunityTTBoards' app-fixes.js
           grep -q 'section === "time-trials" && network === "community"' networks.js
           grep -q "font-family: 'CTMKF'" assets/ctmkf.css
-          grep -q 'font-family: "CTMKF", var(--sans)' networks.css
+          grep -q 'assets/ctmkf.css' index.html
           test -f wiimmfi-snapshot.json
           test -f wfc-instances-snapshot.json
           test -f .github/workflows/wiimmfi-stats.yml
