@@ -9,6 +9,7 @@ const state = {
   roomAnalytics: [],
   globalStats: null,
   leaderboardStats: null,
+  vrMultipliers: { stable: null, beta: null },
   trackCatalog: [],
   trackCategoryFilter: "all",
   races: [],
@@ -127,6 +128,24 @@ async function api(path) {
       throw new Error("RWFC API " + response.status + (message ? ": " + message.slice(0, 150) : ""));
     }
     return await response.json();
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+async function apiText(path) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(apiPath(path), {
+      method: "GET", mode: "cors", cache: "no-store",
+      headers: { "Accept": "text/plain" }, signal: controller.signal
+    });
+    if (!response.ok) {
+      const message = await response.text().catch(() => "");
+      throw new Error("RWFC API " + response.status + (message ? ": " + message.slice(0, 150) : ""));
+    }
+    return await response.text();
   } finally {
     clearTimeout(timeout);
   }
@@ -352,7 +371,9 @@ async function initialLoad() {
     api("/racestats/races?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 12)),
     api("/leaderboard?page=1&pageSize=" + (state.detailedAnalytics ? 50 : 10) + "&sortBy=vr&ascending=false"),
     api("/timetrial/tracks"),
-    api("/leaderboard/stats")
+    api("/leaderboard/stats"),
+    apiText("/multiplier"),
+    apiText("/multiplier?channel=beta")
   ];
   const results = await Promise.allSettled(paths);
   state.errors = [];
@@ -368,6 +389,8 @@ async function initialLoad() {
   assign(5, value => { const page = normalizePage({ items: value && value.players, totalCount: value && value.totalCount, totalPages: value && value.totalPages, currentPage: value && value.currentPage }); state.leaderboard = page.items; state.leaderboardTotal = page.totalCount; state.leaderboardPages = page.totalPages; }, "VR leaderboard");
   assign(6, value => { state.trackCatalog = safeList(value); }, "track catalogue");
   assign(7, value => { state.leaderboardStats = value; }, "leaderboard statistics");
+  assign(8, value => { const parsed = Number.parseFloat(value); state.vrMultipliers.stable = Number.isFinite(parsed) ? parsed : null; }, "stable VR multiplier");
+  assign(9, value => { const parsed = Number.parseFloat(value); state.vrMultipliers.beta = Number.isFinite(parsed) ? parsed : null; }, "beta VR multiplier");
   state.loading = false;
   updateMetrics();
   updateTimestamp();
@@ -492,7 +515,8 @@ async function openPlayer(pid, friendCode) {
     friendCode ? api("/leaderboard/player/" + fc) : Promise.reject(new Error("No friend code")),
     pid ? api("/racestats/player/" + safePid + "?page=1&pageSize=20") : Promise.reject(new Error("No player ID")),
     pid ? api("/racestats/player/" + safePid + "/analytics") : Promise.reject(new Error("No player ID")),
-    friendCode ? api("/leaderboard/player/" + fc + "/history") : Promise.reject(new Error("No friend code"))
+    friendCode ? api("/leaderboard/player/" + fc + "/history") : Promise.reject(new Error("No friend code")),
+    pid ? api("/badges/by-pid/" + safePid) : Promise.reject(new Error("No player ID"))
   ]);
   const player = results[0].status === "fulfilled" ? results[0].value : null;
   const raceStats = results[1].status === "fulfilled" ? results[1].value : null;
@@ -518,7 +542,7 @@ function playerDetail(player, stats, analytics, history, results) {
   const raceRows = rows.map((race, index) => '<tr><td>' + dateTime(race.timestamp) + '</td><td>' + esc(courseDisplayName(race.trackName, race.courseId)) + '</td><td>' + esc(race.characterName || "—") + ' / ' + esc(race.vehicleName || "—") + '</td><td class="mono">' + (race.finishPos == null ? "—" : "#" + fmt(race.finishPos)) + '</td></tr>').join("");
   return '<div class="detail-head"><div class="detail-kicker">PLAYER DOSSIER // ' + esc(p.friendCode || "") + '</div><div class="detail-name" id="detailTitle">' + esc(p.name || "Unknown player") + '</div><div class="detail-sub">PID ' + esc(p.pid || "—") + ' · LAST SEEN ' + esc(ago(p.lastSeen)) + '</div></div>' +
     '<div class="stat-pills"><div class="stat-pill"><b>' + fmt(p.vr) + '</b><span>CURRENT VR</span></div><div class="stat-pill"><b>' + (p.rank ? "#" + fmt(p.rank) : "—") + '</b><span>RANK</span></div><div class="stat-pill"><b class="' + (Number(changes.last24Hours) >= 0 ? "positive" : "negative") + '">' + signed(changes.last24Hours) + '</b><span>24H VR</span></div><div class="stat-pill"><b>' + fmt(stats && stats.totalRaces) + '</b><span>TRACKED RACES</span></div></div>' +
-    '<section class="detail-section"><h3>VR history // 30 days</h3>' + chart + '<div class="subnote">History points returned by the official RWFC player endpoint.</div></section>' +
+    '<section class="detail-section"><h3>VR history // all-time</h3>' + chart + '<div class="subnote">History points returned by the official RWFC player endpoint.</div></section>' +
     '<div class="two-col"><section class="detail-section"><h3>Top character picks</h3>' + rankList(stats && stats.topCharacters, "name", "raceCount", " RACES") + '</section><section class="detail-section"><h3>Top vehicle picks</h3>' + rankList(stats && stats.topVehicles, "name", "raceCount", " RACES") + '</section></div>' +
     '<section class="detail-section"><h3>Most-used combos</h3>' + rankList(stats && stats.topCombos, "name", "raceCount", " RACES") + '</section>' +
     '<section class="detail-section"><h3>Recent recorded races</h3>' + (rows.length ? '<div class="table-wrap"><table class="data-table"><thead><tr><th>WHEN</th><th>TRACK</th><th>SETUP</th><th>FINISH</th></tr></thead><tbody>' + raceRows + '</tbody></table></div>' : '<div class="empty-state">NO PLAYER RACE HISTORY RETURNED</div>') + '</section>' +
