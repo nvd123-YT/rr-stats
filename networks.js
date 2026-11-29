@@ -225,63 +225,102 @@
   }
 
   async function refreshWiimmfi() {
-    const [jsonResult, textResult] = await Promise.allSettled([
-      fetchText(WIIMMFI_JSON_URL, 12000),
-      fetchText(WIIMMFI_URL, 12000)
-    ]);
-    let jsonParsed = null;
-    let textParsed = null;
-    let jsonError = jsonResult.status === "rejected"
-      ? explainFeedError(jsonResult.reason) : null;
-    let textError = textResult.status === "rejected"
-      ? explainFeedError(textResult.reason) : null;
+    // Prefer a same-origin snapshot collected by GitHub Actions to avoid browser CORS.
+    let snapshot = null;
+    let snapshotError = null;
+    try {
+      const response = await fetch("./wiimmfi-snapshot.json?t=" + Date.now(), {
+        cache: "no-store", headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error("snapshot HTTP " + response.status);
+      snapshot = await response.json();
+    } catch (error) { snapshotError = explainFeedError(error); }
 
-    if (jsonResult.status === "fulfilled") {
-      try {
-        jsonParsed = parseWiimmfiJson(JSON.parse(jsonResult.value));
-        if (!jsonParsed) jsonError = "JSON response did not match the documented room schema";
-      } catch (error) {
-        jsonError = "JSON parse failed: " + String(error && error.message || error);
+    const ageMs = snapshot && snapshot.fetchedAt ? Date.now() - Date.parse(snapshot.fetchedAt) : Infinity;
+    const fresh = Number.isFinite(ageMs) && ageMs >= -60000 && ageMs <= 15 * 60 * 1000;
+    if (snapshot && fresh) {
+      let jsonParsed = null, textParsed = null;
+      let jsonError = snapshot.json && snapshot.json.error || null;
+      let textError = snapshot.text && snapshot.text.error || null;
+      if (snapshot.json && snapshot.json.ok && snapshot.json.body) {
+        try {
+          jsonParsed = parseWiimmfiJson(JSON.parse(snapshot.json.body));
+          if (!jsonParsed) jsonError = "JSON response did not match the recognized room schema";
+        } catch (error) { jsonError = "JSON parse failed: " + String(error && error.message || error); }
       }
+      if (snapshot.text && snapshot.text.ok && snapshot.text.body) {
+        textParsed = parseWiimmfiText(snapshot.text.body);
+        if (textParsed.onlinePlayers === null) textError = "Text response contained no readable online-status records";
+      }
+      if (jsonParsed || (textParsed && textParsed.onlinePlayers !== null)) {
+        const hasJson = !!jsonParsed, hasText = !!(textParsed && textParsed.onlinePlayers !== null);
+        const details = ["server-collected snapshot", "captured " + localTime(snapshot.fetchedAt)];
+        if (hasJson) details.push("room-count feed readable");
+        if (hasText) details.push("player/status feed readable");
+        if (!hasJson && jsonError) details.push("JSON feed: " + jsonError);
+        if (!hasText && textError) details.push("text feed: " + textError);
+        networkState.wiimmfi = {
+          name: "Wiimmfi",
+          onlinePlayers: hasText ? textParsed.onlinePlayers : jsonParsed.onlinePlayers,
+          rooms: hasJson ? jsonParsed.rooms : textParsed.rooms,
+          players: hasText ? textParsed.players : [],
+          roomGroups: hasText && textParsed.roomGroups.length ? textParsed.roomGroups : (jsonParsed ? jsonParsed.roomGroups : []),
+          regions: hasText && textParsed.regions.length ? textParsed.regions : (jsonParsed ? jsonParsed.regions : []),
+          breakdown: hasText ? textParsed.breakdown : null,
+          status: "live", detail: details.join(" · "),
+          source: [hasJson ? "legacy-json" : null, hasText ? "status-text" : null].filter(Boolean).join("+"),
+          error: details.filter(part => part.includes("feed:")).join(" · "),
+          updatedAt: snapshot.fetchedAt
+        };
+        return;
+      }
+      networkState.wiimmfi = {
+        name: "Wiimmfi", onlinePlayers: null, rooms: null, players: [],
+        roomGroups: [], regions: [], breakdown: null, status: "unavailable",
+        detail: "The server-side collector ran, but neither upstream feed returned a verified Mario Kart Wii snapshot",
+        error: "JSON: " + (jsonError || "no valid data") + " · Text: " + (textError || "no valid data"),
+        updatedAt: snapshot.fetchedAt
+      };
+      return;
+    }
+
+    // Direct-fetch fallback is useful before the first scheduled snapshot is published.
+    const [jsonResult, textResult] = await Promise.allSettled([
+      fetchText(WIIMMFI_JSON_URL, 12000), fetchText(WIIMMFI_URL, 12000)
+    ]);
+    let jsonParsed = null, textParsed = null;
+    let jsonError = jsonResult.status === "rejected" ? explainFeedError(jsonResult.reason) : null;
+    let textError = textResult.status === "rejected" ? explainFeedError(textResult.reason) : null;
+    if (jsonResult.status === "fulfilled") {
+      try { jsonParsed = parseWiimmfiJson(JSON.parse(jsonResult.value)); if (!jsonParsed) jsonError = "JSON response did not match the recognized room schema"; }
+      catch (error) { jsonError = "JSON parse failed: " + String(error && error.message || error); }
     }
     if (textResult.status === "fulfilled") {
       textParsed = parseWiimmfiText(textResult.value);
-      if (textParsed.onlinePlayers === null) {
-        textError = "Text response contained no readable online-status records";
-      }
+      if (textParsed.onlinePlayers === null) textError = "Text response contained no readable online-status records";
     }
-
     if (jsonParsed || (textParsed && textParsed.onlinePlayers !== null)) {
-      const hasJson = !!jsonParsed;
-      const hasText = !!(textParsed && textParsed.onlinePlayers !== null);
-      const details = [];
-      if (hasJson) details.push("room-count feed readable");
-      if (hasText) details.push("player/status feed readable");
-      if (!hasJson && jsonError) details.push("JSON feed: " + jsonError);
-      if (!hasText && textError) details.push("text feed: " + textError);
+      const hasJson = !!jsonParsed, hasText = !!(textParsed && textParsed.onlinePlayers !== null);
       networkState.wiimmfi = {
         name: "Wiimmfi",
-        onlinePlayers: hasJson ? jsonParsed.onlinePlayers : textParsed.onlinePlayers,
+        onlinePlayers: hasText ? textParsed.onlinePlayers : jsonParsed.onlinePlayers,
         rooms: hasJson ? jsonParsed.rooms : textParsed.rooms,
         players: hasText ? textParsed.players : [],
         roomGroups: hasText && textParsed.roomGroups.length ? textParsed.roomGroups : (jsonParsed ? jsonParsed.roomGroups : []),
         regions: hasText && textParsed.regions.length ? textParsed.regions : (jsonParsed ? jsonParsed.regions : []),
         breakdown: hasText ? textParsed.breakdown : null,
-        status: "live",
-        detail: details.join(" · "),
+        status: "live", detail: "Direct browser feed fallback",
         source: [hasJson ? "legacy-json" : null, hasText ? "status-text" : null].filter(Boolean).join("+"),
-        error: details.filter(part => part.includes("feed:")).join(" · "),
-        updatedAt: new Date().toISOString()
+        error: null, updatedAt: new Date().toISOString()
       };
       return;
     }
-
     networkState.wiimmfi = {
       name: "Wiimmfi", onlinePlayers: null, rooms: null, players: [],
-      roomGroups: [], regions: [], breakdown: null,
-      status: "unavailable",
-      detail: "Neither public Wiimmfi feed returned a verified Mario Kart Wii snapshot",
-      error: "JSON: " + (jsonError || "no valid data") + " · Text: " + (textError || "no valid data"),
+      roomGroups: [], regions: [], breakdown: null, status: "unavailable",
+      detail: "Neither the server-side snapshot nor direct public feeds returned a verified Mario Kart Wii snapshot",
+      error: "Snapshot: " + (snapshotError || "missing or older than 15 minutes") +
+        " · JSON: " + (jsonError || "no valid data") + " · Text: " + (textError || "no valid data"),
       updatedAt: new Date().toISOString()
     };
   }
