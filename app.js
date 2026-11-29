@@ -4,6 +4,7 @@ const API = "https://rwfc.net/api";
 const state = {
   view: "overview",
   timeRange: "all",
+  timeRangeRequestId: 0,
   raceDateOverride: false,
   rooms: [],
   roomStatus: null,
@@ -84,7 +85,7 @@ function buildPlayerRaceQuery(page, pageSize) {
   return query.toString();
 }
 function updateTimeRangeControls() {
-  $$(".time-range-button").forEach(button => {
+  $(".time-range-button").forEach(button => {
     const active = button.dataset.range === state.timeRange;
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", active ? "true" : "false");
@@ -100,6 +101,80 @@ function updateTimeRangeControls() {
   } else {
     hint.textContent = selectedRangeLabel() + " · applies to RWFC race Meta, race archive and population history.";
   }
+}
+
+async function applySelectedTimeRange(nextRange) {
+  const allowed = ["7d", "30d", "90d", "all"];
+  if (!allowed.includes(nextRange)) return;
+  if (nextRange === state.timeRange) return;
+
+  state.timeRange = nextRange;
+  const requestId = ++state.timeRangeRequestId;
+  state.raceDateOverride = false;
+  delete state.raceFilters.from;
+  delete state.raceFilters.to;
+  state.racePage = 1;
+
+  const toolbar = $(".time-range-toolbar");
+  if (toolbar) toolbar.setAttribute("aria-busy", "true");
+  $(".time-range-button").forEach(button => { button.disabled = false; });
+  updateTimeRangeControls();
+  const hint = $("#timeRangeHint");
+  if (hint) hint.textContent = "Loading " + selectedRangeLabel().toLowerCase() + " statistics…";
+
+  if (state.view === "player-profile" && state.playerProfile) {
+    const profile = state.playerProfile;
+    await openPlayer(profile.pid, profile.friendCode);
+    if (requestId !== state.timeRangeRequestId) return;
+    if (toolbar) toolbar.setAttribute("aria-busy", "false");
+    updateTimeRangeControls();
+    return;
+  }
+
+  if (state.view === "players" || state.view === "networks" || state.view === "time-trials") {
+    if (toolbar) toolbar.setAttribute("aria-busy", "false");
+    updateTimeRangeControls();
+    return;
+  }
+
+  const results = await Promise.allSettled([
+    api("/racestats/global" + selectedDaysSuffix()),
+    api("/roomstatus/analytics" + selectedDaysSuffix()),
+    api("/racestats/races?" + buildRaceArchiveQuery(1, state.detailedAnalytics ? 50 : 25))
+  ]);
+
+  // Ignore an older click or a background refresh if the user has since chosen another range.
+  if (requestId !== state.timeRangeRequestId || nextRange !== state.timeRange) return;
+
+  const labels = ["global Meta", "population history", "race archive"];
+  const failures = [];
+  if (requestedRange !== state.timeRange) return;
+  if (results[0].status === "fulfilled") state.globalStats = results[0].value;
+  else { state.globalStats = null; failures.push(labels[0]); }
+  if (results[1].status === "fulfilled") state.roomAnalytics = safeList(results[1].value);
+  else { state.roomAnalytics = []; failures.push(labels[1]); }
+  if (results[2].status === "fulfilled") {
+    const page = normalizePage(results[2].value);
+    state.races = page.items;
+    state.raceTotal = page.totalCount;
+    state.racePage = page.currentPage;
+    state.racePages = page.totalPages;
+  } else {
+    state.races = [];
+    state.raceTotal = 0;
+    state.racePage = 1;
+    state.racePages = 1;
+    failures.push(labels[2]);
+  }
+
+  updateMetrics();
+  renderView();
+  if (toolbar) toolbar.setAttribute("aria-busy", "false");
+  updateTimeRangeControls();
+  if (hint) hint.textContent = failures.length
+    ? selectedRangeLabel() + " selected, but these feeds failed: " + failures.join(", ") + ". Old results were cleared so a different range is not shown as current."
+    : selectedRangeLabel() + " loaded successfully.";
+  updateTimestamp();
 }
 
 
@@ -449,6 +524,7 @@ function renderView() {
   }
 }
 async function initialLoad() {
+  const requestedRange = state.timeRange;
   state.loading = true;
   setApiStatus("", "CONNECTING");
   const paths = [
@@ -464,6 +540,10 @@ async function initialLoad() {
     apiText("/multiplier?channel=beta")
   ];
   const results = await Promise.allSettled(paths);
+  if (requestedRange !== state.timeRange) {
+    state.loading = false;
+    return;
+  }
   state.errors = [];
   const assign = (index, callback, label) => {
     if (results[index].status === "fulfilled") callback(results[index].value);
@@ -499,6 +579,7 @@ async function initialLoad() {
 }
 async function refreshOverviewCollections() {
   if (!state.detailedAnalytics) return;
+  const requestedRange = state.timeRange;
   const results = await Promise.allSettled([
     api("/racestats/races?" + buildRaceArchiveQuery(1, 50)),
     api("/leaderboard?page=1&pageSize=50&sortBy=rank&ascending=true")
@@ -510,6 +591,7 @@ async function refreshOverviewCollections() {
     state.racePage = page.currentPage;
     state.racePages = page.totalPages;
   }
+  if (requestedRange !== state.timeRange) return;
   if (results[1].status === "fulfilled") {
     const payload = results[1].value || {};
     state.leaderboard = safeList(payload.players);
@@ -532,6 +614,7 @@ async function refreshLive() {
   updateTimestamp();
 }
 async function refreshSlow() {
+  const requestedRange = state.timeRange;
   const results = await Promise.allSettled([
     api("/racestats/global" + selectedDaysSuffix()),
     api("/roomstatus/analytics" + selectedDaysSuffix()),
@@ -1015,20 +1098,7 @@ document.addEventListener("click", event => {
   if (!button) return;
   const action = button.dataset.action;
   if (action === "set-time-range") {
-    const nextRange = ["7d", "30d", "90d", "all"].includes(button.dataset.range) ? button.dataset.range : "all";
-    if (nextRange === state.timeRange) return;
-    state.timeRange = nextRange;
-    state.raceDateOverride = false;
-    delete state.raceFilters.from;
-    delete state.raceFilters.to;
-    state.racePage = 1;
-    if (state.playerProfile && state.view === "player-profile") {
-      const profile = state.playerProfile;
-      openPlayer(profile.pid, profile.friendCode);
-    } else {
-      updateTimeRangeControls();
-      refreshSlow().then(() => renderView());
-    }
+    applySelectedTimeRange(button.dataset.range);
     return;
   }
   if (action === "track-category") {
