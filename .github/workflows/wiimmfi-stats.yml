@@ -5,7 +5,6 @@ on:
     paths:
       - '.github/workflows/wiimmfi-stats.yml'
       - 'networks.js'
-      - 'wiimmfi-snapshot.json'
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -76,5 +75,8 @@ jobs:
             echo "Snapshot unchanged; nothing to publish."
           else
             git commit -m "Update Wiimmfi live stats snapshot"
+            # A site commit can land while this collector is running. Rebase the
+            # snapshot commit onto the latest main before publishing it.
+            git pull --rebase origin main
             git push
           fi
