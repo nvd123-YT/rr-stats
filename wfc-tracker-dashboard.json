@@ -1,0 +1,774 @@
+{
+  "fetchedAt": "2026-11-29T08:32:36.120Z",
+  "dashboardUrl": "https://compounds-power-temperature-monitors.trycloudflare.com/d/add765l/kart-game-tracker",
+  "responses": {
+    "dashboardApi": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://compounds-power-temperature-monitors.trycloudflare.com/api/dashboards/uid/add765l",
+      "contentType": "application/json",
+      "bytes": 33348,
+      "error": null
+    },
+    "dashboardPage": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://compounds-power-temperature-monitors.trycloudflare.com/d/add765l/kart-game-tracker?from=now-24h&to=now&timezone=browser&refresh=30s",
+      "contentType": "text/html; charset=UTF-8",
+      "bytes": 67253,
+      "error": null
+    },
+    "datasourcesApi": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://compounds-power-temperature-monitors.trycloudflare.com/api/datasources",
+      "contentType": "application/json",
+      "bytes": 819,
+      "error": null
+    },
+    "dashboardSearch": {
+      "ok": true,
+      "status": 200,
+      "finalUrl": "https://compounds-power-temperature-monitors.trycloudflare.com/api/search?query=kart-game-tracker",
+      "contentType": "application/json",
+      "bytes": 2,
+      "error": null
+    },
+    "dashboardApiPreview": "{\"meta\":{\"type\":\"db\",\"canSave\":false,\"canEdit\":false,\"canAdmin\":false,\"canStar\":false,\"canDelete\":false,\"slug\":\"kart-game-tracker\",\"url\":\"/d/add765l/kart-game-tracker\",\"expires\":\"0001-01-01T00:00:00Z\",\"created\":\"2026-11-09T23:59:24+03:00\",\"updated\":\"2026-11-28T21:25:56+03:00\",\"updatedBy\":\"wrkus\",\"createdBy\":\"admin\",\"version\":136,\"hasAcl\":false,\"isFolder\":false,\"apiVersion\":\"v0alpha1\",\"folderId\":0,\"folderUid\":\"\",\"folderTitle\":\"General\",\"folderUrl\":\"\",\"provisioned\":false,\"provisionedExternalId\":\"\",\"annotationsPermissions\":{\"dashboard\":{\"canAdd\":false,\"canEdit\":false,\"canDelete\":false}}},\"dashboard\":{\"annotations\":{\"list\":[{\"builtIn\":1,\"datasource\":{\"type\":\"grafana\",\"uid\":\"-- Grafana --\"},\"enable\":true,\"hide\":true,\"iconColor\":\"rgba(0, 211, 255, 1)\",\"name\":\"Annotations \\u0026 Alerts\",\"target\":{\"limit\":100,\"matchAny\":false,\"tags\":[],\"type\":\"tags\"},\"type\":\"dashboard\"},{\"datasource\":{\"type\":\"datasource\",\"uid\":\"grafana\"},\"enable\":true,\"filter\":{\"exclude\":false,\"ids\":[8]},\"hide\":true,\"iconColor\":\"semi-dark-orange\",\"name\":\"Maintenance\",\"target\":{\"limit\":100,\"matchAny\":false,\"tags\":[\"maintenance\"],\"type\":\"tags\"}},{\"datasource\":{\"type\":\"datasource\",\"uid\":\"grafana\"},\"enable\":true,\"filter\":{\"exclude\":false,\"ids\":[8]},\"hide\":true,\"iconColor\":\"semi-dark-red\",\"name\":\"Outage\",\"target\":{\"limit\":100,\"matchAny\":false,\"tags\":[\"outage\"],\"type\":\"tags\"}},{\"datasource\":{\"type\":\"datasource\",\"uid\":\"grafana\"},\"enable\":true,\"filter\":{\"exclude\":false,\"ids\":[8]},\"hide\":true,\"iconColor\":\"semi-dark-yellow\",\"name\":\"Website issues\",\"target\":{\"limit\":100,\"matchAny\":false,\"queryType\":\"annotations\",\"tags\":[\"website issues\"],\"type\":\"tags\"}}]},\"editable\":true,\"fiscalYearStartMonth\":0,\"graphTooltip\":0,\"id\":3205844408442880,\"liveNow\":false,\"panels\":[{\"datasource\":{\"type\":\"influxdb\",\"uid\":\"bg3tavknki9dsb\"},\"fieldConfig\":{\"defaults\":{\"color\":{\"fixedColor\":\"#ad46ff\",\"mode\":\"thresholds\"},\"decimals\":0,\"thresholds\":{\"mode\":\"absolute\",\"steps\":[{\"color\":\"green\",\"value\":0}]}},\"overrides\":[{\"matcher\":{\"id\":\"byName\",\"o"
+  },
+  "dashboard": {
+    "title": "Kart Game Tracker",
+    "uid": "add765l",
+    "description": null,
+    "tags": [],
+    "timezone": "browser",
+    "refresh": "30s",
+    "templating": [
+      {
+        "name": "server_count",
+        "type": "constant",
+        "query": "10",
+        "current": {
+          "text": "6",
+          "value": "6"
+        }
+      }
+    ],
+    "panels": [
+      {
+        "id": 7,
+        "title": "Players Total",
+        "type": "stat",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: -20s)\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"fc_count\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "online1.3x",
+              "cumulative": {
+                "field": "fc_count {host=\"ps4arch\", name=\"wiimmfi_players\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}",
+                "reducer": "mean"
+              },
+              "mode": "windowFunctions",
+              "reduce": {
+                "reducer": "sum"
+              },
+              "window": {
+                "field": "fc_count {host=\"ps4arch\", name=\"wiimmfi_players\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}",
+                "reducer": "mean",
+                "windowAlignment": "centered",
+                "windowSize": 0.01,
+                "windowSizeMode": "percentage"
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "wiimmfi",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "online1.3x"
+                  }
+                },
+                "operator": "*",
+                "right": {
+                  "fixed": "1.3"
+                }
+              },
+              "mode": "binary",
+              "reduce": {
+                "include": [
+                  "online {host=\"ps4arch\", name=\"ikwfc_players\", url=\"http://mk.thf-mods.com/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"newwfc_players\", url=\"https://newwfc.xyz/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"rwfc_players\", url=\"https://rwfc.net/api/wfc/stats\"}",
+                  "online {host=\"ps4arch\", name=\"wiilink_players\", url=\"https://api.wfc.wiilink.ca/api/stats\"}",
+                  "fc_count {host=\"ps4arch\", name=\"wiimmfi_players\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}",
+                  "online {host=\"ps4arch\", name=\"gaywfc_players\", url=\"http://jensen-whose.tun.ply.gg:2161/api/stats\"}"
+                ],
+                "reducer": "sum"
+              },
+              "replaceFields": false
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "mode": "reduceRow",
+              "reduce": {
+                "include": [
+                  "online {host=\"ps4arch\", name=\"cosmoswfc_players\", url=\"https://cosmos-wfc.com/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"ikwfc_players\", url=\"http://mk.thf-mods.com/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"limitlinkwfc_players\", url=\"http://wfc.blazico.nl/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"newwfc_players\", url=\"https://newwfc.xyz/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"rwfc_players\", url=\"https://rwfc.net/api/wfc/stats\"}",
+                  "online {host=\"ps4arch\", name=\"vanzawfc_players\", url=\"https://api.vanzakart.net/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"wiilink_players\", url=\"https://api.wfc.wiilink.ca/api/stats\"}",
+                  "wiimmfi"
+                ],
+                "reducer": "sum"
+              },
+              "replaceFields": true
+            }
+          }
+        ],
+        "fieldConfig": {}
+      },
+      {
+        "id": 8,
+        "title": "Online Players (combined)",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"fc_count\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "online1.3x",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "fc_count {host=\"ps4arch\", name=\"wiimmfi_players\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}"
+                  }
+                },
+                "operator": "*",
+                "right": {
+                  "fixed": "1"
+                }
+              },
+              "mode": "windowFunctions",
+              "reduce": {
+                "reducer": "sum"
+              },
+              "replaceFields": false,
+              "window": {
+                "field": "fc_count {host=\"ps4arch\", name=\"wiimmfi_players\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}",
+                "reducer": "mean",
+                "windowAlignment": "centered",
+                "windowSize": 0.01,
+                "windowSizeMode": "percentage"
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "wiimmfi",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "online1.3x"
+                  }
+                },
+                "operator": "*",
+                "right": {
+                  "fixed": "1.3"
+                }
+              },
+              "mode": "binary",
+              "reduce": {
+                "reducer": "sum"
+              },
+              "replaceFields": false,
+              "window": {
+                "field": "online {host=\"ps4arch\", name=\"rwfc_players\", url=\"https://rwfc.net/api/wfc/stats\"}",
+                "reducer": "mean",
+                "windowAlignment": "trailing",
+                "windowSize": 0.1,
+                "windowSizeMode": "percentage"
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "Playercount Total",
+              "mode": "reduceRow",
+              "reduce": {
+                "include": [
+                  "online {host=\"ps4arch\", name=\"cosmoswfc_players\", url=\"https://cosmos-wfc.com/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"ikwfc_players\", url=\"http://mk.thf-mods.com/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"limitlinkwfc_players\", url=\"http://wfc.blazico.nl/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"newwfc_players\", url=\"https://newwfc.xyz/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"rwfc_players\", url=\"https://rwfc.net/api/wfc/stats\"}",
+                  "online {host=\"ps4arch\", name=\"vanzawfc_players\", url=\"https://api.vanzakart.net/api/stats\"}",
+                  "online {host=\"ps4arch\", name=\"wiilink_players\", url=\"https://api.wfc.wiilink.ca/api/stats\"}",
+                  "wiimmfi",
+                  "online {host=\"ps4arch\", name=\"obliteratewfc_players\", url=\"http://a45c44cd.nip.io/api/stats\"}"
+                ],
+                "reducer": "sum"
+              },
+              "replaceFields": false
+            }
+          },
+          {
+            "id": "organize",
+            "options": {
+              "excludeByName": {
+                "Time": false,
+                "fc_count {host=\"ps4arch\", name=\"wiimmfi_players\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}": true,
+                "online1.3x": true
+              },
+              "includeByName": {},
+              "indexByName": {
+                "Playercount Total": 1,
+                "Time": 0,
+                "fc_count {host=\"ps4arch\", name=\"wiimmfi_players\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}": 12,
+                "online {host=\"ps4arch\", name=\"cosmoswfc_players\", url=\"https://cosmos-wfc.com/api/stats\"}": 7,
+                "online {host=\"ps4arch\", name=\"gaywfc_players\", url=\"http://jensen-whose.tun.ply.gg:2161/api/stats\"}": 10,
+                "online {host=\"ps4arch\", name=\"ikwfc_players\", url=\"http://mk.thf-mods.com/api/stats\"}": 5,
+                "online {host=\"ps4arch\", name=\"limitlinkwfc_players\", url=\"http://wfc.blazico.nl/api/stats\"}": 8,
+                "online {host=\"ps4arch\", name=\"newwfc_players\", url=\"https://newwfc.xyz/api/stats\"}": 4,
+                "online {host=\"ps4arch\", name=\"rwfc_players\", url=\"https://rwfc.net/api/wfc/stats\"}": 2,
+                "online {host=\"ps4arch\", name=\"vanzawfc_players\", url=\"https://api.vanzakart.net/api/stats\"}": 9,
+                "online {host=\"ps4arch\", name=\"wiilink_players\", url=\"https://api.wfc.wiilink.ca/api/stats\"}": 6,
+                "online1.3x": 11,
+                "wiimmfi": 3
+              },
+              "renameByName": {
+                "Playercount Total": "Combined",
+                "fc_count {host=\"ps4arch\", name=\"wiimmfi_players\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}": "",
+                "online {host=\"ps4arch\", name=\"cosmoswfc_players\", url=\"https://cosmos-wfc.com/api/stats\"}": "Cosmos WFC",
+                "online {host=\"ps4arch\", name=\"gaywfc_players\", url=\"http://jensen-whose.tun.ply.gg:2161/api/stats\"}": "WolfLink",
+                "online {host=\"ps4arch\", name=\"ikwfc_players\", url=\"http://mk.thf-mods.com/api/stats\"}": "MushroomWFC",
+                "online {host=\"ps4arch\", name=\"limitlinkwfc_players\", url=\"http://wfc.blazico.nl/api/stats\"}": "LimitLink WFC",
+                "online {host=\"ps4arch\", name=\"newwfc_players\", url=\"https://newwfc.xyz/api/stats\"}": "NewWFC",
+                "online {host=\"ps4arch\", name=\"obliteratewfc_players\", url=\"http://a45c44cd.nip.io/api/stats\"}": "OBLITERATE WFC",
+                "online {host=\"ps4arch\", name=\"rwfc_players\", url=\"https://rwfc.net/api/wfc/stats\"}": "RetroWFC",
+                "online {host=\"ps4arch\", name=\"vanzawfc_players\", url=\"https://api.vanzakart.net/api/stats\"}": "VanzaWFC",
+                "online {host=\"ps4arch\", name=\"wiilink_players\", url=\"https://api.wfc.wiilink.ca/api/stats\"}": "WiiLink WFC",
+                "wiimmfi": "Wiimmfi (est.)"
+              }
+            }
+          }
+        ],
+        "fieldConfig": {}
+      },
+      {
+        "id": 13,
+        "title": "",
+        "type": "text",
+        "description": "",
+        "datasource": null,
+        "targets": [],
+        "transformations": [],
+        "fieldConfig": null
+      },
+      {
+        "id": 9,
+        "title": "Tracked Servers",
+        "type": "stat",
+        "description": "",
+        "datasource": {
+          "type": "__expr__",
+          "uid": "__expr__"
+        },
+        "targets": [
+          {
+            "refId": "B",
+            "datasource": {
+              "type": "__expr__",
+              "uid": "__expr__"
+            },
+            "expr": null,
+            "query": null,
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {}
+      },
+      {
+        "id": 1,
+        "title": "RetroWFC",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"rwfc_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"active\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {
+          "unit": "none"
+        }
+      },
+      {
+        "id": 3,
+        "title": "Wiimmfi",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"wiimmfi_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"fc_count\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "onlinex1.3",
+              "binary": {
+                "left": {
+                  "matcher": {
+                    "id": "byName",
+                    "options": "fc_count {host=\"ps4arch\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}"
+                  }
+                },
+                "operator": "*",
+                "right": {
+                  "fixed": "1.3"
+                }
+              },
+              "mode": "binary",
+              "reduce": {
+                "reducer": "sum"
+              }
+            }
+          },
+          {
+            "id": "calculateField",
+            "options": {
+              "alias": "Online (estimated)",
+              "cumulative": {
+                "field": "fc_count {host=\"ps4arch\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}",
+                "reducer": "mean"
+              },
+              "index": {
+                "asPercentile": false
+              },
+              "mode": "windowFunctions",
+              "reduce": {
+                "include": [],
+                "reducer": "variance"
+              },
+              "replaceFields": false,
+              "window": {
+                "field": "onlinex1.3",
+                "reducer": "mean",
+                "windowAlignment": "centered",
+                "windowSize": 0.01,
+                "windowSizeMode": "percentage"
+              }
+            }
+          },
+          {
+            "id": "filterFieldsByName",
+            "options": {
+              "byVariable": false,
+              "include": {
+                "names": [
+                  "fc_count {host=\"ps4arch\", url=\"https://wiimmfi.de/stats/mkw?m=json\"}",
+                  "Online (estimated)",
+                  "Time"
+                ]
+              }
+            }
+          }
+        ],
+        "fieldConfig": {
+          "unit": "none"
+        }
+      },
+      {
+        "id": 2,
+        "title": "NewWFC",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"newwfc_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"active\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {
+          "unit": "none"
+        }
+      },
+      {
+        "id": 4,
+        "title": "MushroomWFC",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"ikwfc_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"active\"\r\n  )\r\n    |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {
+          "unit": "none"
+        }
+      },
+      {
+        "id": 6,
+        "title": "WiiLink WFC",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"wiilink_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"active\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {
+          "unit": "none"
+        }
+      },
+      {
+        "id": 11,
+        "title": "WolfLink",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"gaywfc_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"active\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {
+          "unit": "none"
+        }
+      },
+      {
+        "id": 5,
+        "title": "Cosmos WFC",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "datasource",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "datasource",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"cosmoswfc_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"active\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {}
+      },
+      {
+        "id": 12,
+        "title": "LimitLink WFC",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"limitlinkwfc_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"active\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {
+          "unit": "none"
+        }
+      },
+      {
+        "id": 10,
+        "title": "VanzaWFC",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"vanzawfc_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"active\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {
+          "unit": "none"
+        }
+      },
+      {
+        "id": 14,
+        "title": "OBLITERATE WFC",
+        "type": "timeseries",
+        "description": "",
+        "datasource": {
+          "type": "influxdb",
+          "uid": "bg3tavknki9dsb"
+        },
+        "targets": [
+          {
+            "refId": "A",
+            "datasource": {
+              "type": "influxdb",
+              "uid": "bg3tavknki9dsb"
+            },
+            "expr": null,
+            "query": "from(bucket: \"rwfc_server\")\r\n  |> range(start: v.timeRangeStart)\r\n  |> filter(fn: (r) =>\r\n    r._measurement == \"obliteratewfc_players\"\r\n  )\r\n  |> filter(fn: (r) =>\r\n    r._field == \"online\" or\r\n    r._field == \"active\"\r\n  )\r\n  |> aggregateWindow(\r\n    every: v.windowPeriod,\r\n    fn: mean,\r\n    createEmpty: false\r\n  )",
+            "rawSql": null,
+            "rawQuery": null,
+            "measurement": null,
+            "tags": null,
+            "groupBy": null,
+            "alias": null
+          }
+        ],
+        "transformations": [],
+        "fieldConfig": {
+          "unit": "none"
+        }
+      }
+    ]
+  },
+  "pageHints": [
+    {
+      "pattern": "/__grafana_[^=]+/gi",
+      "matches": [
+        "__grafana_boot_data_promise ",
+        "__grafana_load_failed ",
+        "__grafana_app_bundle_loaded) {\n          return;\n        }\n        window.__grafana_load_failed();\n      };\n\n      \n      \n    </script>\n\n    \n\n    \n      <script\n        nonce"
+      ]
+    },
+    {
+      "pattern": "/grafanaBootData/gi",
+      "matches": [
+        "grafanaBootData",
+        "grafanaBootData",
+        "grafanaBootData",
+        "grafanaBootData",
+        "grafanaBootData",
+        "grafanaBootData"
+      ]
+    },
+    {
+      "pattern": "/datasource[^\"']{0,120}/gi",
+      "matches": [
+        "datasources.id:read",
+        "datasources:query",
+        "datasources:read",
+        "Datasource",
+        "datasources",
+        "datasource",
+        "datasource",
+        "datasource",
+        "datasource",
+        "datasource",
+        "datasource",
+        "datasources/#special-data-sources",
+        "datasources.svg",
+        "datasources.svg",
+        "datasource",
+        "datasource/issues/new",
+        "datasources/influxdb/",
+        "datasource",
+        "datasource",
+        "datasources/proxy/uid/bg3tavknki9dsb",
+        "datasource",
+        "datasource",
+        "datasource",
+        "datasource",
+        "datasource"
+      ]
+    }
+  ]
+}
