@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-01T22:29:34.307Z",
+  "fetchedAt": "2026-12-02T17:48:46.704Z",
   "collector": "GitHub Actions",
   "json": {
     "ok": false,
     "status": 503,
     "body": "",
-    "error": "HTTP 503: <html>\n<body>\n<img src=\"/Wiimmfi-light.png\" width=100px/>\n\n<p>Wiimmfi and Wii-Homebrew.com are currently not available due to a server fault.</p>\n\n<p>Update 202"
+    "error": "HTTP 503: <html>\n<body>\n<img src=\"/Wiimmfi-light.png\" width=100px/>\n\n<p>Wiimmfi and Wii-Homebrew.com are currently not available</p>\n\n<p>Update 2026-11-27 14:15 UTC: Ther"
   },
   "text": {
     "ok": false,
