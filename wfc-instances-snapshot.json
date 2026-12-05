@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-05T01:27:03.762Z",
+  "fetchedAt": "2026-12-05T09:42:35.917Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,7 +23,7 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":5,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
@@ -265,7 +265,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":5,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":5,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -697,7 +697,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":5,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -705,7 +705,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":5,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
