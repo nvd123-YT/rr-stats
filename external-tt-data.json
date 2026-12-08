@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-08T01:56:36.285Z",
+  "fetchedAt": "2026-12-08T18:14:24.423Z",
   "collector": "GitHub Actions",
   "sources": {
     "mkwleaderboards": {
@@ -17529,6 +17529,15 @@
             },
             {
               "rank": 23,
+              "player": "Marcus",
+              "playerId": 117,
+              "country": "US",
+              "time": "1:21.949",
+              "splits": "27.390 ~ 27.234 ~ 27.325",
+              "date": "December 7, 2026"
+            },
+            {
+              "rank": 24,
               "player": "Justin",
               "playerId": 106,
               "country": "US",
@@ -17537,7 +17546,7 @@
               "date": "January 4, 2019"
             },
             {
-              "rank": 24,
+              "rank": 25,
               "player": "Steve",
               "playerId": 568,
               "country": "GR",
@@ -17546,7 +17555,7 @@
               "date": "July 15, 2020"
             },
             {
-              "rank": 25,
+              "rank": 26,
               "player": "Watcha",
               "playerId": 451,
               "country": "DE",
@@ -17555,7 +17564,7 @@
               "date": "January 27, 2023"
             },
             {
-              "rank": 26,
+              "rank": 27,
               "player": "Jake",
               "playerId": 179,
               "country": "CA",
@@ -17564,7 +17573,7 @@
               "date": "September 14, 2024"
             },
             {
-              "rank": 27,
+              "rank": 28,
               "player": "Totom",
               "playerId": 346,
               "country": "FR",
@@ -17573,7 +17582,7 @@
               "date": "November 2, 2014"
             },
             {
-              "rank": 28,
+              "rank": 29,
               "player": "Braixen",
               "playerId": 54,
               "country": "US",
@@ -17582,7 +17591,7 @@
               "date": "January 15, 2021"
             },
             {
-              "rank": 29,
+              "rank": 30,
               "player": "JM",
               "playerId": 257,
               "country": "GB",
@@ -17591,7 +17600,7 @@
               "date": "October 7, 2021"
             },
             {
-              "rank": 30,
+              "rank": 31,
               "player": "Sunkencrane",
               "playerId": 205,
               "country": "CA",
@@ -17600,7 +17609,7 @@
               "date": "June 14, 2026"
             },
             {
-              "rank": 31,
+              "rank": 32,
               "player": "Arvo",
               "playerId": 14,
               "country": "FI",
@@ -17609,7 +17618,7 @@
               "date": "May 9, 2022"
             },
             {
-              "rank": 32,
+              "rank": 33,
               "player": "Wicoin",
               "playerId": 494,
               "country": "NL",
@@ -17618,7 +17627,7 @@
               "date": "May 16, 2026"
             },
             {
-              "rank": 33,
+              "rank": 34,
               "player": "Bickbork",
               "playerId": 49,
               "country": "US",
@@ -17627,7 +17636,7 @@
               "date": "May 28, 2024"
             },
             {
-              "rank": 34,
+              "rank": 35,
               "player": "Sal",
               "playerId": 550,
               "country": "IT",
@@ -17636,7 +17645,7 @@
               "date": "May 13, 2023"
             },
             {
-              "rank": 35,
+              "rank": 36,
               "player": "Gustav",
               "playerId": 502,
               "country": "SE",
@@ -17645,7 +17654,7 @@
               "date": "November 27, 2021"
             },
             {
-              "rank": 36,
+              "rank": 37,
               "player": "Eclipse",
               "playerId": 243,
               "country": "GB",
@@ -17654,7 +17663,7 @@
               "date": "November 28, 2021"
             },
             {
-              "rank": 37,
+              "rank": 38,
               "player": "Batcake",
               "playerId": 45,
               "country": "US",
@@ -17663,7 +17672,7 @@
               "date": "May 28, 2026"
             },
             {
-              "rank": 38,
+              "rank": 39,
               "player": "Vayu",
               "playerId": 978,
               "country": "JP",
@@ -17672,7 +17681,7 @@
               "date": "March 25, 2011"
             },
             {
-              "rank": 39,
+              "rank": 40,
               "player": "Hiahowareyou",
               "playerId": 250,
               "country": "GB",
@@ -17681,7 +17690,7 @@
               "date": "May 29, 2026"
             },
             {
-              "rank": 40,
+              "rank": 41,
               "player": "Jack",
               "playerId": 93,
               "country": "US",
@@ -17690,7 +17699,7 @@
               "date": "January 3, 2021"
             },
             {
-              "rank": 41,
+              "rank": 42,
               "player": "Matthew",
               "playerId": 23,
               "country": "AU",
@@ -17699,7 +17708,7 @@
               "date": "December 8, 2022"
             },
             {
-              "rank": 42,
+              "rank": 43,
               "player": "Paul K.",
               "playerId": 1017,
               "country": "DE",
@@ -17708,7 +17717,7 @@
               "date": "January 29, 2023"
             },
             {
-              "rank": 43,
+              "rank": 44,
               "player": "Riz",
               "playerId": 714,
               "country": "AU",
@@ -17717,7 +17726,7 @@
               "date": "January 14, 2020"
             },
             {
-              "rank": 44,
+              "rank": 45,
               "player": "Jcool",
               "playerId": 98,
               "country": "US",
@@ -17726,7 +17735,7 @@
               "date": "June 24, 2017"
             },
             {
-              "rank": 45,
+              "rank": 46,
               "player": "sodalite",
               "playerId": 203,
               "country": "CA",
@@ -17735,7 +17744,7 @@
               "date": "September 24, 2022"
             },
             {
-              "rank": 46,
+              "rank": 47,
               "player": "Yago",
               "playerId": 382,
               "country": "ES",
@@ -17744,7 +17753,7 @@
               "date": "February 28, 2021"
             },
             {
-              "rank": 47,
+              "rank": 48,
               "player": "Lochie",
               "playerId": 21,
               "country": "AU",
@@ -17753,7 +17762,7 @@
               "date": "September 1, 2025"
             },
             {
-              "rank": 48,
+              "rank": 49,
               "player": "ROM",
               "playerId": 852,
               "country": "FR",
@@ -17762,7 +17771,7 @@
               "date": "May 6, 2011"
             },
             {
-              "rank": 49,
+              "rank": 50,
               "player": "LeeD93",
               "playerId": 261,
               "country": "GB",
@@ -17771,7 +17780,7 @@
               "date": "August 30, 2026"
             },
             {
-              "rank": 50,
+              "rank": 51,
               "player": "Bapt",
               "playerId": 830,
               "country": "FR",
@@ -17780,7 +17789,7 @@
               "date": "May 6, 2011"
             },
             {
-              "rank": 51,
+              "rank": 52,
               "player": "Thomas",
               "playerId": 490,
               "country": "NL",
@@ -17789,7 +17798,7 @@
               "date": "June 11, 2014"
             },
             {
-              "rank": 52,
+              "rank": 53,
               "player": "Andremar",
               "playerId": 525,
               "country": "IT",
@@ -17798,7 +17807,7 @@
               "date": "June 23, 2024"
             },
             {
-              "rank": 53,
+              "rank": 54,
               "player": "Jyran",
               "playerId": 22,
               "country": "AU",
@@ -17807,7 +17816,7 @@
               "date": "March 21, 2025"
             },
             {
-              "rank": 54,
+              "rank": 55,
               "player": "Mitch",
               "playerId": 15,
               "country": "AU",
@@ -17816,7 +17825,7 @@
               "date": "April 12, 2024"
             },
             {
-              "rank": 55,
+              "rank": 56,
               "player": "Hydr8ion",
               "playerId": 89,
               "country": "US",
@@ -17825,7 +17834,7 @@
               "date": "August 23, 2022"
             },
             {
-              "rank": 56,
+              "rank": 57,
               "player": "Gaga",
               "playerId": 219,
               "country": "BR",
@@ -17834,7 +17843,7 @@
               "date": "September 9, 2021"
             },
             {
-              "rank": 56,
+              "rank": 57,
               "player": "Raphael",
               "playerId": 25,
               "country": "AU",
@@ -17843,7 +17852,7 @@
               "date": "December 2, 2023"
             },
             {
-              "rank": 58,
+              "rank": 59,
               "player": "Silver",
               "playerId": 1279,
               "country": "US",
@@ -17852,7 +17861,7 @@
               "date": "June 19, 2015"
             },
             {
-              "rank": 59,
+              "rank": 60,
               "player": "Joeblase",
               "playerId": 101,
               "country": "US",
@@ -17861,7 +17870,7 @@
               "date": "May 5, 2023"
             },
             {
-              "rank": 60,
+              "rank": 61,
               "player": "Spear",
               "playerId": 642,
               "country": "JP",
@@ -17870,7 +17879,7 @@
               "date": "March 31, 2011"
             },
             {
-              "rank": 61,
+              "rank": 62,
               "player": "Fraterz",
               "playerId": 82,
               "country": "US",
@@ -17879,7 +17888,7 @@
               "date": "June 10, 2026"
             },
             {
-              "rank": 62,
+              "rank": 63,
               "player": "nact",
               "playerId": 231,
               "country": "VE",
@@ -17888,7 +17897,7 @@
               "date": "March 2, 2016"
             },
             {
-              "rank": 63,
+              "rank": 64,
               "player": "Chaos",
               "playerId": 38,
               "country": "US",
@@ -17897,7 +17906,7 @@
               "date": "November 5, 2024"
             },
             {
-              "rank": 64,
+              "rank": 65,
               "player": "Aveltrap",
               "playerId": 390,
               "country": "DE",
@@ -17906,7 +17915,7 @@
               "date": "November 5, 2022"
             },
             {
-              "rank": 65,
+              "rank": 66,
               "player": "Vincent N.",
               "playerId": 155,
               "country": "US",
@@ -17915,7 +17924,7 @@
               "date": "February 1, 2022"
             },
             {
-              "rank": 66,
+              "rank": 67,
               "player": "cross",
               "playerId": 531,
               "country": "IT",
@@ -17924,7 +17933,7 @@
               "date": "May 10, 2022"
             },
             {
-              "rank": 67,
+              "rank": 68,
               "player": "ZedR",
               "playerId": 452,
               "country": "DE",
@@ -17933,7 +17942,7 @@
               "date": "December 9, 2018"
             },
             {
-              "rank": 68,
+              "rank": 69,
               "player": "Chema",
               "playerId": 866,
               "country": "ES",
@@ -17942,7 +17951,7 @@
               "date": "November 14, 2010"
             },
             {
-              "rank": 69,
+              "rank": 70,
               "player": "Eight",
               "playerId": 74,
               "country": "US",
@@ -17951,7 +17960,7 @@
               "date": "May 7, 2023"
             },
             {
-              "rank": 70,
+              "rank": 71,
               "player": "Alex C.",
               "playerId": 29,
               "country": "US",
@@ -17960,7 +17969,7 @@
               "date": "May 11, 2026"
             },
             {
-              "rank": 71,
+              "rank": 72,
               "player": "Thunder",
               "playerId": 147,
               "country": "US",
@@ -17969,7 +17978,7 @@
               "date": "June 19, 2025"
             },
             {
-              "rank": 72,
+              "rank": 73,
               "player": "Noah D",
               "playerId": 510,
               "country": "DK",
@@ -17978,7 +17987,7 @@
               "date": "May 17, 2026"
             },
             {
-              "rank": 73,
+              "rank": 74,
               "player": "Shane",
               "playerId": 712,
               "country": "IE",
@@ -17987,7 +17996,7 @@
               "date": "December 18, 2022"
             },
             {
-              "rank": 74,
+              "rank": 75,
               "player": "Piko",
               "playerId": 958,
               "country": "JP",
@@ -17996,7 +18005,7 @@
               "date": "March 22, 2014"
             },
             {
-              "rank": 75,
+              "rank": 76,
               "player": "Carter B.",
               "playerId": 59,
               "country": "US",
@@ -18005,7 +18014,7 @@
               "date": "July 1, 2022"
             },
             {
-              "rank": 76,
+              "rank": 77,
               "player": "Tyrera",
               "playerId": 976,
               "country": "JP",
@@ -18014,7 +18023,7 @@
               "date": "September 18, 2010"
             },
             {
-              "rank": 77,
+              "rank": 78,
               "player": "SPR",
               "playerId": 825,
               "country": "GB",
@@ -18023,7 +18032,7 @@
               "date": "July 12, 2010"
             },
             {
-              "rank": 78,
+              "rank": 79,
               "player": "Alberto",
               "playerId": 213,
               "country": "PE",
@@ -18032,7 +18041,7 @@
               "date": "February 25, 2023"
             },
             {
-              "rank": 79,
+              "rank": 80,
               "player": "Nota",
               "playerId": 124,
               "country": "US",
@@ -18041,7 +18050,7 @@
               "date": "June 22, 2022"
             },
             {
-              "rank": 80,
+              "rank": 81,
               "player": "Jared",
               "playerId": 97,
               "country": "US",
@@ -18050,7 +18059,7 @@
               "date": "July 1, 2026"
             },
             {
-              "rank": 81,
+              "rank": 82,
               "player": "Zeiry",
               "playerId": 984,
               "country": "JP",
@@ -18059,7 +18068,7 @@
               "date": "February 12, 2013"
             },
             {
-              "rank": 82,
+              "rank": 83,
               "player": "Gluke19",
               "playerId": 537,
               "country": "IT",
@@ -18068,7 +18077,7 @@
               "date": "February 7, 2023"
             },
             {
-              "rank": 83,
+              "rank": 84,
               "player": "Oxide",
               "playerId": 926,
               "country": "IT",
@@ -18077,7 +18086,7 @@
               "date": "August 29, 2012"
             },
             {
-              "rank": 84,
+              "rank": 85,
               "player": "Marco",
               "playerId": 325,
               "country": "FR",
@@ -18086,7 +18095,7 @@
               "date": "May 13, 2012"
             },
             {
-              "rank": 85,
+              "rank": 86,
               "player": "KingAlex",
               "playerId": 182,
               "country": "CA",
@@ -18095,7 +18104,7 @@
               "date": "August 24, 2010"
             },
             {
-              "rank": 86,
+              "rank": 87,
               "player": "Istior",
               "playerId": 316,
               "country": "FR",
@@ -18104,7 +18113,7 @@
               "date": "April 28, 2025"
             },
             {
-              "rank": 87,
+              "rank": 88,
               "player": "Bubbles",
               "playerId": 1193,
               "country": "US",
@@ -18113,7 +18122,7 @@
               "date": "March 25, 2010"
             },
             {
-              "rank": 88,
+              "rank": 89,
               "player": "Kasper",
               "playerId": 506,
               "country": "DK",
@@ -18122,7 +18131,7 @@
               "date": "March 11, 2024"
             },
             {
-              "rank": 89,
+              "rank": 90,
               "player": "NMeade",
               "playerId": 123,
               "country": "US",
@@ -18131,7 +18140,7 @@
               "date": "April 24, 2022"
             },
             {
-              "rank": 90,
+              "rank": 91,
               "player": "Hedwig",
               "playerId": 503,
               "country": "FI",
@@ -18140,7 +18149,7 @@
               "date": "August 25, 2024"
             },
             {
-              "rank": 91,
+              "rank": 92,
               "player": "Nao",
               "playerId": 330,
               "country": "FR",
@@ -18149,7 +18158,7 @@
               "date": "August 30, 2019"
             },
             {
-              "rank": 92,
+              "rank": 93,
               "player": "Ke",
               "playerId": 704,
               "country": "JP",
@@ -18158,7 +18167,7 @@
               "date": "July 5, 2021"
             },
             {
-              "rank": 93,
+              "rank": 94,
               "player": "Monster",
               "playerId": 370,
               "country": "ES",
@@ -18167,7 +18176,7 @@
               "date": "December 30, 2012"
             },
             {
-              "rank": 94,
+              "rank": 95,
               "player": "Idriz",
               "playerId": 90,
               "country": "US",
@@ -18176,7 +18185,7 @@
               "date": "September 22, 2022"
             },
             {
-              "rank": 95,
+              "rank": 96,
               "player": "Alvin",
               "playerId": 457,
               "country": "NL",
@@ -18185,7 +18194,7 @@
               "date": "August 30, 2012"
             },
             {
-              "rank": 96,
+              "rank": 97,
               "player": "Se Fish",
               "playerId": 515,
               "country": "FI",
@@ -18194,7 +18203,7 @@
               "date": "April 14, 2025"
             },
             {
-              "rank": 97,
+              "rank": 98,
               "player": "Danny Boy",
               "playerId": 65,
               "country": "US",
@@ -18203,7 +18212,7 @@
               "date": "May 13, 2024"
             },
             {
-              "rank": 98,
+              "rank": 99,
               "player": "Ken",
               "playerId": 942,
               "country": "JP",
@@ -18212,22 +18221,13 @@
               "date": "December 31, 2010"
             },
             {
-              "rank": 99,
+              "rank": 100,
               "player": "RusoX",
               "playerId": 376,
               "country": "ES",
               "time": "1:22.564",
               "splits": "27.709 ~ 27.501 ~ 27.354",
               "date": "June 28, 2018"
-            },
-            {
-              "rank": 100,
-              "player": "Lef",
-              "playerId": 1270,
-              "country": "GB",
-              "time": "1:22.580",
-              "splits": "27.760 ~ 27.492 ~ 27.328",
-              "date": "April 2, 2011"
             }
           ],
           "totalEntries": 100,
@@ -27350,9 +27350,9 @@
         "tracks": [
           {
             "name": "Luigi Circuit - Normal",
-            "ghosts": 110820,
+            "ghosts": 110845,
             "players": 14667,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:02.926",
             "recordSet": "2026-08-01",
             "category": "Original Tracks",
@@ -27370,9 +27370,9 @@
           },
           {
             "name": "Moo Moo Meadows - Normal",
-            "ghosts": 64778,
+            "ghosts": 64783,
             "players": 10398,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:15.172",
             "recordSet": "2026-11-01",
             "category": "Original Tracks",
@@ -27410,7 +27410,7 @@
           },
           {
             "name": "Mushroom Gorge - No-shortcut",
-            "ghosts": 72276,
+            "ghosts": 72278,
             "players": 11368,
             "lastChanged": "2026-12-08",
             "fastestTime": "01:33.862",
@@ -27440,9 +27440,9 @@
           },
           {
             "name": "Toad's Factory - No-shortcut",
-            "ghosts": 77048,
+            "ghosts": 77049,
             "players": 10055,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:48.946",
             "recordSet": "2026-08-10",
             "category": "Original Tracks",
@@ -27460,7 +27460,7 @@
           },
           {
             "name": "Mario Circuit - Normal",
-            "ghosts": 59865,
+            "ghosts": 59871,
             "players": 8691,
             "lastChanged": "2026-12-08",
             "fastestTime": "01:20.357",
@@ -27510,9 +27510,9 @@
           },
           {
             "name": "Coconut Mall - No-shortcut",
-            "ghosts": 54674,
+            "ghosts": 54675,
             "players": 8699,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:55.250",
             "recordSet": "2024-11-04",
             "category": "Original Tracks",
@@ -27530,9 +27530,9 @@
           },
           {
             "name": "DK Summit - Normal",
-            "ghosts": 59990,
+            "ghosts": 59993,
             "players": 10367,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:44.497",
             "recordSet": "2024-10-30",
             "category": "Original Tracks",
@@ -27550,9 +27550,9 @@
           },
           {
             "name": "Wario's Gold Mine - Normal",
-            "ghosts": 36094,
+            "ghosts": 36095,
             "players": 6057,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:49.886",
             "recordSet": "2025-11-16",
             "category": "Original Tracks",
@@ -27560,9 +27560,9 @@
           },
           {
             "name": "Wario's Gold Mine - Glitch",
-            "ghosts": 15766,
-            "players": 3213,
-            "lastChanged": "2026-12-06",
+            "ghosts": 15767,
+            "players": 3214,
+            "lastChanged": "2026-12-08",
             "fastestTime": "00:31.344",
             "recordSet": "2025-05-19",
             "category": "Original Tracks",
@@ -27580,9 +27580,9 @@
           },
           {
             "name": "Daisy Circuit - Normal",
-            "ghosts": 35931,
+            "ghosts": 35935,
             "players": 7257,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:24.477",
             "recordSet": "2026-03-17",
             "category": "Original Tracks",
@@ -27600,8 +27600,8 @@
           },
           {
             "name": "Koopa Cape - Normal",
-            "ghosts": 33189,
-            "players": 6714,
+            "ghosts": 33190,
+            "players": 6715,
             "lastChanged": "2026-12-08",
             "fastestTime": "02:16.982",
             "recordSet": "2026-10-22",
@@ -27630,9 +27630,9 @@
           },
           {
             "name": "Maple Treeway - Normal",
-            "ghosts": 36441,
+            "ghosts": 36443,
             "players": 6783,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:13.126",
             "recordSet": "2022-05-22",
             "category": "Original Tracks",
@@ -27640,9 +27640,9 @@
           },
           {
             "name": "Maple Treeway - Glitch",
-            "ghosts": 4126,
+            "ghosts": 4128,
             "players": 545,
-            "lastChanged": "2026-12-04",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:28.841",
             "recordSet": "2026-08-04",
             "category": "Original Tracks",
@@ -27660,9 +27660,9 @@
           },
           {
             "name": "Grumble Volcano - Shortcut",
-            "ghosts": 19062,
+            "ghosts": 19063,
             "players": 4618,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:32.914",
             "recordSet": "2022-12-25",
             "category": "Original Tracks",
@@ -27670,9 +27670,9 @@
           },
           {
             "name": "Grumble Volcano - Glitch",
-            "ghosts": 37824,
-            "players": 5400,
-            "lastChanged": "2026-12-06",
+            "ghosts": 37826,
+            "players": 5401,
+            "lastChanged": "2026-12-08",
             "fastestTime": "00:15.425",
             "recordSet": "2023-04-23",
             "category": "Original Tracks",
@@ -27680,9 +27680,9 @@
           },
           {
             "name": "Grumble Volcano - No-shortcut",
-            "ghosts": 24938,
+            "ghosts": 24941,
             "players": 3471,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:50.877",
             "recordSet": "2024-09-13",
             "category": "Original Tracks",
@@ -27700,7 +27700,7 @@
           },
           {
             "name": "Dry Dry Ruins - Normal",
-            "ghosts": 47922,
+            "ghosts": 47929,
             "players": 7475,
             "lastChanged": "2026-12-08",
             "fastestTime": "01:46.400",
@@ -27740,9 +27740,9 @@
           },
           {
             "name": "Bowser's Castle - No-shortcut",
-            "ghosts": 53353,
+            "ghosts": 53354,
             "players": 7219,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:19.825",
             "recordSet": "2026-09-18",
             "category": "Original Tracks",
@@ -27780,9 +27780,9 @@
           },
           {
             "name": "GCN Peach Beach - Normal",
-            "ghosts": 55311,
+            "ghosts": 55327,
             "players": 6408,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:12.527",
             "recordSet": "2026-09-03",
             "category": "Original Tracks",
@@ -27820,7 +27820,7 @@
           },
           {
             "name": "SNES Ghost Valley 2 - Normal",
-            "ghosts": 112797,
+            "ghosts": 112800,
             "players": 11032,
             "lastChanged": "2026-12-08",
             "fastestTime": "00:52.682",
@@ -27840,9 +27840,9 @@
           },
           {
             "name": "N64 Mario Raceway",
-            "ghosts": 46532,
+            "ghosts": 46544,
             "players": 8030,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:41.193",
             "recordSet": "2024-01-06",
             "category": "Original Tracks",
@@ -27850,9 +27850,9 @@
           },
           {
             "name": "N64 Sherbet Land - Normal",
-            "ghosts": 23947,
+            "ghosts": 23950,
             "players": 5105,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:03.408",
             "recordSet": "2026-08-21",
             "category": "Original Tracks",
@@ -27930,9 +27930,9 @@
           },
           {
             "name": "GCN Waluigi Stadium - Normal",
-            "ghosts": 56220,
+            "ghosts": 56230,
             "players": 7554,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:47.732",
             "recordSet": "2026-02-22",
             "category": "Original Tracks",
@@ -27980,9 +27980,9 @@
           },
           {
             "name": "DS Desert Hills - No-shortcut",
-            "ghosts": 27622,
+            "ghosts": 27623,
             "players": 4887,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:34.229",
             "recordSet": "2026-10-09",
             "category": "Original Tracks",
@@ -28030,9 +28030,9 @@
           },
           {
             "name": "N64 DK's Jungle Parkway - Glitch",
-            "ghosts": 2625,
+            "ghosts": 2626,
             "players": 274,
-            "lastChanged": "2026-12-06",
+            "lastChanged": "2026-12-08",
             "fastestTime": "00:38.424",
             "recordSet": "2026-06-27",
             "category": "Original Tracks",
@@ -28070,9 +28070,9 @@
           },
           {
             "name": "GCN Mario Circuit - No-shortcut",
-            "ghosts": 44034,
+            "ghosts": 44040,
             "players": 6343,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:30.226",
             "recordSet": "2026-05-09",
             "category": "Original Tracks",
@@ -28090,9 +28090,9 @@
           },
           {
             "name": "SNES Mario Circuit 3 - Normal",
-            "ghosts": 81485,
+            "ghosts": 81490,
             "players": 8651,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:17.789",
             "recordSet": "2026-03-28",
             "category": "Original Tracks",
@@ -28140,9 +28140,9 @@
           },
           {
             "name": "GCN DK Mountain - No-shortcut",
-            "ghosts": 36718,
+            "ghosts": 36720,
             "players": 6846,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:04.775",
             "recordSet": "2021-11-30",
             "category": "Original Tracks",
@@ -28160,9 +28160,9 @@
           },
           {
             "name": "N64 Bowser's Castle - Glitch",
-            "ghosts": 147,
+            "ghosts": 150,
             "players": 24,
-            "lastChanged": "2026-12-05",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:14.741",
             "recordSet": "2026-09-22",
             "category": "Original Tracks",
@@ -28196,9 +28196,9 @@
         "tracks": [
           {
             "name": "Abandoned Boardwalk (v1.1) - Normal",
-            "ghosts": 12176,
-            "players": 4873,
-            "lastChanged": "2026-12-06",
+            "ghosts": 12178,
+            "players": 4874,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:42.898",
             "recordSet": "2025-10-04",
             "category": "Custom Tracks",
@@ -28206,9 +28206,9 @@
           },
           {
             "name": "Abyssal Ruins (v2.2.1)",
-            "ghosts": 9131,
-            "players": 3892,
-            "lastChanged": "2026-12-06",
+            "ghosts": 9133,
+            "players": 3893,
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:56.752",
             "recordSet": "2025-11-09",
             "category": "Custom Tracks",
@@ -28216,9 +28216,9 @@
           },
           {
             "name": "Alpine Peak (v1.3)",
-            "ghosts": 4885,
-            "players": 2394,
-            "lastChanged": "2026-12-06",
+            "ghosts": 4886,
+            "players": 2395,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:53.516",
             "recordSet": "2022-12-15",
             "category": "Custom Tracks",
@@ -28226,9 +28226,9 @@
           },
           {
             "name": "Alpine Skyway (v1.6.2)",
-            "ghosts": 3350,
-            "players": 1422,
-            "lastChanged": "2026-12-06",
+            "ghosts": 3353,
+            "players": 1423,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:32.430",
             "recordSet": "2024-06-16",
             "category": "Custom Tracks",
@@ -28276,9 +28276,9 @@
           },
           {
             "name": "Aquadrom Stage (v4.2) - Normal",
-            "ghosts": 215,
-            "players": 98,
-            "lastChanged": "2026-12-07",
+            "ghosts": 216,
+            "players": 99,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:24.111",
             "recordSet": "2026-09-05",
             "category": "Custom Tracks",
@@ -28296,9 +28296,9 @@
           },
           {
             "name": "Area 64 (v1.1) - Normal",
-            "ghosts": 2317,
-            "players": 1044,
-            "lastChanged": "2026-12-07",
+            "ghosts": 2318,
+            "players": 1045,
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:49.006",
             "recordSet": "2026-11-20",
             "category": "Custom Tracks",
@@ -28316,9 +28316,9 @@
           },
           {
             "name": "Aura Metropolis (v1.2) - Normal",
-            "ghosts": 9122,
+            "ghosts": 9123,
             "players": 4952,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:20.943",
             "recordSet": "2024-02-26",
             "category": "Custom Tracks",
@@ -28326,9 +28326,9 @@
           },
           {
             "name": "Autumn Leavesway (v2.3)",
-            "ghosts": 619,
-            "players": 371,
-            "lastChanged": "2026-12-07",
+            "ghosts": 620,
+            "players": 372,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:32.989",
             "recordSet": "2025-11-09",
             "category": "Custom Tracks",
@@ -28346,9 +28346,9 @@
           },
           {
             "name": "Banished Keep (v1.4.1.1.1) - No-shortcut",
-            "ghosts": 5934,
-            "players": 2311,
-            "lastChanged": "2026-12-07",
+            "ghosts": 5935,
+            "players": 2312,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:37.750",
             "recordSet": "2024-02-10",
             "category": "Custom Tracks",
@@ -28366,9 +28366,9 @@
           },
           {
             "name": "Big Express City (v1.71) - No-shortcut",
-            "ghosts": 1764,
-            "players": 719,
-            "lastChanged": "2026-12-07",
+            "ghosts": 1765,
+            "players": 720,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:09.881",
             "recordSet": "2025-07-12",
             "category": "Custom Tracks",
@@ -28376,9 +28376,9 @@
           },
           {
             "name": "Big Nature City (v2.6)",
-            "ghosts": 6069,
-            "players": 2658,
-            "lastChanged": "2026-12-07",
+            "ghosts": 6070,
+            "players": 2659,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:30.857",
             "recordSet": "2023-03-07",
             "category": "Custom Tracks",
@@ -28386,9 +28386,9 @@
           },
           {
             "name": "BK Moai Mountain (v2.0) - Normal",
-            "ghosts": 3156,
-            "players": 1291,
-            "lastChanged": "2026-12-07",
+            "ghosts": 3158,
+            "players": 1292,
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:15.292",
             "recordSet": "2025-03-28",
             "category": "Custom Tracks",
@@ -28396,9 +28396,9 @@
           },
           {
             "name": "Blissful Block (v2.5)",
-            "ghosts": 727,
-            "players": 383,
-            "lastChanged": "2026-12-07",
+            "ghosts": 728,
+            "players": 384,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:26.479",
             "recordSet": "2025-06-05",
             "category": "Custom Tracks",
@@ -28406,9 +28406,9 @@
           },
           {
             "name": "Bluster Blob Bluff (v1.1)",
-            "ghosts": 2407,
-            "players": 1195,
-            "lastChanged": "2026-12-07",
+            "ghosts": 2408,
+            "players": 1196,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:15.878",
             "recordSet": "2025-11-18",
             "category": "Custom Tracks",
@@ -28416,9 +28416,9 @@
           },
           {
             "name": "Boshi Skatepark (v1.2) - Normal",
-            "ghosts": 24159,
+            "ghosts": 24165,
             "players": 8161,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:11.355",
             "recordSet": "2023-08-26",
             "category": "Custom Tracks",
@@ -28446,9 +28446,9 @@
           },
           {
             "name": "Bouldergeist's Ghostly Manor (v1.1.1) - No-shortcut",
-            "ghosts": 997,
+            "ghosts": 998,
             "players": 443,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:34.533",
             "recordSet": "2026-07-28",
             "category": "Custom Tracks",
@@ -28456,7 +28456,7 @@
           },
           {
             "name": "Bowser Jr.'s Crafty Castle (Beta++++) - Normal",
-            "ghosts": 2856,
+            "ghosts": 2857,
             "players": 1290,
             "lastChanged": "2026-12-08",
             "fastestTime": "02:42.979",
@@ -28476,9 +28476,9 @@
           },
           {
             "name": "Bowser Jr.'s Fort (v1.2)",
-            "ghosts": 3837,
+            "ghosts": 3838,
             "players": 1831,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:30.684",
             "recordSet": "2026-08-03",
             "category": "Custom Tracks",
@@ -28486,9 +28486,9 @@
           },
           {
             "name": "Bowser's Fiery Fortress (v1.2.4)",
-            "ghosts": 1828,
+            "ghosts": 1830,
             "players": 960,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:17.715",
             "recordSet": "2023-07-11",
             "category": "Custom Tracks",
@@ -28546,9 +28546,9 @@
           },
           {
             "name": "Castle in the Sky (v1.3) - Normal",
-            "ghosts": 6178,
+            "ghosts": 6179,
             "players": 2458,
-            "lastChanged": "2026-12-06",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:06.287",
             "recordSet": "2023-12-28",
             "category": "Custom Tracks",
@@ -28586,9 +28586,9 @@
           },
           {
             "name": "Castle of Time (v2.23) - Glitch",
-            "ghosts": 646,
+            "ghosts": 651,
             "players": 60,
-            "lastChanged": "2026-11-08",
+            "lastChanged": "2026-12-08",
             "fastestTime": "00:52.311",
             "recordSet": "2024-05-30",
             "category": "Custom Tracks",
@@ -28696,9 +28696,9 @@
           },
           {
             "name": "Concord Town (v4.0)",
-            "ghosts": 16528,
+            "ghosts": 16531,
             "players": 7097,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:03.320",
             "recordSet": "2025-02-16",
             "category": "Custom Tracks",
@@ -28816,9 +28816,9 @@
           },
           {
             "name": "Cubing Conundrum (v1.1) - Normal",
-            "ghosts": 1227,
-            "players": 559,
-            "lastChanged": "2026-12-07",
+            "ghosts": 1230,
+            "players": 560,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:48.578",
             "recordSet": "2026-02-26",
             "category": "Custom Tracks",
@@ -29096,9 +29096,9 @@
           },
           {
             "name": "DS Waluigi Pinball (v1.2-ctgp)",
-            "ghosts": 1696,
-            "players": 926,
-            "lastChanged": "2026-12-06",
+            "ghosts": 1697,
+            "players": 927,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:25.112",
             "recordSet": "2026-08-31",
             "category": "Custom Tracks",
@@ -29106,19 +29106,19 @@
           },
           {
             "name": "DS Wario Stadium (v1.02)",
-            "ghosts": 5004,
+            "ghosts": 5006,
             "players": 2082,
-            "lastChanged": "2026-12-07",
-            "fastestTime": "02:00.703",
-            "recordSet": "2026-12-06",
+            "lastChanged": "2026-12-08",
+            "fastestTime": "02:00.682",
+            "recordSet": "2026-12-08",
             "category": "Custom Tracks",
             "sourceUrl": "https://chadsoft.co.uk/time-trials/leaderboard/12/C0EFC10307A1DC727E540EA98554C34E5BCA032F/00.html"
           },
           {
             "name": "Emerald Coast (v1.1.ctgp)",
-            "ghosts": 683,
-            "players": 337,
-            "lastChanged": "2026-12-06",
+            "ghosts": 685,
+            "players": 339,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:26.947",
             "recordSet": "2026-06-22",
             "category": "Custom Tracks",
@@ -29346,9 +29346,9 @@
           },
           {
             "name": "GBA Bowser Castle 4 (v4.1) - Normal",
-            "ghosts": 7704,
+            "ghosts": 7705,
             "players": 4317,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:59.850",
             "recordSet": "2024-10-23",
             "category": "Custom Tracks",
@@ -29366,9 +29366,9 @@
           },
           {
             "name": "GBA Broken Pier (v1.04.8)",
-            "ghosts": 1293,
-            "players": 668,
-            "lastChanged": "2026-11-29",
+            "ghosts": 1294,
+            "players": 669,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:05.871",
             "recordSet": "2024-02-10",
             "category": "Custom Tracks",
@@ -29566,9 +29566,9 @@
           },
           {
             "name": "GCN Mushroom Bridge (v1.7)",
-            "ghosts": 688,
+            "ghosts": 689,
             "players": 396,
-            "lastChanged": "2026-12-06",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:35.208",
             "recordSet": "2026-02-21",
             "category": "Custom Tracks",
@@ -29656,9 +29656,9 @@
           },
           {
             "name": "Haunted Gardens (v2.1)",
-            "ghosts": 1278,
-            "players": 628,
-            "lastChanged": "2026-12-05",
+            "ghosts": 1279,
+            "players": 629,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:26.141",
             "recordSet": "2023-11-21",
             "category": "Custom Tracks",
@@ -29706,9 +29706,9 @@
           },
           {
             "name": "Ice Cream Fortress (v1.2-hotfix) - Normal",
-            "ghosts": 3177,
+            "ghosts": 3178,
             "players": 1318,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:58.711",
             "recordSet": "2025-09-23",
             "category": "Custom Tracks",
@@ -29796,9 +29796,9 @@
           },
           {
             "name": "Iron Whale (v1.2)",
-            "ghosts": 897,
-            "players": 391,
-            "lastChanged": "2026-12-06",
+            "ghosts": 900,
+            "players": 392,
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:37.419",
             "recordSet": "2026-07-10",
             "category": "Custom Tracks",
@@ -29846,9 +29846,9 @@
           },
           {
             "name": "Jungle Cliff (v1.5) - No-shortcut",
-            "ghosts": 3958,
-            "players": 1984,
-            "lastChanged": "2026-12-06",
+            "ghosts": 3959,
+            "players": 1985,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:34.458",
             "recordSet": "2024-12-01",
             "category": "Custom Tracks",
@@ -29936,9 +29936,9 @@
           },
           {
             "name": "Kitayama Keep (v1.3) - No-shortcut",
-            "ghosts": 1051,
+            "ghosts": 1052,
             "players": 479,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:07.043",
             "recordSet": "2026-11-11",
             "category": "Custom Tracks",
@@ -30016,9 +30016,9 @@
           },
           {
             "name": "Luigi's Island (v4.5.1) - Normal",
-            "ghosts": 5010,
+            "ghosts": 5012,
             "players": 2188,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:47.905",
             "recordSet": "2025-06-06",
             "category": "Custom Tracks",
@@ -30136,9 +30136,9 @@
           },
           {
             "name": "Melody Sanctum (v2.0) - Normal",
-            "ghosts": 1109,
+            "ghosts": 1111,
             "players": 553,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:15.114",
             "recordSet": "2025-06-05",
             "category": "Custom Tracks",
@@ -30266,9 +30266,9 @@
           },
           {
             "name": "N64 Frappe Snowland (v1.41) - No-shortcut",
-            "ghosts": 852,
+            "ghosts": 853,
             "players": 454,
-            "lastChanged": "2026-12-07",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:06.289",
             "recordSet": "2025-09-29",
             "category": "Custom Tracks",
@@ -30466,9 +30466,9 @@
           },
           {
             "name": "Rezway 2 (v2.3) - No-shortcut",
-            "ghosts": 293,
-            "players": 149,
-            "lastChanged": "2026-12-07",
+            "ghosts": 294,
+            "players": 150,
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:42.183",
             "recordSet": "2026-09-17",
             "category": "Custom Tracks",
@@ -30486,9 +30486,9 @@
           },
           {
             "name": "Ruinated Peach's Castle (v1.02.2) - Normal",
-            "ghosts": 3032,
-            "players": 1273,
-            "lastChanged": "2026-12-05",
+            "ghosts": 3033,
+            "players": 1274,
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:19.394",
             "recordSet": "2026-03-21",
             "category": "Custom Tracks",
@@ -30506,9 +30506,9 @@
           },
           {
             "name": "Rush City Run (Beta 5)",
-            "ghosts": 8400,
+            "ghosts": 8401,
             "players": 3671,
-            "lastChanged": "2026-12-05",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:10.267",
             "recordSet": "2025-01-11",
             "category": "Custom Tracks",
@@ -30546,9 +30546,9 @@
           },
           {
             "name": "Sandy Clocktower (v2.1)",
-            "ghosts": 1370,
-            "players": 660,
-            "lastChanged": "2026-12-05",
+            "ghosts": 1371,
+            "players": 661,
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:47.424",
             "recordSet": "2024-11-16",
             "category": "Custom Tracks",
@@ -30606,9 +30606,9 @@
           },
           {
             "name": "Six King Labyrinth (Beta) - Shortcut",
-            "ghosts": 9152,
-            "players": 3383,
-            "lastChanged": "2026-12-07",
+            "ghosts": 9153,
+            "players": 3384,
+            "lastChanged": "2026-12-08",
             "fastestTime": "03:12.083",
             "recordSet": "2023-12-17",
             "category": "Custom Tracks",
@@ -30666,9 +30666,9 @@
           },
           {
             "name": "SNES Choco Island 2 (v3.1)",
-            "ghosts": 1706,
-            "players": 735,
-            "lastChanged": "2026-12-07",
+            "ghosts": 1707,
+            "players": 736,
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:42.140",
             "recordSet": "2025-09-26",
             "category": "Custom Tracks",
@@ -30696,9 +30696,9 @@
           },
           {
             "name": "Spectral Station (v1.1)",
-            "ghosts": 6481,
+            "ghosts": 6482,
             "players": 3076,
-            "lastChanged": "2026-12-05",
+            "lastChanged": "2026-12-08",
             "fastestTime": "01:58.042",
             "recordSet": "2024-10-22",
             "category": "Custom Tracks",
@@ -30966,8 +30966,8 @@
           },
           {
             "name": "Toad's BBQ (v1.2)",
-            "ghosts": 701,
-            "players": 254,
+            "ghosts": 703,
+            "players": 255,
             "lastChanged": "2026-12-08",
             "fastestTime": "02:01.199",
             "recordSet": "2026-10-13",
@@ -31036,9 +31036,9 @@
           },
           {
             "name": "Twin Peaks (v1.6) - No-shortcut",
-            "ghosts": 5195,
+            "ghosts": 5196,
             "players": 2655,
-            "lastChanged": "2026-12-02",
+            "lastChanged": "2026-12-08",
             "fastestTime": "02:56.946",
             "recordSet": "2022-05-06",
             "category": "Custom Tracks",
@@ -31266,9 +31266,9 @@
           },
           {
             "name": "Yoshi Lagoon (v1.4.3)",
-            "ghosts": 2336,
+            "ghosts": 2337,
             "players": 1308,
-            "lastChanged": "2026-11-21",
+            "lastChanged": "2026-12-08",
             "fastestTime": "03:02.212",
             "recordSet": "2023-03-31",
             "category": "Custom Tracks",
