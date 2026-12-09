@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-09T03:44:49.898Z",
+  "fetchedAt": "2026-12-09T20:48:31.061Z",
   "sourceHealth": {
     "mkwrs": {
       "status": "empty",
@@ -15,16 +15,16 @@
       "error": null
     },
     "chadsoftOriginal": {
-      "status": "live",
-      "httpStatus": 200,
+      "status": "unavailable",
+      "httpStatus": null,
       "url": "https://chadsoft.co.uk/time-trials/original-track-leaderboards.html",
-      "error": null
+      "error": "fetch failed"
     },
     "chadsoftCustom": {
-      "status": "live",
-      "httpStatus": 200,
+      "status": "unavailable",
+      "httpStatus": null,
       "url": "https://chadsoft.co.uk/time-trials/ctgp-leaderboards.html",
-      "error": null
+      "error": "fetch failed"
     }
   },
   "mkwleaderboards": {
@@ -41,7 +41,7 @@
     "error": "No current WR rows were parsed."
   },
   "chadsoft": {
-    "originalTracks": 84,
-    "customTracks": 310
+    "originalTracks": 0,
+    "customTracks": 0
   }
 }
