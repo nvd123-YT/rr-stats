@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-09T13:55:22.276Z",
+  "fetchedAt": "2026-12-10T04:57:20.180Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,14 +23,14 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": true,
         "status": 200,
-        "body": "[]",
+        "body": "[{\"id\":\"PCPSBU\",\"game\":\"mariokartwii\",\"created\":\"2026-12-09T19:30:19.160973704Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs_760\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"130343\",\"name\":\"Pedro\",\"conn_map\":\"\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4724-4653-2903\",\"ev\":\"5000\",\"eb\":\"5000\"}}},{\"id\":\"PEFXGN\",\"game\":\"mariokartwii\",\"created\":\"2026-12-10T04:45:52.906591308Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"130226\",\"name\":\"no name\",\"conn_map\":\"22\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3049-4280-8242\",\"ev\":\"5424\",\"eb\":\"5000\",\"mii\":[{\"data\":\"AAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEBEJAMYAoogiMCEAUSLiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"130193\",\"name\":\"mateo\",\"conn_map\":\"22\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3994-3208-8721\",\"ev\":\"4171\",\"eb\":\"4931\",\"mii\":[{\"data\":\"gAgAbQBhAHQAZQBvAAAAAAAAAAAAACchgAAAAAAAAAAo0mYgCRMogpyMBlgTTbiNZoACiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"mateo\"}]},\"2\":{\"count\":\"1\",\"pid\":\"130389\",\"name\":\"no name\",\"conn_map\":\"22\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3264-1764-4885\",\"ev\":\"5000\",\"eb\":\"5000\",\"mii\":[{\"data\":\"AAgAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAOz/gtIQBIgAMYAIogiMCEAUSLiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]}},\"race\":{\"num\":3,\"course\":0,\"cc\":1}}]",
         "error": null,
         "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
@@ -189,17 +189,17 @@
   "dawnofthed": {
     "api": {
       "stats": {
-        "ok": false,
-        "status": null,
-        "body": "",
-        "error": "http://172.8.199.18/api/stats?game=mariokartwii: fetch failed · code=ECONNREFUSED · cause=connect ECONNREFUSED 172.8.199.18:80",
+        "ok": true,
+        "status": 200,
+        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "error": null,
         "url": "http://172.8.199.18/api/stats?game=mariokartwii"
       },
       "groups": {
-        "ok": false,
-        "status": null,
-        "body": "",
-        "error": "http://172.8.199.18/api/groups?game=mariokartwii: fetch failed · code=ECONNREFUSED · cause=connect ECONNREFUSED 172.8.199.18:80",
+        "ok": true,
+        "status": 200,
+        "body": "[]",
+        "error": null,
         "url": "http://172.8.199.18/api/groups?game=mariokartwii"
       }
     },
@@ -265,7 +265,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2},\"rdgridds\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2},\"rdgridds\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -325,12 +325,12 @@
         "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=9001 · cause=connect ECONNREFUSED 172.8.199.18:9001"
       },
       "dawnofthedRoot": {
-        "ok": false,
-        "status": null,
-        "contentType": "",
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "finalUrl": "http://172.8.199.18/",
-        "body": "",
-        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
+        "body": "<!doctype html>\r\n<html lang=\"en\" class=\"dark\">\r\n  <head>\r\n    <meta charset=\"UTF-8\" />\r\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\r\n    <meta name=\"server-name\" content=\"Dawnofthed WFC\" />\r\n    <meta name=\"color-scheme\" content=\"dark light\" />\r\n    <link rel=\"icon\" href=\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23A6E0F8'/%3E%3Ccircle cx='16' cy='16' r='13' fill='%2300A0E6'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M13.83 13.17A4 4 0 0 1 13.83 18.83'/%3E%3Cpath d='M16.09 10.91A7.2 7.2 0 0 1 16.09 21.09'/%3E%3Cpath d='M18.35 8.65A10.4 10.4 0 0 1 18.35 23.35'/%3E%3C/g%3E%3Ccircle cx='11' cy='16' r='1.9' fill='%23fff'/%3E%3C/svg%3E\" />\r\n    <title>Status · Dawnofthed WFC</title>\r\n    <script type=\"module\" crossorigin src=\"/assets/index-CbQIbWK6.js\"></script>\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/jsx-runtime-Wy9s6hX0.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/mode-toggle-BUPY9EST.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/site-header-CD8CMWfr.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/select-DsWh-MkA.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/toggle-group-Dor245rC.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/skeleton-DBjSnf3A.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/input-U5jJhv_k.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/input-group-CcDjGC2y.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/filters-BB6LmMCo.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/badge-wagqrz1u.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/item-2RQBdQ8Z.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/room-tile-DtbjrCT7.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/refresh-cw-CB2n5Ae1.js\">\n    <link rel=\"modulepreload\" crossorigin href=\"/assets/spinner-DMWwcESN.js\">\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/mode-toggle-Dwnwe3G8.css\">\n  </head>\r\n  <body>\r\n    <div id=\"root\"></div>\r\r\n  </body>\r\n</html>\r\n",
+        "error": null
       },
       "dawnofthedDomain": {
         "ok": false,
@@ -566,79 +566,119 @@
       }
     },
     "portalAsset": {
-      "ok": false,
-      "status": null,
-      "contentType": "",
+      "ok": true,
+      "status": 200,
+      "contentType": "application/javascript",
       "finalUrl": "http://172.8.199.18/assets/index-CbQIbWK6.js",
-      "bytes": 0,
-      "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80",
-      "strings": [],
-      "contexts": []
+      "bytes": 20757,
+      "error": null,
+      "strings": [
+        "./room-tile-DtbjrCT7.js",
+        "),l(!1)},[e]);let m=e?M(e.room)===",
+        ",{room_id:e.room.id,identifier:N(e.player),reason:a.trim(),blacklist_open_host:m&&s});c.success(",
+        ",e?j(e.player):",
+        ",children:e?.room.id}),",
+        ",e?M(e.room):",
+        "&&!!n.pid&&!!n.rights?.private_room_kick&&M(e)===",
+        ")!==String(n.pid)&&!!N(t)}function bt(e,t,n){let r=fe(n);return!!n&&!!e.id&&oe(e,n)&&!(t.pid&&r.has(String(t.pid)))&&!!N(t)}function xt({stats:e}){let t=Object.entries(e).filter(([e])=>e!==",
+        ").map(([e,t])=>({game:e,...t})).sort((e,t)=>t.online-e.online).slice(0,5),n=Math.max(1,...t.map(e=>e.online));return t.length?(0,z.jsx)(",
+        ",children:[e.online,",
+        "})]})]}),(0,z.jsx)(gt,{value:e.online/n*100,className:",
+        "Report ${j(n)}",
+        "Moderators see this report together with the room it came from.",
+        "Submit report",
+        "/api/panel/my/report",
+        ")}catch(e){c.error(b(e))}}let Ze=i.global??{online:0,active:0,groups:0};return(0,z.jsxs)(",
+        ",counts:{rooms:f.length,players:l.length}}),U===",
+        "}):Ze.online}),(0,z.jsx)(",
+        ",Object.keys(q.players).length,",
+        "}):(0,z.jsx)(xt,{stats:i})]})]})}),(0,z.jsxs)(",
+        ",children:Je.map(e=>(0,z.jsx)(De,{room:e,account:W,onOpen:()=>B(e.id)},e.id))}):(0,z.jsx)(pe,{className:",
+        ",onClick:()=>H({room:J,player:t}),children:"
+      ],
+      "contexts": [
+        {
+          "token": "/api",
+          "excerpt": "1),[f,p]=(0,R.useState)(!1);(0,R.useEffect)(()=>{o(``),l(!1)},[e]);let m=e?M(e.room)===`private`:!1;async function g(i){if(i.preventDefault(),e&&a.trim()){p(!0);try{let i=await r(`/api/panel/my/kick`,{room_id:e.room.id,identifier:N(e.player),reason:a.trim(),blacklist_open_host:m&&s});c.success(`Kick sent to ${j(e.player)}`,{description:i?.open_host_block?`Open Host blacklist updated.`:void 0}),n(),t()}catch(e){c.error(b(e))}finally{p(!1)}}}return(0,z.jsx)(u,{open:!!e,onOpenChange:e=>!e&&t(),chil"
+        },
+        {
+          "token": "rooms",
+          "excerpt": "z.jsx)(gt,{value:e.online/n*100,className:`h-1.5`})]},e.game))}):(0,z.jsx)(`p`,{className:`text-sm text-muted-foreground`,children:`Nobody is playing right now.`})}var St=[`home`,`rooms`,`players`,`bans`];function Ct(){let e=window.location.hash.replace(/^#/,``);return St.includes(e)?e:`home`}function wt(){let{session:e}=S(),{prompt:t}=p(),[n]=(0,R.useState)(ee),[i,a]=(0,R.useState)({}),[l,d]=(0,R.useState)([]),[f,m]=(0,R.useState)([]),[h,g]=(0,R.useState)([]),[v,y]=(0,R.useState)([]),[x,te]=(0,"
+        },
+        {
+          "token": "status",
+          "excerpt": "{c.error(b(e))}}let Ze=i.global??{online:0,active:0,groups:0};return(0,z.jsxs)(`div`,{className:`min-h-svh bg-background`,children:[(0,z.jsx)(he,{session:e,page:U,subtitle:`Public status`,counts:{rooms:f.length,players:l.length}}),U===`home`&&(0,z.jsx)(`section`,{className:`border-b`,children:(0,z.jsxs)(`div`,{className:`mx-auto grid max-w-6xl gap-8 px-4 py-12 lg:grid-cols-[1.4fr_1fr] lg:items-center`,children:[(0,z.jsxs)(`div`,{className:`grid gap-5`,children:[(0,z.jsxs)(`div`,{className:`grid "
+        },
+        {
+          "token": "online",
+          "excerpt": "!!n&&!!e.id&&oe(e,n)&&!(t.pid&&r.has(String(t.pid)))&&!!N(t)}function xt({stats:e}){let t=Object.entries(e).filter(([e])=>e!==`global`).map(([e,t])=>({game:e,...t})).sort((e,t)=>t.online-e.online).slice(0,5),n=Math.max(1,...t.map(e=>e.online));return t.length?(0,z.jsx)(`ol`,{className:`grid gap-3`,children:t.map((e,t)=>(0,z.jsxs)(`li`,{className:`grid gap-1.5`,children:[(0,z.jsxs)(`div`,{className:`flex items-center gap-2 text-sm`,children:[(0,z.jsx)(`span`,{className:`w-4 text-muted-foreground "
+        }
+      ]
     },
     "portalPaths": {
       "apiStats": {
-        "ok": false,
-        "status": null,
-        "contentType": "",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/json",
         "finalUrl": "http://172.8.199.18/api/stats?game=mariokartwii",
-        "body": "",
-        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
+        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "error": null
       },
       "apiGroups": {
-        "ok": false,
-        "status": null,
-        "contentType": "",
+        "ok": true,
+        "status": 200,
+        "contentType": "application/json",
         "finalUrl": "http://172.8.199.18/api/groups?game=mariokartwii",
-        "body": "",
-        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
+        "body": "[]",
+        "error": null
       },
       "apiStatus": {
         "ok": false,
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html",
         "finalUrl": "http://172.8.199.18/api/status",
         "body": "",
-        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
       },
       "apiOnline": {
         "ok": false,
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html",
         "finalUrl": "http://172.8.199.18/api/online",
         "body": "",
-        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
       },
       "apiRooms": {
         "ok": false,
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html",
         "finalUrl": "http://172.8.199.18/api/rooms",
         "body": "",
-        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
       },
       "status": {
         "ok": false,
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html",
         "finalUrl": "http://172.8.199.18/status",
         "body": "",
-        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
       },
       "stats": {
         "ok": false,
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html",
         "finalUrl": "http://172.8.199.18/stats",
         "body": "",
-        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
       },
       "health": {
         "ok": false,
-        "status": null,
-        "contentType": "",
+        "status": 404,
+        "contentType": "text/html",
         "finalUrl": "http://172.8.199.18/health",
         "body": "",
-        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
+        "error": "HTTP 404: <html>\n<head><title>404 Not Found</title></head>\n<body>\n<center><h1>404 Not Found</h1></center>\n<hr><center>Dawnofthed WFC</center>\n</body>\n</html>\n"
       }
     }
   },
@@ -657,7 +697,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2},\"rdgridds\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -665,7 +705,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2},\"rdgridds\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
