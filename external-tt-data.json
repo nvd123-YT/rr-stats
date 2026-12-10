@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-09T20:48:31.061Z",
+  "fetchedAt": "2026-12-10T14:24:17.650Z",
   "collector": "GitHub Actions",
   "sources": {
     "mkwleaderboards": {
@@ -27347,12 +27347,12 @@
       "description": "Track-level ghost and player counts plus fastest submitted times; the full ghost JSON is not used because it times out.",
       "original": {
         "status": "unavailable",
-        "error": "fetch failed",
+        "error": "HTTP 503: <html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>ngin",
         "tracks": []
       },
       "custom": {
         "status": "unavailable",
-        "error": "fetch failed",
+        "error": "HTTP 503: <html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>ngin",
         "tracks": []
       }
     }
@@ -27372,15 +27372,15 @@
     },
     "chadsoftOriginal": {
       "status": "unavailable",
-      "httpStatus": null,
+      "httpStatus": 503,
       "url": "https://chadsoft.co.uk/time-trials/original-track-leaderboards.html",
-      "error": "fetch failed"
+      "error": "HTTP 503: <html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>ngin"
     },
     "chadsoftCustom": {
       "status": "unavailable",
-      "httpStatus": null,
+      "httpStatus": 503,
       "url": "https://chadsoft.co.uk/time-trials/ctgp-leaderboards.html",
-      "error": "fetch failed"
+      "error": "HTTP 503: <html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>ngin"
     }
   }
 }
