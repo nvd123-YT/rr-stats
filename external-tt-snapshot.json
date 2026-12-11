@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-10T14:24:17.650Z",
+  "fetchedAt": "2026-12-11T09:11:53.370Z",
   "sourceHealth": {
     "mkwrs": {
       "status": "empty",
@@ -16,15 +16,15 @@
     },
     "chadsoftOriginal": {
       "status": "unavailable",
-      "httpStatus": 503,
+      "httpStatus": null,
       "url": "https://chadsoft.co.uk/time-trials/original-track-leaderboards.html",
-      "error": "HTTP 503: <html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>ngin"
+      "error": "fetch failed"
     },
     "chadsoftCustom": {
       "status": "unavailable",
-      "httpStatus": 503,
+      "httpStatus": null,
       "url": "https://chadsoft.co.uk/time-trials/ctgp-leaderboards.html",
-      "error": "HTTP 503: <html>\r\n<head><title>503 Service Temporarily Unavailable</title></head>\r\n<body>\r\n<center><h1>503 Service Temporarily Unavailable</h1></center>\r\n<hr><center>ngin"
+      "error": "fetch failed"
     }
   },
   "mkwleaderboards": {
