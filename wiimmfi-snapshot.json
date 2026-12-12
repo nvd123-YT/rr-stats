@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-11T10:40:22.831Z",
+  "fetchedAt": "2026-12-12T03:46:39.477Z",
   "collector": "GitHub Actions",
   "json": {
     "ok": false,
-    "status": 404,
+    "status": 403,
     "body": "",
-    "error": "HTTP 404: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>404 Not Found</title>\n</head><body>\n<h1>Not Found"
+    "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA"
   },
   "text": {
     "ok": false,
