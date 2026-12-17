@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-17T20:01:46.979Z",
+  "fetchedAt": "2026-12-17T23:33:48.869Z",
   "collector": "GitHub Actions",
   "json": {
     "ok": false,
-    "status": null,
+    "status": 403,
     "body": "",
-    "error": "fetch failed"
+    "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA"
   },
   "text": {
     "ok": false,
