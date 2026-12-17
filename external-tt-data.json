@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-16T17:08:33.662Z",
+  "fetchedAt": "2026-12-17T00:00:13.676Z",
   "collector": "GitHub Actions",
   "sources": {
     "mkwleaderboards": {
@@ -9897,6 +9897,15 @@
             },
             {
               "rank": 87,
+              "player": "fawwe",
+              "playerId": 533,
+              "country": "IT",
+              "time": "2:17.951",
+              "splits": "45.960 ~ 45.999 ~ 45.992",
+              "date": "December 16, 2026"
+            },
+            {
+              "rank": 88,
               "player": "Feysal",
               "playerId": 501,
               "country": "SE",
@@ -9905,7 +9914,7 @@
               "date": "November 11, 2020"
             },
             {
-              "rank": 88,
+              "rank": 89,
               "player": "Night",
               "playerId": 331,
               "country": "FR",
@@ -9914,7 +9923,7 @@
               "date": "February 14, 2026"
             },
             {
-              "rank": 89,
+              "rank": 90,
               "player": "Tiles",
               "playerId": 287,
               "country": "IE",
@@ -9923,7 +9932,7 @@
               "date": "October 30, 2026"
             },
             {
-              "rank": 90,
+              "rank": 91,
               "player": "Tricks",
               "playerId": 207,
               "country": "CA",
@@ -9932,7 +9941,7 @@
               "date": "December 7, 2014"
             },
             {
-              "rank": 91,
+              "rank": 92,
               "player": "Zenon",
               "playerId": 353,
               "country": "FR",
@@ -9941,7 +9950,7 @@
               "date": "August 4, 2020"
             },
             {
-              "rank": 92,
+              "rank": 93,
               "player": "JM",
               "playerId": 257,
               "country": "GB",
@@ -9950,7 +9959,7 @@
               "date": "July 11, 2022"
             },
             {
-              "rank": 93,
+              "rank": 94,
               "player": "Shun",
               "playerId": 638,
               "country": "JP",
@@ -9959,7 +9968,7 @@
               "date": "July 13, 2023"
             },
             {
-              "rank": 93,
+              "rank": 94,
               "player": "Axel",
               "playerId": 937,
               "country": "JP",
@@ -9968,7 +9977,7 @@
               "date": "May 29, 2012"
             },
             {
-              "rank": 95,
+              "rank": 96,
               "player": "neuro",
               "playerId": 193,
               "country": "CA",
@@ -9977,7 +9986,7 @@
               "date": "October 14, 2021"
             },
             {
-              "rank": 96,
+              "rank": 97,
               "player": "Indy",
               "playerId": 467,
               "country": "NL",
@@ -9986,7 +9995,7 @@
               "date": "December 19, 2024"
             },
             {
-              "rank": 97,
+              "rank": 98,
               "player": "Paul",
               "playerId": 127,
               "country": "US",
@@ -9995,7 +10004,7 @@
               "date": "January 24, 2022"
             },
             {
-              "rank": 98,
+              "rank": 99,
               "player": "dwt89_",
               "playerId": 242,
               "country": "IE",
@@ -10004,22 +10013,13 @@
               "date": "February 18, 2026"
             },
             {
-              "rank": 99,
+              "rank": 100,
               "player": "Drago",
               "playerId": 891,
               "country": "DE",
               "time": "2:18.220",
               "splits": null,
               "date": "January 1, 2013"
-            },
-            {
-              "rank": 100,
-              "player": "Braixen",
-              "playerId": 54,
-              "country": "US",
-              "time": "2:18.223",
-              "splits": "46.054 ~ 45.889 ~ 46.280",
-              "date": "March 29, 2021"
             }
           ],
           "totalEntries": 100,
