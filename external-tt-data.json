@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-17T22:00:03.481Z",
+  "fetchedAt": "2026-12-18T05:13:41.553Z",
   "collector": "GitHub Actions",
   "sources": {
     "mkwleaderboards": {
@@ -4585,9 +4585,9 @@
               "player": "Braixen",
               "playerId": 54,
               "country": "US",
-              "time": "1:55.264",
-              "splits": "38.378 ~ 38.565 ~ 38.321",
-              "date": "December 20, 2023"
+              "time": "1:55.258",
+              "splits": "38.409 ~ 38.524 ~ 38.325",
+              "date": "November 20, 2026"
             },
             {
               "rank": 3,
