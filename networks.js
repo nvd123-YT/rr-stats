@@ -278,6 +278,11 @@
       if (jsonParsed || (textParsed && textParsed.onlinePlayers !== null)) {
         const hasJson = !!jsonParsed, hasText = !!(textParsed && textParsed.onlinePlayers !== null);
         const details = ["server-collected snapshot", "captured " + localTime(snapshot.fetchedAt)];
+        if (snapshot.lastProbe && snapshot.lastProbe.combinedError) {
+          details.push("latest upstream check failed; showing the last successful snapshot");
+          if (snapshot.lastProbe.json && snapshot.lastProbe.json.error) details.push("latest JSON check: " + snapshot.lastProbe.json.error);
+          if (snapshot.lastProbe.text && snapshot.lastProbe.text.error) details.push("latest text check: " + snapshot.lastProbe.text.error);
+        }
         if (hasJson) details.push("room-count feed readable");
         if (hasText) details.push("player/status feed readable");
         if (!hasJson && jsonError) details.push("JSON feed: " + jsonError);
