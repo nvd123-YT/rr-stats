@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-19T16:58:41.156Z",
+  "fetchedAt": "2026-12-19T21:13:12.833Z",
   "collector": "GitHub Actions",
   "sources": {
     "mkwleaderboards": {
@@ -8167,6 +8167,15 @@
             },
             {
               "rank": 97,
+              "player": "invincible",
+              "playerId": 91,
+              "country": "US",
+              "time": "1:29.887",
+              "splits": "29.745 ~ 30.112 ~ 30.030",
+              "date": "September 2, 2026"
+            },
+            {
+              "rank": 98,
               "player": "Danny G",
               "playerId": 66,
               "country": "US",
@@ -8175,7 +8184,7 @@
               "date": "July 6, 2021"
             },
             {
-              "rank": 98,
+              "rank": 99,
               "player": "Marvin",
               "playerId": 118,
               "country": "US",
@@ -8184,22 +8193,13 @@
               "date": "April 4, 2025"
             },
             {
-              "rank": 99,
+              "rank": 100,
               "player": "Shane",
               "playerId": 712,
               "country": "IE",
               "time": "1:29.901",
               "splits": "29.800 ~ 30.055 ~ 30.046",
               "date": "July 19, 2026"
-            },
-            {
-              "rank": 100,
-              "player": "Zilla",
-              "playerId": 211,
-              "country": "CA",
-              "time": "1:29.907",
-              "splits": "29.958 ~ 30.016 ~ 29.933",
-              "date": "April 12, 2024"
             }
           ],
           "totalEntries": 100,
