@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-19T14:38:57.395Z",
+  "fetchedAt": "2026-12-19T18:51:44.285Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,7 +23,7 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":6,\"active\":1,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
@@ -265,7 +265,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":6,\"active\":1,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":1,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":6,\"active\":1,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":1,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -657,7 +657,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":6,\"active\":1,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":1,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -665,7 +665,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":6,\"active\":1,\"groups\":0},\"mariokartds\":{\"online\":1,\"active\":1,\"groups\":0},\"mariokartwii\":{\"online\":5,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
