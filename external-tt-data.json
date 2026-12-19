@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-19T05:03:14.806Z",
+  "fetchedAt": "2026-12-19T11:57:18.311Z",
   "collector": "GitHub Actions",
   "sources": {
     "mkwleaderboards": {
@@ -6690,6 +6690,15 @@
             },
             {
               "rank": 34,
+              "player": "decsy",
+              "playerId": 578,
+              "country": "JP",
+              "time": "1:50.730",
+              "splits": "36.952 ~ 36.902 ~ 36.876",
+              "date": "December 19, 2026"
+            },
+            {
+              "rank": 35,
               "player": "Mitch",
               "playerId": 15,
               "country": "AU",
@@ -6698,7 +6707,7 @@
               "date": "November 24, 2025"
             },
             {
-              "rank": 35,
+              "rank": 36,
               "player": "Samuel",
               "playerId": 278,
               "country": "GB",
@@ -6707,7 +6716,7 @@
               "date": "October 2, 2024"
             },
             {
-              "rank": 36,
+              "rank": 37,
               "player": "NMeade",
               "playerId": 123,
               "country": "US",
@@ -6716,7 +6725,7 @@
               "date": "February 5, 2022"
             },
             {
-              "rank": 37,
+              "rank": 38,
               "player": "Indy",
               "playerId": 467,
               "country": "NL",
@@ -6725,7 +6734,7 @@
               "date": "June 25, 2023"
             },
             {
-              "rank": 38,
+              "rank": 39,
               "player": "David",
               "playerId": 241,
               "country": "GB",
@@ -6734,7 +6743,7 @@
               "date": "February 6, 2022"
             },
             {
-              "rank": 39,
+              "rank": 40,
               "player": "Pabloski",
               "playerId": 373,
               "country": "ES",
@@ -6743,7 +6752,7 @@
               "date": "July 11, 2023"
             },
             {
-              "rank": 40,
+              "rank": 41,
               "player": "Arvo",
               "playerId": 14,
               "country": "FI",
@@ -6752,7 +6761,7 @@
               "date": "September 5, 2024"
             },
             {
-              "rank": 41,
+              "rank": 42,
               "player": "Istior",
               "playerId": 316,
               "country": "FR",
@@ -6761,7 +6770,7 @@
               "date": "January 20, 2025"
             },
             {
-              "rank": 42,
+              "rank": 43,
               "player": "Chaos",
               "playerId": 38,
               "country": "US",
@@ -6770,7 +6779,7 @@
               "date": "November 5, 2024"
             },
             {
-              "rank": 43,
+              "rank": 44,
               "player": "Jeff",
               "playerId": 468,
               "country": "LU",
@@ -6779,7 +6788,7 @@
               "date": "March 8, 2023"
             },
             {
-              "rank": 44,
+              "rank": 45,
               "player": "Nao",
               "playerId": 330,
               "country": "FR",
@@ -6788,22 +6797,13 @@
               "date": "April 2, 2022"
             },
             {
-              "rank": 45,
+              "rank": 46,
               "player": "Hat",
               "playerId": 585,
               "country": "JP",
               "time": "1:50.883",
               "splits": "36.960 ~ 36.974 ~ 36.949",
               "date": "January 7, 2026"
-            },
-            {
-              "rank": 46,
-              "player": "decsy",
-              "playerId": 578,
-              "country": "JP",
-              "time": "1:50.884",
-              "splits": "37.032 ~ 36.918 ~ 36.934",
-              "date": "January 10, 2026"
             },
             {
               "rank": 47,
