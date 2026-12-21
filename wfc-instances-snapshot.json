@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-21T01:51:32.675Z",
+  "fetchedAt": "2026-12-21T08:08:44.270Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,14 +23,14 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":26,\"active\":24,\"groups\":5},\"mariokartwii\":{\"online\":26,\"active\":24,\"groups\":4}}",
+        "body": "{\"global\":{\"online\":3,\"active\":2,\"groups\":1},\"mariokartwii\":{\"online\":3,\"active\":2,\"groups\":1}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": true,
         "status": 200,
-        "body": "[{\"id\":\"CHHWLW\",\"game\":\"mariokartwii\",\"created\":\"2026-12-20T07:07:59.300777272Z\",\"type\":\"private\",\"suspend\":false,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"120921\",\"name\":\"danny\",\"conn_map\":\"\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3435-9750-4601\"}}},{\"id\":\"LESINE\",\"game\":\"mariokartwii\",\"created\":\"2026-12-20T22:46:44.283816382Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"43\",\"rk\":\"vs_760\",\"players\":{\"43\":{\"count\":\"1\",\"pid\":\"603056499\",\"name\":\"Angel☆\",\"conn_map\":\"22222222222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4215-0985-1507\",\"ev\":\"14621\",\"eb\":\"5000\",\"mii\":[{\"data\":\"wAAAQQBuAGcAZQBsJgYAAAAAAAAAAH9AgAAAAAAAAAAIrSyACWVIsoRtKFijVXiNYIsEiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Angel☆\"}]},\"47\":{\"count\":\"1\",\"pid\":\"601185335\",\"name\":\"TailsCraft\",\"conn_map\":\"22222222222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4902-2745-7079\",\"ev\":\"24062\",\"eb\":\"5362\",\"mii\":[{\"data\":\"gBYAVABhAGkAbABzAEMAcgBhAGYAdCwdgAAAAAAAAAAAEnnAAY8oomyMSFgUTahtAIoAipVFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"TailsCraft\"}]},\"54\":{\"count\":\"1\",\"pid\":\"602291350\",\"name\":\"Maddy\",\"conn_map\":\"22222222222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"5374-7320-3350\",\"ev\":\"30141\",\"eb\":\"9932\",\"mii\":[{\"data\":\"wBYATQBhAGQAZAB5AAAAAAAAAAAAAGQIgAAAAAAAAAAwHI4AAZQIopSMCFgUTUCNdIAAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Maddy\"}]},\"55\":{\"count\":\"1\",\"pid\":\"130061\",\"name\":\"iyari\",\"conn_map\":\"22222222222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3908-4215-3997\",\"ev\":\"5051\",\"eb\":\"5000\",\"mii\":[{\"data\":\"gBYAaQB5AGEAcgBpAAAAAAAAAAAAAFY4gAAAAAAAAAAALXhAmaUoooCMCFgUTXhtIIoAKSUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"iyari\"}]},\"56\":{\"count\":\"1\",\"pid\":\"63156\",\"name\":\"ΖΣΡΗΥR☆\",\"conn_map\":\"22222322222\",\"conn_fail\":\"6\",\"suspend\":\"0\",\"fc\":\"1889-7862-4180\",\"ev\":\"5310\",\"eb\":\"4997\",\"mii\":[{\"data\":\"gAwDlgOjA6EDlwOlAFImBgAAAAAAAGQfgAAAAAAAAAAAHH3AMZToogiMiFgUTbCNEIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"ΖΣΡΗΥR☆\"}]},\"57\":{\"count\":\"1\",\"pid\":\"603282841\",\"name\":\"Dry PekoYT\",\"conn_map\":\"22222322222\",\"conn_fail\":\"6\",\"suspend\":\"0\",\"fc\":\"2411-2145-1417\",\"ev\":\"8706\",\"eb\":\"5000\",\"mii\":[{\"data\":\"wBQARAByAHkAIABQAGUAawBvAFkAVH8pgAAAAAAAAAAgEg8AmQ+IUiBMLHgATZgvcKAAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Dry PekoYT\"}]},\"58\":{\"count\":\"1\",\"pid\":\"601886912\",\"name\":\"Waltz\",\"conn_map\":\"22223333333\",\"conn_fail\":\"40\",\"suspend\":\"0\",\"fc\":\"1079-7606-9312\",\"ev\":\"16930\",\"eb\":\"5000\",\"mii\":[{\"data\":\"ABQAVwBhAGwAdAB6AAAAAAAAAAAAAH9OgAAAAAAAAAAkHnwQMZkIomxrCkAUSZiNFmoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Waltz\"}]},\"59\":{\"count\":\"1\",\"pid\":\"123576\",\"name\":\"TzNinja7w7\",\"conn_map\":\"22222232222\",\"conn_fail\":\"6\",\"suspend\":\"0\",\"fc\":\"2061-5855-3784\",\"ev\":\"8245\",\"eb\":\"5015\",\"mii\":[{\"data\":\"gAgAVAB6AE4AaQBuAGoAYQA3AHcAN38WgAAAAAAAAAAGbXxAYWUookSMSFgUTUCNEIsAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"TzNinja7w7\"}]},\"61\":{\"count\":\"1\",\"pid\":\"600499046\",\"name\":\"☆chανιs☆\",\"conn_map\":\"22222232222\",\"conn_fail\":\"6\",\"suspend\":\"0\",\"fc\":\"3012-4820-9766\",\"ev\":\"30080\",\"eb\":\"5037\",\"mii\":[{\"data\":\"gAgmBgBjAGgDsQO9A7kAcyYGAAAAAEBAgAAAAAAAAABUHFQAAZQIojyMCFgUTZiNcIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"☆chανιs☆\"}]},\"63\":{\"count\":\"1\",\"pid\":\"131350\",\"name\":\"no name\",\"conn_map\":\"22222232222\",\"conn_fail\":\"7\",\"suspend\":\"0\",\"fc\":\"0257-6993-5126\",\"ev\":\"1020\",\"eb\":\"1000\",\"mii\":[{\"data\":\"gAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEHEJAMZUoogiMCFgUTbiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"64\":{\"count\":\"1\",\"pid\":\"97960\",\"name\":\"Victor\",\"conn_map\":\"22222232222\",\"conn_fail\":\"5\",\"suspend\":\"0\",\"fc\":\"3607-7735-0824\",\"ev\":\"5536\",\"eb\":\"5000\",\"mii\":[{\"data\":\"gAoAVgBpAGMAdABvAHIAAAAAAAAAAF1OgAAAAAAAAAAALXgAMaUIogiMCFgUTbiNEIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Victor\"}]},\"65\":{\"count\":\"1\",\"pid\":\"118256\",\"name\":\"Moe\",\"conn_map\":\"22222232222\",\"conn_fail\":\"4\",\"suspend\":\"0\",\"fc\":\"1288-4913-7136\",\"ev\":\"11055\",\"eb\":\"9999\",\"mii\":[{\"data\":\"ABYATQBvAGUAAAAAAAAAAAAAAAAAAEg3gAAAAAAAAAAgFoAAMY8IwoCMqFgUTXhNeoAAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Moe\"}]}}},{\"id\":\"RFTULU\",\"game\":\"mariokartwii\",\"created\":\"2026-12-21T00:27:42.003017101Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"600879385\",\"name\":\"HeadBoy\",\"conn_map\":\"2222222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"1165-6499-6377\",\"mii\":[{\"data\":\"AAAASABlAGEAZABCAG8AeQAAAAAAAHFMgAAAAAAAAACA3D+AYVSoonyMiFgVTbBtJmokiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"HeadBoy\"}]},\"1\":{\"count\":\"1\",\"pid\":\"602775953\",\"name\":\"Blasco\",\"conn_map\":\"2222222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3356-1022-5041\",\"mii\":[{\"data\":\"gBYAQgBsAGEAcwBjAG8AAAAAAAAAAFFAgAAAAAAAAABSWIgAmZQIojyMCFgUTUCNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Blasco\"}]},\"2\":{\"count\":\"1\",\"pid\":\"603274605\",\"name\":\"Zeenat\",\"conn_map\":\"2222222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"0263-7307-8381\",\"mii\":[{\"data\":\"QBYAWgBlAGUAbgBhAHQAAAAAAAAAAEBAgAAAAAAAAAAQDRJAmUYokkSLCFgzRRCNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Zeenat\"}]},\"3\":{\"count\":\"1\",\"pid\":\"602806299\",\"name\":\"Jen\",\"conn_map\":\"2222222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"1251-5685-7883\",\"mii\":[{\"data\":\"wBIASgBlAG4AAAAAAAAAAAAAAAAAADFBgAAAAAAAAAAgEzdAAU9oojBqSFgUTahtAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Jen\"}]},\"4\":{\"count\":\"1\",\"pid\":\"602772241\",\"name\":\"Popp\",\"conn_map\":\"2222222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3785-5989-4289\",\"mii\":[{\"data\":\"gAwAUABvAHAAcAAAAAAAAAAAAAAAAGklgAAAAAAAAAACSVBAmYYoooCMCFgVTaitAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Popp\"}]},\"5\":{\"count\":\"1\",\"pid\":\"602775877\",\"name\":\"Lawrence\",\"conn_map\":\"2222222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"2024-6623-8789\",\"mii\":[{\"data\":\"gBYATABhAHcAcgBlAG4AYwBlAAAAAHJNgAAAAAAAAAACWC+ASZTIkkSLBlgUTUBtYGos6iUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Lawrence\"}]},\"6\":{\"count\":\"1\",\"pid\":\"602787848\",\"name\":\"Nav\",\"conn_map\":\"2222222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"1852-8638-1576\",\"mii\":[{\"data\":\"gAoATgBhAHYAAAAAAAAAAAAAAAAAAF8ggAAAAAAAAAAMDXhAIYYoogiMqlgUTXiNZGAAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Nav\"}]},\"7\":{\"count\":\"1\",\"pid\":\"602765639\",\"name\":\"Nessa\",\"conn_map\":\"2222222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3141-3537-8247\",\"mii\":[{\"data\":\"wAAATgBlAHMAcwBhAAAAAAAAAAAAAEUpgAAAAAAAAABAHDaAAVRGoqBsqjgTTYitAIkMiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Nessa\"}]}}},{\"id\":\"OKDZUQ\",\"game\":\"mariokartwii\",\"created\":\"2026-12-21T01:48:29.93712682Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"130055\",\"name\":\"no name\",\"conn_map\":\"22\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4939-2136-9095\",\"ev\":\"5405\",\"eb\":\"5000\",\"mii\":[{\"data\":\"QAQAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAA+z/gtIIBDAAAYAIohBsCEAUSLiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"3\":{\"count\":\"2\",\"pid\":\"130784\",\"name\":\"no name\",\"conn_map\":\"22\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"1846-8372-4512\",\"ev\":\"4981\",\"eb\":\"5000\",\"mii\":[{\"data\":\"AAgAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAOz/gtIQBIgAMYAIogiMCEAUSLiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"},{\"data\":\"AAgAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAOz/gtIQBIgAMYAIogiMCEAUSLiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"4\":{\"count\":\"2\",\"pid\":\"129095\",\"name\":\"no name\",\"conn_map\":\"22\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"2319-2836-3079\",\"ev\":\"5000\",\"eb\":\"5000\",\"mii\":[{\"data\":\"AAoAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAez/gtIABG+AMYDIogiMiEAUSLiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"},{\"data\":\"QAwAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAABOz/gtIABB3AAYDoohBsqEAUSLiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]}},\"race\":{\"num\":1,\"course\":12,\"cc\":1}}]",
+        "body": "[{\"id\":\"UOOWFH\",\"game\":\"mariokartwii\",\"created\":\"2026-12-21T08:05:47.527588638Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs_760\",\"players\":{\"0\":{\"count\":\"2\",\"pid\":\"122090\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"2705-8306-1738\",\"ev\":\"766\",\"eb\":\"991\",\"mii\":[{\"data\":\"AAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEHEJAMZQoogiMCFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"},{\"data\":\"AAgAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAOz/gtIQHIgAMZQIogiMCFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"78732\",\"name\":\"△ΔΧΞL_ΧΔΖ△\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3865-4713-5372\",\"ev\":\"30000\",\"eb\":\"1010\",\"mii\":[{\"data\":\"gBYlswOUA6cDngBMAF8DpwOUA5Yls38vgAAAAAAAAAACLT3ASiUNE5DODngUVbhPAIkAioVDAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"△ΔΧΞL_ΧΔΖ△\"}]}}}]",
         "error": null,
         "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
@@ -250,7 +250,7 @@
         "contentType": "",
         "finalUrl": "https://varonfi.tk/",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ENOTFOUND · cause=getaddrinfo ENOTFOUND varonfi.tk"
       },
       "newwfcStats": {
         "ok": true,
@@ -265,7 +265,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":26,\"active\":24,\"groups\":5},\"mariokartwii\":{\"online\":26,\"active\":24,\"groups\":4}}",
+        "body": "{\"global\":{\"online\":3,\"active\":2,\"groups\":1},\"mariokartwii\":{\"online\":3,\"active\":2,\"groups\":1}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":26,\"active\":24,\"groups\":5},\"mariokartwii\":{\"online\":26,\"active\":24,\"groups\":4}}",
+        "body": "{\"global\":{\"online\":3,\"active\":2,\"groups\":1},\"mariokartwii\":{\"online\":3,\"active\":2,\"groups\":1}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -657,7 +657,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":26,\"active\":24,\"groups\":5},\"mariokartwii\":{\"online\":26,\"active\":24,\"groups\":4}}",
+        "body": "{\"global\":{\"online\":3,\"active\":2,\"groups\":1},\"mariokartwii\":{\"online\":3,\"active\":2,\"groups\":1}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -665,7 +665,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":26,\"active\":24,\"groups\":5},\"mariokartwii\":{\"online\":26,\"active\":24,\"groups\":4}}",
+        "body": "{\"global\":{\"online\":3,\"active\":2,\"groups\":1},\"mariokartwii\":{\"online\":3,\"active\":2,\"groups\":1}}",
         "error": null
       },
       "newwfcNetApiHttp": {
