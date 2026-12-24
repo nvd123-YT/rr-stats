@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-24T06:18:12.123Z",
+  "fetchedAt": "2026-12-24T14:08:53.570Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,32 +23,32 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":11,\"active\":11,\"groups\":2},\"mariokartwii\":{\"online\":11,\"active\":11,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":7,\"active\":6,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":6,\"groups\":1}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": true,
         "status": 200,
-        "body": "[{\"id\":\"BQBCVX\",\"game\":\"mariokartwii\",\"created\":\"2026-12-24T04:31:28.904631896Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"1\",\"rk\":\"vs_760\",\"players\":{\"1\":{\"count\":\"1\",\"pid\":\"130742\",\"name\":\"Kaiser\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3607-7738-3606\",\"ev\":\"8450\",\"eb\":\"1000\",\"mii\":[{\"data\":\"gBQASwBhAGkAcwBlAHIAAAAAAAAAAH9AgAAAAAAAAACAHEJASZQoomyMiFgUPbiNCIAAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Kaiser\"}]},\"11\":{\"count\":\"1\",\"pid\":\"603088882\",\"name\":\"Rineda\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4601-6458-9554\",\"ev\":\"18536\",\"eb\":\"5010\",\"mii\":[{\"data\":\"gBYAUgBpAG4AZQBkAGEAAAAAAAAAAEhAgAAAAAAAAAAEGE4AMZQoopxsqFgUTbiNcIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Rineda\"}]},\"14\":{\"count\":\"1\",\"pid\":\"602351202\",\"name\":\"CHOPPA\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"1638-1110-8450\",\"ev\":\"18680\",\"eb\":\"5000\",\"mii\":[{\"data\":\"gBYAQwBIAE8AUABQAEEAAAAAAAAAAF50gAAAAAAAAADFnC4gYVQIoqyNSFgVTYhucIrBDCUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"CHOPPA\"}]},\"16\":{\"count\":\"1\",\"pid\":\"120606\",\"name\":\"mr bl\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"5325-7606-5310\",\"ev\":\"30290\",\"eb\":\"1010\",\"mii\":[{\"data\":\"gAAAbQByACAAYgBs8GkAAAAAAAAAAH9/gAAAAAAAAABAHERAuZQoojRJCnimLRCDYoAAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"mr bl\"}]},\"8\":{\"count\":\"1\",\"pid\":\"131246\",\"name\":\"no name\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"2748-7803-8190\",\"ev\":\"1204\",\"eb\":\"1000\",\"mii\":[{\"data\":\"wAQAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAA+z/gtIIDTAAAYYIohBsCFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"9\":{\"count\":\"1\",\"pid\":\"601922468\",\"name\":\"EB☆\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"0736-1636-6500\",\"ev\":\"7722\",\"eb\":\"5000\",\"mii\":[{\"data\":\"gBYARQBCJgYAAAAAAAAAAAAAAAAAAEtCgAAAAAAAAABQLVpAMaUqwRiMSlhjTXCOdIqSiSUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"EB☆\"}]}}},{\"id\":\"LSQZFQ\",\"game\":\"mariokartwii\",\"created\":\"2026-12-24T04:44:51.399837644Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"1\",\"rk\":\"vs\",\"players\":{\"1\":{\"count\":\"1\",\"pid\":\"127678\",\"name\":\"beef boss\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"2104-5352-5182\",\"ev\":\"4333\",\"eb\":\"4961\"},\"2\":{\"count\":\"1\",\"pid\":\"128308\",\"name\":\"beef boss\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"1675-0385-2852\",\"ev\":\"5477\",\"eb\":\"4998\"},\"4\":{\"count\":\"1\",\"pid\":\"130055\",\"name\":\"no name\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4939-2136-9095\",\"ev\":\"5466\",\"eb\":\"5000\",\"mii\":[{\"data\":\"QAQAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAA+z/gtIIBDAAAYAIohBsCEAUSLiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"5\":{\"count\":\"2\",\"pid\":\"127483\",\"name\":\"beef boss\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4423-8175-8971\",\"ev\":\"5169\",\"eb\":\"5000\"}}}]",
+        "body": "[{\"id\":\"OOMWMW\",\"game\":\"mariokartwii\",\"created\":\"2026-12-24T11:44:47.123533262Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"2\",\"pid\":\"131158\",\"name\":\"Idk\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"4509-7169-7238\"},\"1\":{\"count\":\"2\",\"pid\":\"131283\",\"name\":\"no name\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"1245-5418-2867\"},\"2\":{\"count\":\"2\",\"pid\":\"131280\",\"name\":\"no name\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"2147-4849-6080\"},\"3\":{\"count\":\"2\",\"pid\":\"131282\",\"name\":\"no name\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"2491-0823-4450\"},\"4\":{\"count\":\"2\",\"pid\":\"131279\",\"name\":\"no name\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"0515-3973-8831\"},\"5\":{\"count\":\"2\",\"pid\":\"131278\",\"name\":\"no name\",\"conn_map\":\"22222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"2405-1829-9854\"}}}]",
         "error": null,
         "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
     },
     "cosmoswfc": {
       "stats": {
-        "ok": true,
-        "status": 200,
-        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
-        "error": null,
-        "url": "https://cosmos-wfc.com/api/stats?game=mariokartwii"
+        "ok": false,
+        "status": null,
+        "body": "",
+        "error": "https://api.cosmos-wfc.com/api/stats?game=mariokartwii: HTTP 404: Not found\n | https://cosmos-wfc.com/api/stats?game=mariokartwii: fetch failed · code=ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR · cause=400EB09EE07F0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 80\n | https://wfc.cosmos-wfc.com/api/stats?game=mariokartwii: fetch failed · code=ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR · cause=400EB09EE07F0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 80\n",
+        "url": "https://api.cosmos-wfc.com/api/stats?game=mariokartwii"
       },
       "groups": {
-        "ok": true,
-        "status": 200,
-        "body": "[]",
-        "error": null,
-        "url": "https://cosmos-wfc.com/api/groups?game=mariokartwii"
+        "ok": false,
+        "status": null,
+        "body": "",
+        "error": "https://api.cosmos-wfc.com/api/groups?game=mariokartwii: HTTP 404: Not found\n | https://cosmos-wfc.com/api/groups?game=mariokartwii: fetch failed · code=ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR · cause=400EB09EE07F0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 80\n | https://wfc.cosmos-wfc.com/api/groups?game=mariokartwii: fetch failed · code=ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR · cause=400EB09EE07F0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 80\n",
+        "url": "https://api.cosmos-wfc.com/api/groups?game=mariokartwii"
       }
     }
   },
@@ -192,14 +192,14 @@
         "ok": false,
         "status": null,
         "body": "",
-        "error": "http://172.8.199.18/api/stats?game=mariokartwii: This operation was aborted",
+        "error": "http://172.8.199.18/api/stats?game=mariokartwii: fetch failed · code=EHOSTUNREACH · cause=connect EHOSTUNREACH 172.8.199.18:80",
         "url": "http://172.8.199.18/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": false,
         "status": null,
         "body": "",
-        "error": "http://172.8.199.18/api/groups?game=mariokartwii: This operation was aborted",
+        "error": "http://172.8.199.18/api/groups?game=mariokartwii: fetch failed · code=EHOSTUNREACH · cause=connect EHOSTUNREACH 172.8.199.18:80",
         "url": "http://172.8.199.18/api/groups?game=mariokartwii"
       }
     },
@@ -265,7 +265,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":11,\"active\":11,\"groups\":2},\"mariokartwii\":{\"online\":11,\"active\":11,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":7,\"active\":6,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":6,\"groups\":1}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":11,\"active\":11,\"groups\":2},\"mariokartwii\":{\"online\":11,\"active\":11,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":7,\"active\":6,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":6,\"groups\":1}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -571,7 +571,7 @@
       "contentType": "",
       "finalUrl": "http://172.8.199.18/assets/index-CbQIbWK6.js",
       "bytes": 0,
-      "error": "This operation was aborted",
+      "error": "fetch failed · code=EHOSTUNREACH · address=172.8.199.18 · port=80 · cause=connect EHOSTUNREACH 172.8.199.18:80",
       "strings": [],
       "contexts": []
     },
@@ -582,7 +582,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/api/stats?game=mariokartwii",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=EHOSTUNREACH · address=172.8.199.18 · port=80 · cause=connect EHOSTUNREACH 172.8.199.18:80"
       },
       "apiGroups": {
         "ok": false,
@@ -590,7 +590,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/api/groups?game=mariokartwii",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=EHOSTUNREACH · address=172.8.199.18 · port=80 · cause=connect EHOSTUNREACH 172.8.199.18:80"
       },
       "apiStatus": {
         "ok": false,
@@ -622,7 +622,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/status",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=EHOSTUNREACH · address=172.8.199.18 · port=80 · cause=connect EHOSTUNREACH 172.8.199.18:80"
       },
       "stats": {
         "ok": false,
@@ -630,7 +630,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/stats",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=EHOSTUNREACH · address=172.8.199.18 · port=80 · cause=connect EHOSTUNREACH 172.8.199.18:80"
       },
       "health": {
         "ok": false,
@@ -657,7 +657,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":11,\"active\":11,\"groups\":2},\"mariokartwii\":{\"online\":11,\"active\":11,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":7,\"active\":6,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":6,\"groups\":1}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -665,7 +665,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":11,\"active\":11,\"groups\":2},\"mariokartwii\":{\"online\":11,\"active\":11,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":7,\"active\":6,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":6,\"groups\":1}}",
         "error": null
       },
       "newwfcNetApiHttp": {
