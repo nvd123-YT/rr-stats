@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-25T19:04:19.340Z",
-  "checkedAt": "2026-12-25T19:04:19.340Z",
+  "fetchedAt": "2026-12-25T23:24:36.744Z",
+  "checkedAt": "2026-12-25T23:24:36.744Z",
   "collector": "GitHub Actions",
   "json": {
     "ok": false,
@@ -16,7 +16,7 @@
     "error": "HTTP 403: <!DOCTYPE html><html lang=\"en-US\"><head><title>Just a moment...</title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta http-equiv=\"X-UA"
   },
   "lastProbe": {
-    "checkedAt": "2026-12-25T19:04:19.340Z",
+    "checkedAt": "2026-12-25T23:24:36.744Z",
     "json": {
       "ok": false,
       "status": 403,
