@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-25T12:42:39.816Z",
+  "fetchedAt": "2026-12-25T19:04:27.484Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,7 +23,7 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
@@ -37,18 +37,18 @@
     },
     "cosmoswfc": {
       "stats": {
-        "ok": false,
-        "status": null,
-        "body": "",
-        "error": "https://api.cosmos-wfc.com/api/stats?game=mariokartwii: HTTP 404: Not found\n | https://cosmos-wfc.com/api/stats?game=mariokartwii: HTTP 502 | https://wfc.cosmos-wfc.com/api/stats?game=mariokartwii: fetch failed · code=ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR · cause=40EE3F5F077F0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 80\n",
-        "url": "https://api.cosmos-wfc.com/api/stats?game=mariokartwii"
+        "ok": true,
+        "status": 200,
+        "body": "{\"global\":{\"online\":0,\"active\":0,\"groups\":0}}",
+        "error": null,
+        "url": "https://cosmos-wfc.com/api/stats?game=mariokartwii"
       },
       "groups": {
-        "ok": false,
-        "status": null,
-        "body": "",
-        "error": "https://api.cosmos-wfc.com/api/groups?game=mariokartwii: HTTP 404: Not found\n | https://cosmos-wfc.com/api/groups?game=mariokartwii: HTTP 502 | https://wfc.cosmos-wfc.com/api/groups?game=mariokartwii: fetch failed · code=ERR_SSL_TLSV1_ALERT_INTERNAL_ERROR · cause=40EE3F5F077F0000:error:0A000438:SSL routines:ssl3_read_bytes:tlsv1 alert internal error:../deps/openssl/openssl/ssl/record/rec_layer_s3.c:918:SSL alert number 80\n",
-        "url": "https://api.cosmos-wfc.com/api/groups?game=mariokartwii"
+        "ok": true,
+        "status": 200,
+        "body": "[]",
+        "error": null,
+        "url": "https://cosmos-wfc.com/api/groups?game=mariokartwii"
       }
     }
   },
@@ -265,7 +265,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -657,7 +657,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -665,7 +665,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":2,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":2,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
