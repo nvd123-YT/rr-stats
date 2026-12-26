@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-26T10:19:06.658Z",
+  "fetchedAt": "2026-12-26T16:30:55.738Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,14 +23,14 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":5,\"groups\":2},\"mariokartwii\":{\"online\":5,\"active\":5,\"groups\":2}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": true,
         "status": 200,
-        "body": "[]",
+        "body": "[{\"id\":\"JFJENM\",\"game\":\"mariokartwii\",\"created\":\"2026-12-26T16:28:09.629952191Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs_760\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"128726\",\"name\":\"。。①m⑩n⑫⑫\",\"conn_map\":\"21\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3564-8241-4294\",\"ev\":\"5391\",\"eb\":\"1199\",\"mii\":[{\"data\":\"gAIwAjAC4AUkYABtJGkAbvBpJGskawBAgAAAAAAAAAAAHHwASZQIohiMSFgUTbguAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"。。①m⑩n⑫⑫\"}]},\"1\":{\"count\":\"2\",\"pid\":\"131681\",\"name\":\"yozep™\",\"conn_map\":\"20\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"1288-4915-0561\",\"ev\":\"1747\",\"eb\":\"1000\",\"mii\":[{\"data\":\"gAoAeQBvAHoAZQBwISIAAAAAAAAAAAAAgAAAAAAAAAAoGERASdQIkiBsCFikTXiNaIoAiqVEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"yozep™\"},{\"data\":\"gAQAQQBMAEUAWAAAAAAAAAAAAAAAAFYfgAAAAAAAAAAAHGYAOdQIogiMCFgUTaiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"ALEX\"}]},\"2\":{\"count\":\"2\",\"pid\":\"130966\",\"name\":\"alex\",\"conn_map\":\"10\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"3908-4215-4902\",\"ev\":\"1000\",\"eb\":\"1000\"}}},{\"id\":\"AABCFX\",\"game\":\"mariokartwii\",\"created\":\"2026-12-26T16:30:41.960202601Z\",\"type\":\"private\",\"suspend\":false,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"130858\",\"name\":\"\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"0171-8000-0042\"},\"1\":{\"count\":\"1\",\"pid\":\"130859\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3951-3712-2091\"}}}]",
         "error": null,
         "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
@@ -265,7 +265,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":5,\"groups\":2},\"mariokartwii\":{\"online\":5,\"active\":5,\"groups\":2}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":5,\"groups\":2},\"mariokartwii\":{\"online\":5,\"active\":5,\"groups\":2}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -657,7 +657,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":5,\"groups\":2},\"mariokartwii\":{\"online\":5,\"active\":5,\"groups\":2}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -665,7 +665,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
+        "body": "{\"global\":{\"online\":5,\"active\":5,\"groups\":2},\"mariokartwii\":{\"online\":5,\"active\":5,\"groups\":2}}",
         "error": null
       },
       "newwfcNetApiHttp": {
