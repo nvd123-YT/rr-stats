@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "fetchedAt": "2026-12-25T22:49:28.362Z",
+  "fetchedAt": "2026-12-26T05:46:22.496Z",
   "collector": "GitHub Actions",
   "sources": {
     "mkwleaderboards": {
@@ -4573,21 +4573,21 @@
           "records": [
             {
               "rank": 1,
+              "player": "Braixen",
+              "playerId": 54,
+              "country": "US",
+              "time": "1:55.184",
+              "splits": "38.265 ~ 38.544 ~ 38.375",
+              "date": "December 25, 2026"
+            },
+            {
+              "rank": 2,
               "player": "Logan",
               "playerId": 115,
               "country": "US",
               "time": "1:55.250",
               "splits": "38.460 ~ 38.402 ~ 38.388",
               "date": "November 4, 2024"
-            },
-            {
-              "rank": 2,
-              "player": "Braixen",
-              "playerId": 54,
-              "country": "US",
-              "time": "1:55.258",
-              "splits": "38.409 ~ 38.524 ~ 38.325",
-              "date": "November 20, 2026"
             },
             {
               "rank": 3,
