@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-26T03:15:35.669Z",
+  "fetchedAt": "2026-12-26T10:19:06.658Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,14 +23,14 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": true,
         "status": 200,
-        "body": "[{\"id\":\"FMAUAE\",\"game\":\"mariokartwii\",\"created\":\"2026-12-25T23:47:45.955753752Z\",\"type\":\"anybody\",\"suspend\":true,\"host\":\"14\",\"rk\":\"vs_760\",\"players\":{\"14\":{\"count\":\"1\",\"pid\":\"130742\",\"name\":\"Kaiser\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3607-7738-3606\",\"ev\":\"8946\",\"eb\":\"1000\",\"mii\":[{\"data\":\"gBQASwBhAGkAcwBlAHIAAAAAAAAAAH9AgAAAAAAAAACAHEJASZQoomyMiFgUPbiNCIAAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Kaiser\"}]},\"30\":{\"count\":\"1\",\"pid\":\"131515\",\"name\":\"SLOW Mοο\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3693-6731-8971\",\"ev\":\"6080\",\"eb\":\"5000\",\"mii\":[{\"data\":\"wAQAUwBMAE8AVwAgAE0DvwO/AAAAAFlSgAAAAAAAAAAULVwAAaUIoiSMiFgUTbgtaIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"SLOW Mοο\"}]},\"38\":{\"count\":\"1\",\"pid\":\"131975\",\"name\":\"Jin★\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3264-1764-6471\",\"ev\":\"1045\",\"eb\":\"1000\",\"mii\":[{\"data\":\"gAwASgBpAG4mBQAAAAAAAAAAAAAAAFIugAAAAAAAAAAAHAoASZQEo5RrCHgRVZgtCqoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Jin★\"}]},\"39\":{\"count\":\"1\",\"pid\":\"603088882\",\"name\":\"Rineda\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"4601-6458-9554\",\"ev\":\"18511\",\"eb\":\"5010\",\"mii\":[{\"data\":\"gBYAUgBpAG4AZQBkAGEAAAAAAAAAAEhAgAAAAAAAAAAEGE4AMZQoopxsqFgUTbiNcIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Rineda\"}]}}},{\"id\":\"BUIVRK\",\"game\":\"mariokartwii\",\"created\":\"2026-12-26T02:00:55.691319864Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"89719\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"5325-7603-4423\",\"mii\":[{\"data\":\"AAgAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAOz/gtIQLYgAMaUIogiMCEAUTbiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"89720\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"2705-8302-9368\",\"mii\":[{\"data\":\"QA4AbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAABez/gtIALRhAAaUoohBsCFgUTbiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]}}},{\"id\":\"EXMILI\",\"game\":\"mariokartwii\",\"created\":\"2026-12-26T02:57:42.222676996Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"130859\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3951-3712-2091\"},\"1\":{\"count\":\"1\",\"pid\":\"130858\",\"name\":\"\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"0171-8000-0042\"}}}]",
+        "body": "[]",
         "error": null,
         "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
@@ -265,7 +265,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -657,7 +657,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -665,7 +665,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":1,\"active\":0,\"groups\":0},\"mariokartwii\":{\"online\":1,\"active\":0,\"groups\":0}}",
         "error": null
       },
       "newwfcNetApiHttp": {
