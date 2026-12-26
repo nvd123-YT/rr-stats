@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-25T23:24:44.953Z",
+  "fetchedAt": "2026-12-26T03:15:35.669Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,14 +23,14 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":4,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": true,
         "status": 200,
-        "body": "[{\"id\":\"PWFZYF\",\"game\":\"mariokartwii\",\"created\":\"2026-12-25T23:08:48.45485926Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"131950\",\"name\":\"denzel\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3951-3712-3182\",\"mii\":[{\"data\":\"AAAAZABlAG4AegBlAGwAAAAAAAAAAFqAgAAAAAAAAAAkFnwAoVUIorBsCFgUTbiNcIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"denzel\"},{\"data\":\"ABYAZABlAG4AegBlAGwAIAAyAAAAAEBAgAAAAAAAAAAmVoxAMZUoorBsCFgUTbiNYIoQiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"denzel 2\"}]},\"2\":{\"count\":\"1\",\"pid\":\"131949\",\"name\":\"angel\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"2018-6359-4861\",\"mii\":[{\"data\":\"AAgAYQBuAGcAZQBsAAAAAAAAAAAAABc+gAAAAAAAAAAkHG5AQRQoggiMCFgUTZiNFooAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"angel\"}]}}},{\"id\":\"BBYCLO\",\"game\":\"mariokartwii\",\"created\":\"2026-12-25T23:19:50.792708418Z\",\"type\":\"anybody\",\"suspend\":false,\"host\":\"0\",\"rk\":\"vs_760\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"131959\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4595-6163-2631\",\"ev\":\"1000\",\"eb\":\"1000\",\"mii\":[{\"data\":\"gAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEHEJAMZQoogiMCFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"130602\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"1030-7934-5706\",\"ev\":\"1380\",\"eb\":\"1000\",\"mii\":[{\"data\":\"gAoAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAez/gtIADW+AMYbIogiMiFgUTbiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]}}}]",
+        "body": "[{\"id\":\"FMAUAE\",\"game\":\"mariokartwii\",\"created\":\"2026-12-25T23:47:45.955753752Z\",\"type\":\"anybody\",\"suspend\":true,\"host\":\"14\",\"rk\":\"vs_760\",\"players\":{\"14\":{\"count\":\"1\",\"pid\":\"130742\",\"name\":\"Kaiser\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3607-7738-3606\",\"ev\":\"8946\",\"eb\":\"1000\",\"mii\":[{\"data\":\"gBQASwBhAGkAcwBlAHIAAAAAAAAAAH9AgAAAAAAAAACAHEJASZQoomyMiFgUPbiNCIAAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Kaiser\"}]},\"30\":{\"count\":\"1\",\"pid\":\"131515\",\"name\":\"SLOW Mοο\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3693-6731-8971\",\"ev\":\"6080\",\"eb\":\"5000\",\"mii\":[{\"data\":\"wAQAUwBMAE8AVwAgAE0DvwO/AAAAAFlSgAAAAAAAAAAULVwAAaUIoiSMiFgUTbgtaIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"SLOW Mοο\"}]},\"38\":{\"count\":\"1\",\"pid\":\"131975\",\"name\":\"Jin★\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3264-1764-6471\",\"ev\":\"1045\",\"eb\":\"1000\",\"mii\":[{\"data\":\"gAwASgBpAG4mBQAAAAAAAAAAAAAAAFIugAAAAAAAAAAAHAoASZQEo5RrCHgRVZgtCqoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Jin★\"}]},\"39\":{\"count\":\"1\",\"pid\":\"603088882\",\"name\":\"Rineda\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"4601-6458-9554\",\"ev\":\"18511\",\"eb\":\"5010\",\"mii\":[{\"data\":\"gBYAUgBpAG4AZQBkAGEAAAAAAAAAAEhAgAAAAAAAAAAEGE4AMZQoopxsqFgUTbiNcIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Rineda\"}]}}},{\"id\":\"BUIVRK\",\"game\":\"mariokartwii\",\"created\":\"2026-12-26T02:00:55.691319864Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"89719\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"5325-7603-4423\",\"mii\":[{\"data\":\"AAgAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAOz/gtIQLYgAMaUIogiMCEAUTbiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"89720\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"2705-8302-9368\",\"mii\":[{\"data\":\"QA4AbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAABez/gtIALRhAAaUoohBsCFgUTbiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]}}},{\"id\":\"EXMILI\",\"game\":\"mariokartwii\",\"created\":\"2026-12-26T02:57:42.222676996Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"130859\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3951-3712-2091\"},\"1\":{\"count\":\"1\",\"pid\":\"130858\",\"name\":\"\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"0171-8000-0042\"}}}]",
         "error": null,
         "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
@@ -192,14 +192,14 @@
         "ok": false,
         "status": null,
         "body": "",
-        "error": "http://172.8.199.18/api/stats?game=mariokartwii: This operation was aborted",
+        "error": "http://172.8.199.18/api/stats?game=mariokartwii: fetch failed · code=ECONNREFUSED · cause=connect ECONNREFUSED 172.8.199.18:80",
         "url": "http://172.8.199.18/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": false,
         "status": null,
         "body": "",
-        "error": "http://172.8.199.18/api/groups?game=mariokartwii: This operation was aborted",
+        "error": "http://172.8.199.18/api/groups?game=mariokartwii: fetch failed · code=ECONNREFUSED · cause=connect ECONNREFUSED 172.8.199.18:80",
         "url": "http://172.8.199.18/api/groups?game=mariokartwii"
       }
     },
@@ -265,7 +265,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":4,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":4,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -322,7 +322,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18:9001/",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=9001 · cause=connect ECONNREFUSED 172.8.199.18:9001"
       },
       "dawnofthedRoot": {
         "ok": false,
@@ -330,7 +330,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
       },
       "dawnofthedDomain": {
         "ok": false,
@@ -571,7 +571,7 @@
       "contentType": "",
       "finalUrl": "http://172.8.199.18/assets/index-CbQIbWK6.js",
       "bytes": 0,
-      "error": "This operation was aborted",
+      "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80",
       "strings": [],
       "contexts": []
     },
@@ -582,7 +582,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/api/stats?game=mariokartwii",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
       },
       "apiGroups": {
         "ok": false,
@@ -590,7 +590,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/api/groups?game=mariokartwii",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
       },
       "apiStatus": {
         "ok": false,
@@ -598,7 +598,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/api/status",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
       },
       "apiOnline": {
         "ok": false,
@@ -606,7 +606,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/api/online",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
       },
       "apiRooms": {
         "ok": false,
@@ -614,7 +614,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/api/rooms",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
       },
       "status": {
         "ok": false,
@@ -622,7 +622,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/status",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
       },
       "stats": {
         "ok": false,
@@ -630,7 +630,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/stats",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
       },
       "health": {
         "ok": false,
@@ -638,7 +638,7 @@
         "contentType": "",
         "finalUrl": "http://172.8.199.18/health",
         "body": "",
-        "error": "This operation was aborted"
+        "error": "fetch failed · code=ECONNREFUSED · address=172.8.199.18 · port=80 · cause=connect ECONNREFUSED 172.8.199.18:80"
       }
     }
   },
@@ -657,7 +657,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":4,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -665,7 +665,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":4,\"active\":4,\"groups\":2},\"mariokartwii\":{\"online\":4,\"active\":4,\"groups\":2}}",
+        "body": "{\"global\":{\"online\":9,\"active\":8,\"groups\":3},\"mariokartwii\":{\"online\":9,\"active\":8,\"groups\":3}}",
         "error": null
       },
       "newwfcNetApiHttp": {
