@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-30T23:56:40.786Z",
+  "fetchedAt": "2026-12-31T05:49:35.090Z",
   "collector": "GitHub Actions",
   "instances": {
     "ikwfc": {
@@ -23,14 +23,14 @@
       "stats": {
         "ok": true,
         "status": 200,
-        "body": "{\"global\":{\"online\":6,\"active\":4,\"groups\":3},\"mariokartwii\":{\"online\":6,\"active\":4,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":7,\"active\":4,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":4,\"groups\":1}}",
         "error": null,
         "url": "https://newwfc.xyz/api/stats?game=mariokartwii"
       },
       "groups": {
         "ok": true,
         "status": 200,
-        "body": "[{\"id\":\"AXJMKU\",\"game\":\"mariokartwii\",\"created\":\"2026-12-30T22:19:40.043343367Z\",\"type\":\"private\",\"suspend\":false,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"126530\",\"name\":\"no name\",\"conn_map\":\"\",\"conn_fail\":\"0\",\"suspend\":\"0\",\"fc\":\"4939-2136-5570\"}}},{\"id\":\"RSUMKA\",\"game\":\"mariokartwii\",\"created\":\"2026-12-30T23:27:08.258162656Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"128308\",\"name\":\"beef boss\",\"conn_map\":\"\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"1675-0385-2852\"}}},{\"id\":\"UBHIDF\",\"game\":\"mariokartwii\",\"created\":\"2026-12-30T23:51:43.853120891Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"132548\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"2834-6797-4084\",\"mii\":[{\"data\":\"AAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEBEJAMYAoogiMCEAUSLiNAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]},\"1\":{\"count\":\"1\",\"pid\":\"131366\",\"name\":\"no name\",\"conn_map\":\"2\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"5239-8614-1478\",\"mii\":[{\"data\":\"AAAAbgBvACAAbgBhAG0AZQAAAAAAAEBAgAAAAuz/gtIEBEJAMYAoogiMCEAUSLiNAIoAiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Player\"}]}},\"race\":{\"num\":1,\"course\":27,\"cc\":1}}]",
+        "body": "[{\"id\":\"WGYWNY\",\"game\":\"mariokartwii\",\"created\":\"2026-12-31T04:22:50.052295178Z\",\"type\":\"private\",\"suspend\":true,\"host\":\"0\",\"players\":{\"0\":{\"count\":\"1\",\"pid\":\"128584\",\"name\":\"Ella\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"3865-4718-5224\",\"mii\":[{\"data\":\"QA4ARQBsAGwAYQAAAAAAAAAAAAAAAHkAgAAAAAAAAAAADSfASYboobRsCFhjRUBtAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Ella\"}]},\"1\":{\"count\":\"1\",\"pid\":\"99643\",\"name\":\"Coms\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"5025-1127-3275\",\"mii\":[{\"data\":\"AAwAQwBvAG0AcwAAAAAAAAAAAAAAAGENgAAAAAAAAAABbYGAMWUoopSMiFgUTUBtAIqsiiUFAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"Coms\"}]},\"2\":{\"count\":\"1\",\"pid\":\"132564\",\"name\":\"YuwuN\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"1460-2902-0628\",\"mii\":[{\"data\":\"QA4AWQB1AHcAdQBOAAAAAAAAAAAAACZZgAAAAAAAAAAA3I5AmVQoooxsqFgUTUBOAIoAiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"YuwuN\"}]},\"3\":{\"count\":\"1\",\"pid\":\"132565\",\"name\":\"YFN Takoda\",\"conn_map\":\"222\",\"conn_fail\":\"0\",\"suspend\":\"1\",\"fc\":\"0000-0013-2565\",\"mii\":[{\"data\":\"AAAAWQBGAE4AIABUAGEAawBvAGQAYX80gAAAAAAAAAAEHHhAMZQoopSMCDgUTRhPIGpKiiUEAAAAAAAAAAAAAAAAAAAAAAAAAAA=\",\"name\":\"YFN Takoda\"}]}}}]",
         "error": null,
         "url": "https://newwfc.xyz/api/groups?game=mariokartwii"
       }
@@ -253,19 +253,19 @@
         "error": "fetch failed · code=ENOTFOUND · cause=getaddrinfo ENOTFOUND varonfi.tk"
       },
       "newwfcStats": {
-        "ok": false,
-        "status": null,
-        "contentType": "",
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "finalUrl": "https://stats.newwfc.xyz/",
-        "body": "",
-        "error": "fetch failed · code=ECONNRESET · port=443 · cause=Client network socket disconnected before secure TLS connection was established"
+        "body": "<!DOCTYPE html>\n<html>\n\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <title>NewWFC</title>\n    <link rel=\"icon\" href=\"images/newwfc.png\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta property=\"og:type\" content=\"NewWFC Webpage\">\n    <meta property=\"og:title\" content=\"NewWFC\" />\n    <meta property=\"og:description\" content=\"Welcome to NewWFC!\" />\n    <meta property=\"og:url\" content=\"https://newwfc.xyz\" />\n    <meta property=\"og:image\" content=\"images/newwfc.png\" />\n    <style>\n        .footer {\n            position: static;\n            bottom: 0;\n            width: 100%;\n            text-align: center;\n            color: white;\n\n\n        }\n    </style>\n    <link rel=\"stylesheet\" href=\"css/web.css\">\n\n</head>\n\n<body style=\"background-color:#2F2F2F;\">\n    <div class=\"root\">\n        <div class=\"body\">\n            <div class=\"navbar\">\n                <div class=\"navbar-items\">\n                    <ul class=\"navbar-links logo\">\n                        <li class=\"navbar-link\">\n                            <a href=\"/\" class=\"logo\">\n                                <img src=\"images/newwfc.png\" class=\"icon\" />\n                            </a>\n                        </li>\n                    </ul>\n                    <ul class=\"navbar-links main\">\n                        <li class=\"navbar-link dummy-height-setter\"></li>\n                        <li class=\"navbar-link\">\n                            <a href=\"http://newwfc.xyz/api/stats\" class=\"navbar-item\">\n                                <span>Stats</span>\n                            </a>\n                        </li>\n\n                        <li class=\"navbar-link\">\n                            <a href=\"/codes\" class=\"navbar-item\">\n                                <span>Connection Code</span>\n                            </a>\n                        </li>\n\n                        <li class=\"navbar-link\">\n                            <a href=\"/mkw\" class=\"navbar-item\">\n                                <span>Mario Kart Statistics</span>\n                            </a>\n                        </li>\n\n                        <li class=\"navbar-link\">\n                            <a href=\"http://discord.newwfc.xyz/\" class=\"navbar-item\">\n                                <span>Discord</span>\n                            </a>\n                        </li>\n                    </ul>\n                </div>\n            </div>\n\n            <div class=\"content\">\n                <div class=\"construction\">\n                    <!-- <center> -->\n                    <h1>Welcome to NewWFC!</h1>\n\n                    <h1>DNS: 89.117.58.143</h1>\n                    <p>\n                        NewWFC is an alternative to Nintendo WFC which discontinued service in 2014. Founded in 2020, \n                        NewWFCs primary goal has always been to provide a fun, rule free matchmaking server to the Mario\n                         Kart Wii Community with no strings attached.  Please refer to the Discord Server for support, \n                         community involvement, and general information. Inquiries can be sent via email to \n                         support@newwfc.xyz. For faster responses, message @maritoguionyo or @ian47vr on discord. \n\n                    </p>\n\n                    <p> <b>NewWFC LLC does not recommend \"jailbreaking\", \"homebrewing\", or otherwise modifying your console.  \n                        By opting to use NewWFC, you assume all risk that may come from attempting to or connecting to NewWFC.  \n                        Using NewWFC may cause irriversible damage to your device.  Please consult your user manual as well as \n                        your devices manufacturer to ensure compatibility before connecting to NewWFC.\n                    </b></p>\n                    <!-- </center> -->\n\n                \n                    <div class=\"footer\">\n                        <a href=\"/tos\">Terms of Service</a>\n                    </div>\n                </div>\n            </div>\n        </div>\n    </div>\n\n</body>\n\n</html>",
+        "error": null
       },
       "newwfcApiHttp": {
         "ok": true,
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":6,\"active\":4,\"groups\":3},\"mariokartwii\":{\"online\":6,\"active\":4,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":7,\"active\":4,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":4,\"groups\":1}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -273,7 +273,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":6,\"active\":4,\"groups\":3},\"mariokartwii\":{\"online\":6,\"active\":4,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":7,\"active\":4,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":4,\"groups\":1}}",
         "error": null
       },
       "newwfcNetApiHttp": {
@@ -685,19 +685,19 @@
   "newwfc": {
     "probes": {
       "newwfcStats": {
-        "ok": false,
-        "status": null,
-        "contentType": "",
+        "ok": true,
+        "status": 200,
+        "contentType": "text/html; charset=utf-8",
         "finalUrl": "https://stats.newwfc.xyz/",
-        "body": "",
-        "error": "fetch failed · code=ECONNRESET · port=443 · cause=Client network socket disconnected before secure TLS connection was established"
+        "body": "<!DOCTYPE html>\n<html>\n\n<head>\n    <meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\">\n    <title>NewWFC</title>\n    <link rel=\"icon\" href=\"images/newwfc.png\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n    <meta property=\"og:type\" content=\"NewWFC Webpage\">\n    <meta property=\"og:title\" content=\"NewWFC\" />\n    <meta property=\"og:description\" content=\"Welcome to NewWFC!\" />\n    <meta property=\"og:url\" content=\"https://newwfc.xyz\" />\n    <meta property=\"og:image\" content=\"images/newwfc.png\" />\n    <style>\n        .footer {\n            position: static;\n            bottom: 0;\n            width: 100%;\n            text-align: center;\n            color: white;\n\n\n        }\n    </style>\n    <link rel=\"stylesheet\" href=\"css/web.css\">\n\n</head>\n\n<body style=\"background-color:#2F2F2F;\">\n    <div class=\"root\">\n        <div class=\"body\">\n            <div class=\"navbar\">\n                <div class=\"navbar-items\">\n                    <ul class=\"navbar-links logo\">\n                        <li class=\"navbar-link\">\n                            <a href=\"/\" class=\"logo\">\n                                <img src=\"images/newwfc.png\" class=\"icon\" />\n                            </a>\n                        </li>\n                    </ul>\n                    <ul class=\"navbar-links main\">\n                        <li class=\"navbar-link dummy-height-setter\"></li>\n                        <li class=\"navbar-link\">\n                            <a href=\"http://newwfc.xyz/api/stats\" class=\"navbar-item\">\n                                <span>Stats</span>\n                            </a>\n                        </li>\n\n                        <li class=\"navbar-link\">\n                            <a href=\"/codes\" class=\"navbar-item\">\n                                <span>Connection Code</span>\n                            </a>\n                        </li>\n\n                        <li class=\"navbar-link\">\n                            <a href=\"/mkw\" class=\"navbar-item\">\n                                <span>Mario Kart Statistics</span>\n                            </a>\n                        </li>\n\n                        <li class=\"navbar-link\">\n                            <a href=\"http://discord.newwfc.xyz/\" class=\"navbar-item\">\n                                <span>Discord</span>\n                            </a>\n                        </li>\n                    </ul>\n                </div>\n            </div>\n\n            <div class=\"content\">\n                <div class=\"construction\">\n                    <!-- <center> -->\n                    <h1>Welcome to NewWFC!</h1>\n\n                    <h1>DNS: 89.117.58.143</h1>\n                    <p>\n                        NewWFC is an alternative to Nintendo WFC which discontinued service in 2014. Founded in 2020, \n                        NewWFCs primary goal has always been to provide a fun, rule free matchmaking server to the Mario\n                         Kart Wii Community with no strings attached.  Please refer to the Discord Server for support, \n                         community involvement, and general information. Inquiries can be sent via email to \n                         support@newwfc.xyz. For faster responses, message @maritoguionyo or @ian47vr on discord. \n\n                    </p>\n\n                    <p> <b>NewWFC LLC does not recommend \"jailbreaking\", \"homebrewing\", or otherwise modifying your console.  \n                        By opting to use NewWFC, you assume all risk that may come from attempting to or connecting to NewWFC.  \n                        Using NewWFC may cause irriversible damage to your device.  Please consult your user manual as well as \n                        your devices manufacturer to ensure compatibility before connecting to NewWFC.\n                    </b></p>\n                    <!-- </center> -->\n\n                \n                    <div class=\"footer\">\n                        <a href=\"/tos\">Terms of Service</a>\n                    </div>\n                </div>\n            </div>\n        </div>\n    </div>\n\n</body>\n\n</html>",
+        "error": null
       },
       "newwfcApiHttp": {
         "ok": true,
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "http://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":6,\"active\":4,\"groups\":3},\"mariokartwii\":{\"online\":6,\"active\":4,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":7,\"active\":4,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":4,\"groups\":1}}",
         "error": null
       },
       "newwfcApiHttps": {
@@ -705,7 +705,7 @@
         "status": 200,
         "contentType": "application/json",
         "finalUrl": "https://newwfc.xyz/api/stats",
-        "body": "{\"global\":{\"online\":6,\"active\":4,\"groups\":3},\"mariokartwii\":{\"online\":6,\"active\":4,\"groups\":3}}",
+        "body": "{\"global\":{\"online\":7,\"active\":4,\"groups\":1},\"mariokartwii\":{\"online\":7,\"active\":4,\"groups\":1}}",
         "error": null
       },
       "newwfcNetApiHttp": {
